@@ -45,3 +45,11 @@ Build with `node build.mjs`. Upload the `dist/` folder to Netlify.
 
 ## Rich-result validation
 The JSON-LD parses on every page and was checked by hand against schema.org types. It has not been run through Google's Rich Results Test. After deploying, paste a service URL into https://search.google.com/test/rich-results and fix any warning there.
+
+## Daily SEO check (scheduled task)
+A scheduled Claude task runs every morning (Asia/Karachi). It never publishes on its own:
+1. Builds the site and runs `python3 tools/seo-audit.py dist` (titles, descriptions, canonicals, h1, JSON-LD, links, sitemap, orphans, duplicates).
+2. Reads the live site (home, sitemap.xml, robots.txt, llms.txt, three service pages) and compares it with the build.
+3. Fixes only mechanical problems (a missing canonical, a title over 60 characters, a broken internal link) on a branch named `seo/daily-YYYY-MM-DD` and opens a pull request. Netlify makes a preview link for it. Merging is the owner's decision.
+4. Never changes prices, claims, legal text, contact details or the founder note. Those go in the report as questions for the owner.
+5. Sends a short report: what passed, what was fixed in the pull request, what needs the owner.
