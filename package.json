@@ -1,0 +1,11 @@
+{
+  "name": "exprtsol-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "eXPRTSOL marketing site: static HTML generated from source files",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

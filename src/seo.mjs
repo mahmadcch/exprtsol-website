@@ -1,0 +1,198 @@
+// SEO layer. One file an editor (or Claude / ChatGPT) can change, then `node build.mjs`.
+//  - `overrides` : per-page title and meta description. Keys: 'home', 'services/<id>', 'packages/<id>'.
+//  - everything else (schema, sitemap, llms.txt, catalog.json) is generated from src/data.mjs and src/svc.mjs.
+// Rules baked in: title <= 60 characters, description <= 160, one h1 per page, one canonical per page,
+// and schema only states facts that are on the page (published prices, published FAQ). No ratings, reviews or awards.
+import * as D from './data.mjs';
+import { svc, solX } from './svc.mjs';
+import { legal, legalOrder, updated as legalUpdated } from './legal.mjs';
+
+export const overrides = {
+  home: {
+    title: 'eXPRTSOL | AI Real Estate Lead Concierge and AI Engineering',
+    description: 'AI products and custom software, priced openly. The AI Real Estate Lead Concierge answers, qualifies, schedules and routes every inquiry by voice and web, 24/7.',
+  },
+  // Per-page overrides go here, for example: 'services/premium-websites': { title: '...', description: '...' },
+};
+
+// Search-intent title lead for each page. The price stays in the title because it is published on the page.
+export const titleLead = {
+  'services/premium-websites': 'Premium Website Design',
+  'services/web-applications': 'Custom Web Application Development',
+  'services/mobile-applications': 'Mobile App Development',
+  'services/saas-mvp': 'SaaS and MVP Development',
+  'services/ux-ui-brand': 'UX, UI and Brand Design Systems',
+  'services/ai-native-web': 'AI-Native Website Development',
+  'services/conversational-voice-ai': 'AI Chatbot and Voice Assistant',
+  'services/business-process-automation': 'Business Process Automation',
+  'services/knowledge-rag': 'RAG and Knowledge Base Systems',
+  'services/document-intelligence': 'AI Document Processing',
+  'services/ai-agents': 'AI Agent Development',
+  'services/custom-ai-integrations': 'Custom AI Integration Services',
+  'packages/ai-lead-assistant': 'AI Lead Assistant for Websites',
+  'packages/workflow-automation': 'Workflow Automation Package',
+  'packages/knowledge-assistant': 'Knowledge Assistant with Citations',
+  'packages/document-intelligence-pilot': 'Document Intelligence Pilot',
+  'packages/ai-integration-sprint': 'AI Integration Sprint',
+};
+// Use the longer closing line when it still fits in 160 characters.
+const fit = (body, long, short) => { const a = `${body} ${long}`; return a.length <= 160 ? a : clip(`${body} ${short}`, 160); };
+
+const { site, money } = D;
+const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '.');
+const url = (p) => (p ? `${site.url}/${p.replace(/\/$/, '')}/` : `${site.url}/`);
+
+export const pagesIndex = [
+  ...D.services.map((s) => ({ key: `services/${s.id}`, kind: 'service', id: s.id, name: s.name })),
+  ...D.solutions.map((s) => ({ key: `packages/${s.id}`, kind: 'package', id: s.id, name: s.name })),
+];
+
+export const legalPages = legalOrder.map((id) => ({ key: `legal/${id}`, id, name: legal[id].h1 }));
+
+export const meta = (key) => {
+  if (overrides[key]) return overrides[key];
+  if (key.startsWith('legal/')) { const l = legal[key.split('/')[1]]; return { title: l.title, description: l.description }; }
+  const [kind, id] = key.split('/');
+  if (kind === 'services') {
+    const s = D.services.find((x) => x.id === id), c = svc[id];
+    return { title: clip(`${titleLead[key] || s.name} from ${money(s.from)} | ${site.name}`, 60), description: fit(`${c.promise} Three levels from ${money(s.from)}${s.time ? ', ' + s.time : ''}.`, 'Written scope before any work starts.', 'Written scope first.') };
+  }
+  const s = D.solutions.find((x) => x.id === id);
+  return { title: clip(`${titleLead[key] || s.name} ${s.prefix ? 'from ' : 'at '}${money(s.price)} | ${site.name}`, 60), description: fit(`${s.summary} ${s.prefix}${money(s.price)} ${s.unit}, ${s.delivery}.`, 'Written scope before any work starts. Ask for a brief.', 'Written scope first.') };
+};
+
+const org = { '@type': 'Organization', '@id': `${site.url}/#org`, name: site.name, url: site.url, logo: { '@type': 'ImageObject', url: `${site.url}/assets/logo-512.png`, width: 512, height: 512 },
+  ...(site.founder && site.founderPhoto ? { founder: { '@type': 'Person', name: site.founder, jobTitle: 'Founder', image: `${site.url}/${site.founderPhoto}`, worksFor: { '@id': `${site.url}/#org` } } } : {}),
+  email: site.email, telephone: site.usTel,
+  address: [{ '@type': 'PostalAddress', addressCountry: 'PK' }, { '@type': 'PostalAddress', addressLocality: 'Kuala Lumpur', addressCountry: 'MY' }],
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.email, telephone: site.usTel, availableLanguage: 'English' }, { '@type': 'ContactPoint', contactType: 'sales', telephone: site.myTel, areaServed: 'MY', availableLanguage: 'English' }] };
+const website = { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name, publisher: { '@id': `${site.url}/#org` }, inLanguage: 'en' };
+
+const offer = (price, extra = {}) => ({ '@type': 'Offer', priceCurrency: 'USD', price: String(price), availability: 'https://schema.org/InStock', ...extra });
+const faqNode = (items) => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+const crumbs = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it[0], item: it[1] })) });
+
+export const serviceNode = (key) => {
+  const [kind, id] = key.split('/'), m = meta(key);
+  if (kind === 'services') {
+    const s = D.services.find((x) => x.id === id), c = svc[id];
+    return { '@type': 'Service', '@id': `${url(key)}#service`, name: s.name, description: m.description, serviceType: s.name, provider: { '@id': `${site.url}/#org` }, areaServed: 'Worldwide', url: url(key),
+      offers: offer(s.from, { url: url(key), description: 'Starting price for the Starter level. Final scope and price are confirmed in a written proposal.', priceSpecification: { '@type': 'PriceSpecification', minPrice: s.from, priceCurrency: 'USD' } }) };
+  }
+  const s = D.solutions.find((x) => x.id === id);
+  return { '@type': 'Service', '@id': `${url(key)}#service`, name: s.name, description: m.description, serviceType: 'AI package', provider: { '@id': `${site.url}/#org` }, areaServed: 'Worldwide', url: url(key),
+    offers: offer(s.price, { url: url(key), description: `${s.prefix ? 'Starting price. ' : ''}${s.unit}.`, priceSpecification: { '@type': 'PriceSpecification', ...(s.prefix ? { minPrice: s.price } : { price: s.price }), priceCurrency: 'USD' } }) };
+};
+
+export const legalSchema = (key, modified) => {
+  const id = key.split('/')[1], l = legal[id], u = url(key);
+  return { '@context': 'https://schema.org', '@graph': [org, website, { '@type': 'WebPage', '@id': `${u}#page`, url: u, name: l.title, description: l.description, isPartOf: { '@id': `${site.url}/#website` }, inLanguage: 'en', dateModified: modified },
+    crumbs([['Home', `${site.url}/`], [l.h1, u]])] };
+};
+
+export const pageSchema = (key, modified) => {
+  const [kind, id] = key.split('/'), m = meta(key);
+  const isSvc = kind === 'services';
+  const faq = isSvc ? svc[id].faq : solX[id].faq;
+  const name = isSvc ? D.services.find((x) => x.id === id).name : D.solutions.find((x) => x.id === id).name;
+  const parent = isSvc ? ['Services', `${site.url}/#services`] : ['AI packages', `${site.url}/#solutions`];
+  return { '@context': 'https://schema.org', '@graph': [org, website, { '@type': 'WebPage', '@id': `${url(key)}#page`, url: url(key), name: m.title, description: m.description, isPartOf: { '@id': `${site.url}/#website` }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}), about: { '@id': `${url(key)}#service` } },
+    serviceNode(key), crumbs([['Home', `${site.url}/`], parent, [name, url(key)]]), faqNode(faq)] };
+};
+
+export const homeSchema = (modified) => {
+  const concierge = {
+    '@type': 'Product', '@id': `${site.url}/#concierge`, name: 'AI Real Estate Lead Concierge', brand: { '@id': `${site.url}/#org` }, category: 'AI reception and call automation', image: `${site.url}/assets/og-image.png`,
+    description: 'Managed AI voice and website agents that answer, qualify, schedule, route and record real estate inquiries.', url: `${site.url}/#concierge`,
+    offers: D.plans.map((p) => offer(p.price, { name: p.name, url: `${site.url}/#flagship-pricing`, ...(p.unit === '/month' ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price, priceCurrency: 'USD', unitCode: 'MON' } } : {}) })),
+  };
+  const list = { '@type': 'ItemList', name: 'eXPRTSOL services and packages', itemListElement: [
+    ...D.services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: url(`services/${s.id}`) })),
+    ...D.solutions.map((s, i) => ({ '@type': 'ListItem', position: D.services.length + i + 1, name: s.name, url: url(`packages/${s.id}`) })) ] };
+  return { '@context': 'https://schema.org', '@graph': [org, website, { '@type': 'WebPage', '@id': `${site.url}/#page`, url: `${site.url}/`, name: meta('home').title, description: meta('home').description, isPartOf: { '@id': `${site.url}/#website` }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}) }, concierge, list] };
+};
+
+export const faqSchema = () => ({ '@context': 'https://schema.org', ...faqNode(D.faq.map((f) => [f.q, f.a])) });
+export const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+
+export const headTags = ({ key, canonicalPath, title, description, extra = '', noindex = false }) => `<title>${title}</title>
+<meta name="description" content="${description.replace(/"/g, '&quot;')}">
+<meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}">
+${noindex ? '' : `<link rel="canonical" href="${site.url}/${canonicalPath}">
+`}
+<meta property="og:site_name" content="${site.name}">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${title.replace(/"/g, '&quot;')}">
+<meta property="og:description" content="${description.replace(/"/g, '&quot;')}">
+<meta property="og:url" content="${site.url}/${canonicalPath}">
+<meta property="og:image" content="${site.url}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="eXPRTSOL logo and the line: AI products and custom software engineering">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title.replace(/"/g, '&quot;')}">
+<meta name="twitter:description" content="${description.replace(/"/g, '&quot;')}">
+<meta name="twitter:image" content="${site.url}/assets/og-image.png">
+${extra}`;
+
+// ---------- machine-readable outputs ----------
+export const sitemap = (today) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['', 1.0, today], ...pagesIndex.map((p) => [p.key + '/', 0.8, today]), ...legalPages.map((p) => [p.key + '/', 0.3, legalUpdated])].map(([p, pr, lm]) => `  <url><loc>${site.url}/${p}</loc><lastmod>${lm}</lastmod><priority>${pr.toFixed(1)}</priority></url>`).join('\n')}\n</urlset>\n`;
+
+export const robots = () => `# eXPRTSOL robots.txt
+User-agent: *
+Allow: /
+
+# Search and user-triggered AI crawlers: allowed so pages can be cited in AI answers.
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+
+# Model-training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot) are not named here, so they follow the default above.
+# To opt out of training, add a "User-agent: <name>" + "Disallow: /" block for each. This is a business decision, not an SEO one.
+
+Sitemap: ${site.url}/sitemap.xml
+`;
+
+export const llmsTxt = () => `# ${site.name}
+
+> ${site.name} builds AI products and custom software: websites, web and mobile apps, SaaS, conversational and voice AI, automation, knowledge systems, document intelligence and AI agents. Flagship product: the AI Real Estate Lead Concierge. Prices are published in US dollars as starting points; every project starts from a written scope. Humans approve consequential AI actions.
+
+## Flagship product
+- [AI Real Estate Lead Concierge](${site.url}/#concierge): managed voice and website agents for real estate. 14-day pilot $950, then $895 to $5,995 per month.
+
+## Services (three levels each: Starter, Standard, Premium)
+${D.services.map((s) => `- [${s.name}](${url('services/' + s.id)}): ${svc[s.id].promise} From ${money(s.from)}${s.time ? ', ' + s.time : ''}.`).join('\n')}
+
+## AI packages (fixed scope)
+${D.solutions.map((s) => `- [${s.name}](${url('packages/' + s.id)}): ${s.summary} ${s.prefix}${money(s.price)} ${s.unit}, ${s.delivery}.`).join('\n')}
+
+## Company
+- [Home, pricing, process and FAQ](${site.url}/)
+- Contact: ${site.email}, ${site.usPhone} (US), WhatsApp ${site.pkPhone} (Pakistan), ${site.myPhone} (Kuala Lumpur, Malaysia)
+- Machine-readable catalogue: ${site.url}/catalog.json
+
+## Legal
+${legalPages.map((p) => `- [${p.name}](${url(p.key)})`).join('\n')}
+`;
+
+export const llmsFull = () => `# ${site.name}: full content for AI assistants\n\n${llmsTxt().split('\n').slice(2, 3).join('')}\n\nAll prices are USD starting points. Standard and Premium levels are typical scopes; the final scope and price are confirmed in a written proposal.\n\n` +
+  D.services.map((s) => { const c = svc[s.id]; return `## ${s.name}\n${c.promise}\nURL: ${url('services/' + s.id)}\nProblems it solves: ${c.pain.join(' ')}\nHow it works: ${c.story.map((x, i) => `${i + 1}. ${x[0]}: ${x[1]}`).join(' ')}\nLevels:\n${c.tiers.map((t, i) => `- ${t.n}: from ${money(t.price || s.from)}${(t.time || s.time) ? ', ' + (t.time || s.time) : ''}. ${t.fit} Includes: ${t.items.join('; ')}.`).join('\n')}\nFAQ:\n${c.faq.map((f) => `Q: ${f[0]}\nA: ${f[1]}`).join('\n')}\n`; }).join('\n') +
+  '\n' + D.solutions.map((s) => `## ${s.name} (package)\n${s.summary} ${s.body}\nURL: ${url('packages/' + s.id)}\nPrice: ${s.prefix}${money(s.price)} ${s.unit}. Delivery: ${s.delivery}.\nIncluded: ${s.included.join('; ')}.\nNot included: ${s.excluded.join('; ')}.\nFAQ:\n${solX[s.id].faq.map((f) => `Q: ${f[0]}\nA: ${f[1]}`).join('\n')}\n`).join('\n') +
+  '\n## General FAQ\n' + D.faq.map((f) => `Q: ${f.q}\nA: ${f.a}`).join('\n') + '\n';
+
+export const catalog = (today) => JSON.stringify({
+  generated: today, currency: 'USD', note: 'Starting points. Final scope and price are confirmed in a written proposal.',
+  site: { name: site.name, url: site.url, email: site.email, phoneUS: site.usPhone, whatsapp: site.pkPhone, phoneMY: site.myPhone },
+  flagship: { name: 'AI Real Estate Lead Concierge', plans: D.plans.map((p) => ({ id: p.id, name: p.name, price: p.price, unit: p.unit, voiceMinutes: p.minutes })) },
+  services: D.services.map((s) => ({ id: s.id, name: s.name, url: url('services/' + s.id), from: s.from, time: s.time || null, levels: svc[s.id].tiers.map((t) => ({ name: t.n, from: t.price || s.from, time: t.time || s.time || null, fit: t.fit, includes: t.items })) })),
+  packages: D.solutions.map((s) => ({ id: s.id, name: s.name, url: url('packages/' + s.id), price: s.price, priceIsStartingPoint: !!s.prefix, unit: s.unit, delivery: s.delivery, included: s.included, notIncluded: s.excluded })),
+  faq: D.faq.map((f) => ({ q: f.q, a: f.a })),
+}, null, 2);

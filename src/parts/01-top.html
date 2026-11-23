@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{head_home}}
+<meta name="theme-color" content="#060a1c">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+{{jsonld_home}}
+{{jsonld_faq}}
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+{{sprite}}
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="eXPRTSOL home">{{logo}}</a>
+    <nav class="nav-links" id="navlinks" aria-label="Primary">
+      <div class="dd">
+        <button class="dd-btn" aria-expanded="false" aria-controls="dd-products">Products <svg class="ic sm"><use href="#i-chev"/></svg></button>
+        <div class="dd-panel" id="dd-products">
+          <a class="dd-card" href="#concierge">
+            <span class="dd-badge">Flagship</span>
+            <strong>AI Real Estate Lead Concierge</strong>
+            <span>Voice and website agents that answer, qualify, schedule, route and record.</span>
+          </a>
+          <a href="#catalog">All AI products</a>
+          <a href="#solutions">AI solution packages</a>
+        </div>
+      </div>
+      <div class="dd">
+        <button class="dd-btn" aria-expanded="false" aria-controls="dd-services">Services <svg class="ic sm"><use href="#i-chev"/></svg></button>
+        <div class="dd-panel wide" id="dd-services">
+          <div class="dd-cols">{{nav_services}}</div>
+          <a class="dd-all" href="#services">Compare all twelve services</a>
+        </div>
+      </div>
+      <a href="#solutions">Solutions</a>
+      <a href="#industries">Industries</a>
+      <a href="#work">Our Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#resources">Resources</a>
+      <a href="#about">About</a>
+      <a class="btn btn-brass nav-cta-m" href="{{book}}" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="motion-btn" id="motionBtn" type="button" aria-pressed="false" title="Pause or resume all animation"><span class="mi" aria-hidden="true"></span><span class="mt">Pause motion</span></button>
+      <a class="btn btn-brass nav-cta" href="{{book}}" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero dark" aria-roledescription="carousel" aria-label="eXPRTSOL highlights">
+  <div class="hero-bg" aria-hidden="true"><i class="scan"></i></div>
+  <div class="wrap">
+    <div class="slides">
+
+      <!-- Slide 1: flagship -->
+      <div class="slide on" id="slide-1" data-dur="16000" role="group" aria-roledescription="slide" aria-label="1 of 3: AI Real Estate Lead Concierge">
+        <div class="hero-copy">
+          <p class="eyebrow">AI voice + web + CRM automation for real estate</p>
+          <h1 class="h-xl">Your Next Real Estate Deal Shouldn’t End in Voicemail.</h1>
+          <p class="lead-l">Turn missed real estate inquiries into qualified conversations and booked appointments, 24/7.</p>
+          <p class="lede">Meet the eXPRTSOL AI Real Estate Lead Concierge: a managed AI voice and website solution that answers buyer and seller inquiries, captures intent, qualifies opportunities, schedules appointments, and routes structured information to your connected CRM and team.</p>
+          <div class="cta-row">
+            <a class="btn btn-brass btn-lg" href="#concierge">Explore AI Real Estate Concierge <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost btn-lg" href="#flagship-pricing">Book a 14-Day Pilot</a>
+          </div>
+          <p class="quiet"><a class="textlink" href="{{mail_flagship}}"><svg class="ic sm"><use href="#i-mail"/></svg> Email our team</a> <span class="addr">{{email}}</span></p>
+        </div>
+
+        <div class="console" data-scene data-steps="6" data-interval="2300" aria-label="Animated walkthrough of an inquiry moving from call to CRM">
+          <div class="con-head">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="con-title">Concierge console</span>
+            <span class="pill live"><i class="pulse"></i><span data-label>Call</span></span>
+          </div>
+          <div class="con-body">
+            <div class="con-call">
+              <div class="caller" data-s="1">
+                <span class="avatar"><svg class="ic"><use href="#i-user"/></svg></span>
+                <div><strong>Incoming call</strong><small>Sample buyer · after hours</small></div>
+                <span class="ring" aria-hidden="true"><i></i><i></i></span>
+              </div>
+              <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="tx">
+                <p class="bub ai" data-s="2"><b>Concierge</b>Thank you for calling Harbor &amp; Pine Realty. Are you looking to buy, sell, or book a viewing?</p>
+                <p class="bub me" data-s="2"><b>Caller</b>Buy. Three bedrooms near the river.</p>
+                <p class="bub ai" data-s="3"><b>Concierge</b>What budget and timing are you working with?</p>
+                <p class="bub me" data-s="3"><b>Caller</b>Up to 650K, moving this summer.</p>
+                <p class="bub ai" data-s="4"><b>Concierge</b>I can book a buyer consultation Saturday at 10:30. Shall I confirm?</p>
+              </div>
+            </div>
+            <div class="con-lead">
+              <div class="lead-card">
+                <div class="lc-top"><strong>Lead record</strong><span class="tag" data-s="5">Created</span></div>
+                <dl>
+                  <div data-s="3"><dt>Intent</dt><dd>Buyer</dd></div>
+                  <div data-s="3"><dt>Area</dt><dd>Riverside</dd></div>
+                  <div data-s="3"><dt>Budget</dt><dd class="mono">up to $650K</dd></div>
+                  <div data-s="3"><dt>Timing</dt><dd>This summer</dd></div>
+                  <div data-s="4"><dt>Appointment</dt><dd>Sat 10:30 AM</dd></div>
+                  <div data-s="5"><dt>CRM</dt><dd>Summary attached</dd></div>
+                </dl>
+                <div class="handoff" data-s="6"><svg class="ic"><use href="#i-check"/></svg><span><b>Agent notified</b> Buyer team · J. Morgan</span></div>
+              </div>
+            </div>
+          </div>
+          <ol class="rail" aria-label="Simulation steps">
+            <li><button type="button" data-go="1">Call</button></li>
+            <li><button type="button" data-go="2">Answer</button></li>
+            <li><button type="button" data-go="3">Qualify</button></li>
+            <li><button type="button" data-go="4">Schedule</button></li>
+            <li><button type="button" data-go="5">CRM</button></li>
+            <li><button type="button" data-go="6">Handoff</button></li>
+          </ol>
+          <div class="con-foot"><span>Sample data</span><button class="scn-toggle" type="button" data-toggle aria-label="Pause or play this animation"><span aria-hidden="true"></span></button></div>
+          <i class="bar" data-bar aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <!-- Slide 2: lead gen + automation -->
+      <div class="slide" id="slide-2" data-dur="10000" role="group" aria-roledescription="slide" aria-label="2 of 3: AI lead generation and business automation" hidden>
+        <div class="hero-copy">
+          <p class="eyebrow">AI lead generation and business automation</p>
+          <h2 class="h-xl">Lead handling that doesn’t depend on who is at their desk.</h2>
+          <p class="lead-l">eXPRTSOL builds the capture, qualification, routing and automation systems that keep every inquiry moving.</p>
+          <p class="lede">Calls, web forms, chats and messages feed one rule set. Each lead is qualified, assigned and recorded in the tools your team already uses.</p>
+          <div class="cta-row">
+            <a class="btn btn-brass btn-lg" href="#solutions">See automation solutions <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost btn-lg" href="{{book}}" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+          </div>
+        </div>
+        <div class="flowviz" aria-label="Animated walkthrough: inquiries from four channels flow through qualification and routing into a CRM and calendar">
+          <svg viewBox="0 0 560 420" role="img" aria-label="Lead flow diagram">
+            <defs>
+              <linearGradient id="gBr" x1="0" x2="1"><stop offset="0" stop-color="#EAD3A0"/><stop offset="1" stop-color="#B8934F"/></linearGradient>
+            </defs>
+            <g class="fl-paths" fill="none" stroke="rgba(160,178,220,.28)" stroke-width="1.5" stroke-dasharray="3 6">
+              <path id="p1" d="M110 70 C200 70 200 210 270 210"/>
+              <path id="p2" d="M110 150 C190 150 200 210 270 210"/>
+              <path id="p3" d="M110 270 C190 270 200 210 270 210"/>
+              <path id="p4" d="M110 350 C200 350 200 210 270 210"/>
+              <path id="p5" d="M330 210 C390 210 400 110 450 110"/>
+              <path id="p6" d="M330 210 C390 210 400 310 450 310"/>
+            </g>
+            <g font-family="DM Sans, sans-serif" font-size="13" fill="#DCE4F7">
+              <g class="fl-node"><rect x="20" y="50" width="90" height="40" rx="10"/><text x="65" y="75" text-anchor="middle">Calls</text></g>
+              <g class="fl-node"><rect x="20" y="130" width="90" height="40" rx="10"/><text x="65" y="155" text-anchor="middle">Web forms</text></g>
+              <g class="fl-node"><rect x="20" y="250" width="90" height="40" rx="10"/><text x="65" y="275" text-anchor="middle">Chat</text></g>
+              <g class="fl-node"><rect x="20" y="330" width="90" height="40" rx="10"/><text x="65" y="355" text-anchor="middle">WhatsApp</text></g>
+              <g class="fl-core"><circle cx="300" cy="210" r="46"/><circle class="halo" cx="300" cy="210" r="46"/><text x="300" y="206" text-anchor="middle" font-weight="700">Qualify</text><text x="300" y="224" text-anchor="middle" font-size="11" fill="#9FB0D6">and route</text></g>
+              <g class="fl-node out"><rect x="450" y="90" width="100" height="40" rx="10"/><text x="500" y="115" text-anchor="middle">CRM record</text></g>
+              <g class="fl-node out"><rect x="450" y="290" width="100" height="40" rx="10"/><text x="500" y="315" text-anchor="middle">Calendar</text></g>
+            </g>
+            <g class="packets" fill="url(#gBr)">
+              <circle r="5"><animateMotion dur="3.4s" repeatCount="indefinite" begin="0s"><mpath href="#p1"/></animateMotion></circle>
+              <circle r="5"><animateMotion dur="3.4s" repeatCount="indefinite" begin="0.8s"><mpath href="#p2"/></animateMotion></circle>
+              <circle r="5"><animateMotion dur="3.4s" repeatCount="indefinite" begin="1.6s"><mpath href="#p3"/></animateMotion></circle>
+              <circle r="5"><animateMotion dur="3.4s" repeatCount="indefinite" begin="2.4s"><mpath href="#p4"/></animateMotion></circle>
+              <circle r="5" fill="#4FE3C1"><animateMotion dur="2.2s" repeatCount="indefinite" begin="1s"><mpath href="#p5"/></animateMotion></circle>
+              <circle r="5" fill="#4FE3C1"><animateMotion dur="2.2s" repeatCount="indefinite" begin="2.1s"><mpath href="#p6"/></animateMotion></circle>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Slide 3: engineering -->
+      <div class="slide" id="slide-3" data-dur="10000" role="group" aria-roledescription="slide" aria-label="3 of 3: custom AI and software engineering" hidden>
+        <div class="hero-copy">
+          <p class="eyebrow">Custom AI and software engineering</p>
+          <h2 class="h-xl">Engineering for AI products, enterprise software and everything that connects them.</h2>
+          <p class="lead-l">AI agents, web applications, mobile apps, SaaS products and custom integrations, built by one team.</p>
+          <p class="lede">Twelve services, three levels each, with published starting prices, a five-stage delivery process and an approval gate at every stage.</p>
+          <div class="cta-row">
+            <a class="btn btn-brass btn-lg" href="#services">Explore services <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost btn-lg" href="{{mail_general}}">Email about a project</a>
+          </div>
+        </div>
+        <div class="stackviz" aria-label="Animated walkthrough of five software layers assembling into one system">
+          <div class="iso">
+            <div class="lay l5"><span>Experience</span></div>
+            <div class="lay l4"><span>AI agents</span></div>
+            <div class="lay l3"><span>Integrations and APIs</span></div>
+            <div class="lay l2"><span>Data and knowledge</span></div>
+            <div class="lay l1"><span>Infrastructure</span></div>
+            <i class="beam" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hero-ctl">
+      <div class="tabs-h" role="tablist" aria-label="Choose highlight">
+        <button role="tab" type="button" aria-selected="true" aria-controls="slide-1" data-slide="0"><span>Real estate concierge</span><i class="prog" aria-hidden="true"></i></button>
+        <button role="tab" type="button" aria-selected="false" aria-controls="slide-2" data-slide="1" tabindex="-1"><span>Lead automation</span><i class="prog" aria-hidden="true"></i></button>
+        <button role="tab" type="button" aria-selected="false" aria-controls="slide-3" data-slide="2" tabindex="-1"><span>Custom engineering</span><i class="prog" aria-hidden="true"></i></button>
+      </div>
+      <div class="arrows">
+        <button type="button" id="heroPlay" class="hp-btn" aria-pressed="false" aria-label="Pause slide rotation"><span class="mi" aria-hidden="true"></span></button>
+        <button type="button" id="prevSlide" aria-label="Previous slide"><svg class="ic"><use href="#i-arrow"/></svg></button>
+        <button type="button" id="nextSlide" aria-label="Next slide"><svg class="ic"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROOF STRIP ================= -->
+<section class="strip dark" aria-label="At a glance">
+  <div class="wrap strip-in">
+    <ul class="counts">{{stats_html}}</ul>
+  </div>
+  <div class="marq" aria-hidden="true"><div class="marq-in">
+    <span>Voice AI</span><span>Workflow automation</span><span>RAG and knowledge systems</span><span>Document intelligence</span><span>AI agents</span><span>Web applications</span><span>Mobile apps</span><span>SaaS and MVPs</span><span>Custom integrations</span>
+    <span>Voice AI</span><span>Workflow automation</span><span>RAG and knowledge systems</span><span>Document intelligence</span><span>AI agents</span><span>Web applications</span><span>Mobile apps</span><span>SaaS and MVPs</span><span>Custom integrations</span>
+  </div></div>
+</section>

@@ -1,0 +1,250 @@
+
+<!-- ================= PRICING, EXPLAINED ================= -->
+<section class="sec s-c" id="pricing">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="h-lg">Pricing that explains itself.</h2>
+      <p class="sec-sub">Every number on this site is the starting point for a written scope. This is why we price that way, and what moves the number.</p>
+      <p class="hand">Still vague? Ask us to walk through one number line by line.</p>
+    </div>
+
+    <div class="wp">
+      <div class="wp-list" data-scene data-steps="4" data-interval="3200" aria-label="Four reasons our pricing works the way it does">
+        <article class="wp-i" data-s="1"><span class="wp-ic"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><div><h3>A defined scope, in writing</h3><p>A price starts from a scope we both sign. What is included and what is not are written down, so nothing surprises you later.</p></div></article>
+        <article class="wp-i" data-s="2"><span class="wp-ic"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg></span><div><h3>You pay as value arrives</h3><p>The AI Lead Assistant is paid upfront, with a refund if it is rejected at the demo. Packages from $1,290 and larger work are paid 50/50 or by milestone.</p></div></article>
+        <article class="wp-i" data-s="3"><span class="wp-ic"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><div><h3>Usage stays visible</h3><p>Model, hosting and messaging usage are shown separately or capped in the scope, so you see them before you commit.</p></div></article>
+        <article class="wp-i" data-s="4"><span class="wp-ic"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span><div><h3>You own what we build</h3><p>The code, documentation and access are handed over to you in writing.</p></div></article>
+        <i class="bar" data-bar aria-hidden="true"></i>
+      </div>
+
+      <div class="dial-box rv">
+        <h3>What moves the number</h3>
+        <div class="dial" aria-hidden="true">
+          <svg viewBox="0 0 240 140"><path class="d-bg" d="M20 120 A100 100 0 0 1 220 120"/><path class="d-a" d="M20 120 A100 100 0 0 1 220 120" pathLength="100"/><g class="needle"><line x1="120" y1="120" x2="120" y2="40"/><circle cx="120" cy="120" r="7"/></g></svg>
+          <span class="dl l1">Starter</span><span class="dl l2">Standard</span><span class="dl l3">Premium</span>
+        </div>
+        <ul class="factors"><li>Feature depth</li><li>Integrations</li><li>Roles and permissions</li><li>Data quality</li><li>Compliance</li><li>Languages</li><li>Migration</li></ul>
+        <p class="fine">Starter, Standard and Premium differ in how many of these your scope needs. Third-party model, hosting and messaging usage is separate.</p>
+      </div>
+    </div>
+
+    <div class="pm-grid">{{price_map}}</div>
+
+    <div class="calc rv" id="calc">
+      <div class="calc-in">
+        <h3>Estimate your starting point</h3>
+        <p class="fine">Choose a service or package, a level, any add-ons and a care plan. The figures come from the published prices on this page. The result is an indicative range, not a binding quotation.</p>
+        <div class="f2">
+          <div class="field"><label for="cSvc">Service or package</label><select id="cSvc">{{calcSvcOptions}}</select></div>
+          <div class="field"><label for="cTier">Level</label><select id="cTier"><option value="1">Starter</option><option value="2">Standard</option><option value="3">Premium</option></select></div>
+        </div>
+        <fieldset class="field"><legend>Add-ons</legend>
+          {{calc_addons}}
+        </fieldset>
+        <fieldset class="field"><legend>Monthly care plan</legend>
+          <label class="rad"><input type="radio" name="cCare" value="0" checked> No care plan</label>
+          {{calc_care}}
+        </fieldset>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <dl>
+          <div><dt>Starting investment</dt><dd id="oStart" class="big mono">$690</dd></div>
+          <div><dt>Indicative range</dt><dd id="oRange" class="mono">$690</dd><small id="oQuote"></small></div>
+          <div><dt>Monthly care</dt><dd id="oCare" class="mono">None</dd></div>
+        </dl>
+        <p class="fine">Model, hosting, messaging and other third-party usage are separate. Scope and price are confirmed in a written proposal.</p>
+        <a class="btn btn-brass" id="oSend" href="#contact" data-calc-send>Send this configuration</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESPONSIBLE AI ================= -->
+<section class="sec s-a" id="responsible">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Trust</p>
+      <h2 class="h-lg">Responsible AI and security</h2>
+      <p class="sec-sub">How our systems are built to stay under human control, and what you can expect with every scope.</p>
+    </div>
+    <div class="loop rv" aria-label="AI proposes, a person approves, then the action runs and is logged">
+      <div class="lp-node n1"><svg class="ic lg" aria-hidden="true"><use href="#i-bot"/></svg><b>AI proposes</b><small>A draft reply, a record update, a next step</small></div>
+      <div class="lp-link" aria-hidden="true"><i></i></div>
+      <div class="lp-node n2"><svg class="ic lg" aria-hidden="true"><use href="#i-user"/></svg><b>A person approves</b><small>Every consequential or outbound action</small><span class="stamp"><svg class="ic sm" aria-hidden="true"><use href="#i-check"/></svg> Approved</span></div>
+      <div class="lp-link" aria-hidden="true"><i></i></div>
+      <div class="lp-node n3"><svg class="ic lg" aria-hidden="true"><use href="#i-list"/></svg><b>The action runs, and is logged</b><small>What happened, and when</small></div>
+    </div>
+    <div class="prin-grid">{{security_html}}</div>
+    <div class="nos rv">
+      <h3>Things we say no to</h3>
+      <ul>
+        <li>Promising outcomes. We agree measurable acceptance criteria instead.</li>
+        <li>Starting before the scope is written down and approved.</li>
+        <li>Letting an AI approve a viewing or an offer. A person does.</li>
+        <li>Taking sensitive documents through the website form.</li>
+        <li>Claiming certifications we have not been awarded.</li>
+      </ul>
+    </div>
+    <p class="guard rv"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>We do not claim security certifications we have not been awarded. Please do not send sensitive documents through the website form.</span></p>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="sec s-b" id="about">
+  <div class="wrap about">
+    <div class="rv">
+      <div class="about-emblem" aria-hidden="true"><i></i><i></i><img src="assets/logo.png" width="64" height="64" alt=""></div>
+      <h2 class="h-lg">About {{brand}}</h2>
+      <p class="sec-sub">An AI engineering and software studio working from Pakistan and Kuala Lumpur, Malaysia, serving international clients. English is our working language, and overlap hours are agreed for each project.</p>
+      <p class="plain">Every project has one accountable lead, a weekly demo and a written update. The founder, {{founder}}, is the accountable contact on your first call. Code, documentation and access are handed over to you in writing.</p>
+      {{founder_note}}
+    </div>
+    <div class="about-card rv">
+      <h3>Talk to us</h3>
+      <ul class="clist">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><div><small>Email</small><a href="mailto:{{email}}">{{email}}</a></div></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><div><small>United States</small><a href="tel:{{usTel}}">{{usPhone}}</a></div></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><div><small>Pakistan and WhatsApp</small><a href="{{wa_general}}" target="_blank" rel="noopener">{{pkPhone}}</a> <a class="alt" href="tel:{{pkTel}}">Call</a></div></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><div><small>Kuala Lumpur, Malaysia</small><a href="tel:{{myTel}}">{{myPhone}}</a></div></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><div><small>Locations</small><span>Pakistan and Kuala Lumpur, Malaysia</span></div></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><div><small>Appointments</small><a href="{{book}}" target="_blank" rel="noopener">Book on our calendar</a></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESOURCES ================= -->
+<section class="sec s-c" id="resources">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Resources</p>
+      <h2 class="h-lg">Practical guides, in the making</h2>
+      <p class="sec-sub">Guides on AI for real estate and business automation. Each article is researched and reviewed before it is published. These are the topics in preparation.</p>
+    </div>
+    <ul class="topic-list">{{topics_html}}</ul>
+    <p class="fine rv">Want one of these sooner? <a class="textlink" href="{{mail_topics}}">Tell us which one</a>.</p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec s-a" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="h-lg">Questions, answered</h2>
+      <p class="sec-sub">The answers play on their own, one after another. Pick any question to jump to it. Can’t find yours? <a class="textlink" href="{{mail_general}}">Email us</a>.</p>
+    </div>
+    <div class="faqx" data-scene data-mode="tabs" data-steps="{{nFaq}}" data-interval="9000" aria-label="Frequently asked questions, answered one after another">
+      <div class="fq-list">{{faq_list}}</div>
+      <div class="fq-chat">
+        <div class="fq-head"><img src="assets/logo.png" width="30" height="30" alt=""><b>{{brand}}</b><span class="pill live"><i class="pulse"></i>Answering</span><button class="scn-toggle" type="button" data-toggle aria-label="Pause or play the answers"><span aria-hidden="true"></span></button></div>
+        <div class="fq-body">{{faq_items}}</div>
+        <p class="fq-foot fine">Questions and answers come from this page. This is not a live chat.</p>
+        <i class="bar" data-bar aria-hidden="true"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec s-c final" id="contact">
+  <div class="wrap">
+    <div class="final-grid">
+      <div class="rv">
+        <h2 class="h-lg">Tell us what you want to build.</h2>
+        <p class="sec-sub">Pick what you have in mind, then send a note, call, message us on WhatsApp or book time directly. Whichever is quickest for you.</p>
+        <div class="bchips" role="group" aria-label="What are you thinking about?">{{chips}}</div>
+        <div class="quick">
+          <a class="btn btn-brass btn-lg" href="{{book}}" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+          <a class="btn btn-ghost btn-lg" href="{{wa_general}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp</a>
+        </div>
+        <ul class="clist light">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><div><small>Email</small><a href="mailto:{{email}}">{{email}}</a></div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><div><small>United States</small><a href="tel:{{usTel}}">{{usPhone}}</a></div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><div><small>Pakistan and WhatsApp</small><a href="{{wa_general}}" target="_blank" rel="noopener">{{pkPhone}}</a></div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><div><small>Kuala Lumpur, Malaysia</small><a href="tel:{{myTel}}">{{myPhone}}</a></div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><div><small>Locations</small><span>Pakistan and Kuala Lumpur, Malaysia</span></div></li>
+        </ul>
+        <p class="khi"><span class="dot" aria-hidden="true"></span><span>Karachi right now: <b class="mono" id="khiTime">checking the clock</b></span></p>
+        <p class="khi"><span class="dot" aria-hidden="true"></span><span>Kuala Lumpur right now: <b class="mono" id="klTime">checking the clock</b></span></p>
+        <div class="next" data-scene data-steps="4" data-interval="2600" aria-label="What happens after you send a brief">
+          <h3>What happens next</h3>
+          <ol>
+            <li data-s="1"><span>1</span>You send a brief</li>
+            <li data-s="2"><span>2</span>We reply by your preferred method</li>
+            <li data-s="3"><span>3</span>We scope it together</li>
+            <li data-s="4"><span>4</span>You get a written proposal before any work or sensitive data</li>
+          </ol>
+          <i class="bar" data-bar aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <form class="form rv" id="leadForm" name="contact" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hand">Rough notes are fine. You do not need a polished brief.</p>
+        <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="product_or_service_id" id="fId" value="general">
+        <input type="hidden" name="page_url" id="fUrl" value="">
+        <input type="hidden" name="utm" id="fUtm" value="">
+        <input type="hidden" name="submission_source" value="website-contact-section">
+        <div class="f2">
+          <div class="field"><label for="fName">Name <abbr title="required">*</abbr></label><input id="fName" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="fEmail">Business email <abbr title="required">*</abbr></label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="fCo">Company</label><input id="fCo" name="company" autocomplete="organization"></div>
+          <div class="field"><label for="fWeb">Website</label><input id="fWeb" name="website" type="url" inputmode="url" placeholder="https://"></div>
+          <div class="field"><label for="fPh">Phone (optional)</label><input id="fPh" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="fReg">Region</label>
+            <select id="fReg" name="region"><option value="">Select</option><option>United States</option><option>United Kingdom</option><option>Europe</option><option>Gulf region</option><option>Other</option></select></div>
+        </div>
+        <div class="field"><label for="fInt">Interested in</label>
+          <select id="fInt" name="interest">{{interest_options}}</select></div>
+        <div class="field"><label for="fMsg">Message</label><textarea id="fMsg" name="message" rows="4"></textarea></div>
+        <div class="f2">
+          <div class="field"><label for="fBud">Estimated budget (optional)</label>
+            <select id="fBud" name="budget"><option value="">Prefer not to say</option><option>Under $2,000</option><option>$2,000 to $5,000</option><option>$5,000 to $15,000</option><option>$15,000 to $50,000</option><option>$50,000 and above</option></select></div>
+          <div class="field"><label for="fCm">Preferred contact method</label>
+            <select id="fCm" name="contact_method"><option>Email</option><option>Phone</option><option>WhatsApp</option></select></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="fConsent" name="consent" required> I agree that eXPRTSOL may contact me about this inquiry, as described in the <a href="legal/privacy/">privacy policy</a>. Please do not include sensitive documents or personal data in the message.</label>
+        <p class="ferr" id="fErr" role="alert" hidden></p>
+        <button class="btn btn-brass btn-lg" id="fBtn" type="submit">Send inquiry</button>
+        <div class="fallback" id="fFallback" hidden>
+          <p></p>
+          <div class="fb-row"><a class="btn btn-ghost" id="fMail" href="#">Open in your email app</a><button class="btn btn-ghost" id="fCopy" type="button">Copy message</button><a class="btn btn-ghost" id="fWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+        </div>
+        <p class="ok" id="fOk" role="status" hidden>Thanks. Your inquiry was received. We will reply by email or your preferred method.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="logo" href="#top" aria-label="eXPRTSOL home">{{logo}}</a>
+      <p>AI products and custom software engineering.</p>
+      <p class="foot-c"><a href="mailto:{{email}}">{{email}}</a><br><a href="tel:{{usTel}}">{{usPhone}}</a><br><a href="{{wa_general}}" target="_blank" rel="noopener">WhatsApp {{pkPhone}}</a><br><a href="tel:{{myTel}}">{{myPhone}}</a> (Malaysia)</p>
+      <p class="foot-loc">Pakistan · Kuala Lumpur, Malaysia</p>
+    </div>
+    <nav class="foot-col" aria-label="Products and services"><h3>Explore</h3><a href="#concierge">AI Real Estate Concierge</a><a href="#catalog">AI products</a><a href="#services">Services</a><a href="#solutions">AI solutions</a><a href="#industries">Industries</a></nav>
+    <nav class="foot-col" aria-label="Company"><h3>Company</h3><a href="#work">Our work</a><a href="#process">Delivery process</a><a href="#pricing">Pricing</a><a href="#responsible">Responsible AI</a><a href="#resources">Resources</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+    <nav class="foot-col" aria-label="Legal"><h3>Legal</h3>
+      <a href="legal/privacy/">Privacy policy</a><a href="legal/terms/">Terms and conditions</a><a href="legal/cookies/">Cookie policy</a>
+    </nav>
+  </div>
+  <div class="wrap foot-all"><nav aria-label="All services"><h3>All services</h3><ul>{{foot_services}}</ul></nav><nav aria-label="All AI packages"><h3>AI packages</h3><ul>{{foot_packages}}</ul></nav></div>
+  <div class="wrap foot-base"><span>© <span id="yr">2026</span> eXPRTSOL. All rights reserved.</span><span>Prices in USD. Demos use sample data.</span></div>
+</footer>
+
+<div class="mbar" aria-label="Quick contact">
+  <a href="tel:{{usTel}}"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a href="{{wa_general}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a href="{{book}}" target="_blank" rel="noopener" class="main"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Book</a>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
