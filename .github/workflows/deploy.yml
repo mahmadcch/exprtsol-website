@@ -1,0 +1,60 @@
+# Builds the site on GitHub (free minutes) and sends the finished dist/ folder to Netlify.
+# This replaces Netlify's own Git build, so Netlify build credits are not used for builds.
+# Deploys only when site files change. Log files (reports/) never trigger a deploy.
+name: Deploy to Netlify
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "build.mjs"
+      - "netlify.toml"
+      - "package.json"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: netlify-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build site
+        run: node build.mjs
+
+      - name: SEO audit (must pass before deploy)
+        run: python3 tools/seo-audit.py dist
+
+      - name: Check Netlify secrets
+        id: secrets
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "::warning::NETLIFY_AUTH_TOKEN or NETLIFY_SITE_ID is missing. Build passed, deploy skipped."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy dist/ to Netlify (production)
+        if: steps.secrets.outputs.ready == 'true'
+        run: >
+          npx --yes netlify-cli@17 deploy
+          --dir=dist --prod
+          --site="$NETLIFY_SITE_ID" --auth="$NETLIFY_AUTH_TOKEN"
+          --message="GitHub Actions ${GITHUB_SHA::7}"
