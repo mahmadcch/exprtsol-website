@@ -10,3 +10,14 @@ One entry per day. Newest at the bottom.
 - Netlify form "contact": exists. 0 submissions.
 - Pages seen indexed (web search `site:exprtsol.com`): 0 seen. Web search is approximate, not Search Console.
 - Approximate positions (web search, top ~10-25 results seen): "eXPRTSOL" not seen; "eXPRTSOL AI agents" not seen; "AI agents for real estate agencies" not seen; "AI real estate concierge" not seen; "AI automation agency Pakistan" not seen; "AI automation agency Malaysia" not seen; "premium business website design" not seen; "AI chatbot for business WhatsApp" not seen.
+
+## 2026-11-24 (Tuesday)
+- Build: OK. Pages built: 23 (21 indexable + 404 + thank-you, both noindex). In sitemap: 21. Sitemap and build match.
+- Audit: problems 0, broken links 0, duplicate titles 0, orphans 0. Nothing to fix.
+- Live deploy: the last two main commits (ef90c85, 020abc6) FAILED on Netlify ("Unrecognized Git contributor"). Live site is still the older ready deploy (6b0480c9, 2026-11-23 18:07). Site is up, but newer commits are not live. No SEO source change is waiting, so nothing is lost yet.
+- Live page check (WebFetch): not possible again (URL permission prompt not answered). Not verified.
+- Search Console sitemap: submitted 21, indexed 0, errors 0, warnings 0 (last read by Google 2026-11-23).
+- Search Console inspection (10 URLs): 1 indexed (home page, verdict PASS, canonical OK). 8 "Discovered - currently not indexed". 1 "URL is unknown to Google" (packages/ai-lead-assistant). Indexed: 1 of 10.
+- Search Console performance (28 days): no data yet. Clicks 0, impressions 0, average position n/a.
+- Netlify form "contact": exists. 0 submissions.
+- Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen.
