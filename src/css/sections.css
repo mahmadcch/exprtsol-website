@@ -37,8 +37,12 @@
 .race2{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;border:1px solid var(--card-b);border-radius:24px;padding:clamp(16px,3vw,28px);background:linear-gradient(180deg,rgba(20,35,90,.5),rgba(8,14,40,.8));overflow:hidden;box-shadow:0 50px 90px -60px #000}
 .rc-clock{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 20px}
 .rc-lbl{display:inline-flex;gap:10px;align-items:center;color:var(--mut);font-weight:600}
-.rc-time{display:grid;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:500;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:right}
-.rc-time>span{grid-area:1/1}
+.rc-time{display:grid;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:500;text-align:right}
+/* the gold gradient is clipped to each time on its own: clipping the parent painted all four stacked times at once */
+.rc-time>span{grid-area:1/1;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rc-time>span:not(:last-child){visibility:hidden}
+.ready .rc-time>span{visibility:hidden}
+.ready .rc-time>span.on{visibility:visible}
 .rc-track{grid-column:1/-1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
 .rc-track i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--p,.25));background:var(--metal);transition:transform 1s var(--ease)}
 .lane{position:relative;border-radius:18px;padding:20px 20px 8px;border:1px solid var(--line);display:grid;gap:14px;align-content:start}
