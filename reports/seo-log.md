@@ -21,3 +21,15 @@ One entry per day. Newest at the bottom.
 - Search Console performance (28 days): no data yet. Clicks 0, impressions 0, average position n/a.
 - Netlify form "contact": exists. 0 submissions.
 - Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen.
+
+## 2026-11-25 (Wednesday)
+- Build: OK. Pages built: 23 (21 indexable + 404 + thank-you, both noindex). In sitemap: 21. Sitemap and build match.
+- Audit: problems 0, broken links 0, duplicate titles 0, orphans 0.
+- Live deploy: Netlify deploy 6b05c6ab is ready and is main commit d2cc095 (deployed by GitHub Actions, run succeeded). Latest main = live.
+- Live page check (WebFetch): not possible again (permission prompt not answered). Not verified directly. Search Console crawls on 2026-11-24 show correct canonicals.
+- Search Console sitemap: submitted 21, indexed 0 (counter still lagging), errors 0, warnings 0 (last read by Google 2026-11-23).
+- Search Console inspection (10 URLs): 9 indexed, 1 "Discovered - currently not indexed" (packages/workflow-automation). Indexed: 9 of 10 (yesterday 1 of 10).
+- Search Console performance (28 days): clicks 0, impressions 1, CTR 0%, average position 1.0 (home page, 1 impression; no query data returned).
+- Fix pushed: Product schema "brand" on the home page now has an inline type (Brand, eXPRTSOL). Search Console warned "Invalid object type for field brand". No visible content changed.
+- Netlify form "contact": exists. 0 submissions.
+- Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen.

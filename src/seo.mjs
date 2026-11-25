@@ -102,7 +102,7 @@ export const pageSchema = (key, modified) => {
 
 export const homeSchema = (modified) => {
   const concierge = {
-    '@type': 'Product', '@id': `${site.url}/#concierge`, name: 'AI Real Estate Lead Concierge', brand: { '@id': `${site.url}/#org` }, category: 'AI reception and call automation', image: `${site.url}/assets/og-image.png`,
+    '@type': 'Product', '@id': `${site.url}/#concierge`, name: 'AI Real Estate Lead Concierge', brand: { '@type': 'Brand', name: 'eXPRTSOL' }, category: 'AI reception and call automation', image: `${site.url}/assets/og-image.png`,
     description: 'Managed AI voice and website agents that answer, qualify, schedule, route and record real estate inquiries.', url: `${site.url}/#concierge`,
     offers: D.plans.map((p) => offer(p.price, { name: p.name, url: `${site.url}/#flagship-pricing`, ...(p.unit === '/month' ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price, priceCurrency: 'USD', unitCode: 'MON' } } : {}) })),
   };
