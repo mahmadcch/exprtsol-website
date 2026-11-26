@@ -33,3 +33,15 @@ One entry per day. Newest at the bottom.
 - Fix pushed: Product schema "brand" on the home page now has an inline type (Brand, eXPRTSOL). Search Console warned "Invalid object type for field brand". No visible content changed.
 - Netlify form "contact": exists. 0 submissions.
 - Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen.
+
+## 2026-11-26 (Thursday)
+- Build: OK. Pages built: 23 (21 indexable + 404 + thank-you, both noindex). In sitemap: 21. Sitemap and build match.
+- Audit: problems 0, broken links 0, duplicate titles 0, orphans 0. Nothing to fix.
+- Live deploy: Netlify deploy 6b065aa1 is ready and is main commit 4ba6d0a (GitHub Actions). Latest main = live.
+- Live page check (WebFetch): home, privacy and 3 pages load (200); titles and canonicals match the build. robots.txt allows crawling and names the sitemap. llms.txt loads. Live sitemap.xml has 21 URLs (checked with a cache-busting query string). Note: a plain fetch of /sitemap.xml returned an old 1-URL file from before launch. This looks like a WebFetch cache, not the site: Google read 21 URLs on 2026-11-25.
+- Search Console sitemap: submitted 21, indexed 0 (counter still lagging), errors 0, warnings 0 (last read by Google 2026-11-25).
+- Search Console inspection (10 URLs): 9 indexed. 1 "URL is unknown to Google" (packages/workflow-automation; yesterday it was "Discovered - currently not indexed"). Indexed: 9 of 10 (yesterday 9 of 10). Home rich-result warning "Invalid object type for field brand" is from the crawl of 2026-11-25 01:54 UTC, before yesterday's fix was deployed (03:48 UTC); recheck after the next crawl.
+- Search Console performance (28 days): clicks 2, impressions 6, CTR 33.3%, average position 2.7. All on the home page. No query rows returned (Google hides rare queries).
+- Netlify form "contact": exists. 0 submissions.
+- Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
+- Changes today: none (log entry only).
