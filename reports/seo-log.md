@@ -45,3 +45,15 @@ One entry per day. Newest at the bottom.
 - Netlify form "contact": exists. 0 submissions.
 - Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
 - Changes today: none (log entry only).
+
+## 2026-11-27 (Friday)
+- Build: OK. Pages built: 23 (21 indexable + 404 + thank-you, both noindex). In sitemap: 21. Sitemap and build match.
+- Audit: problems 0, broken links 0, duplicate titles 0, orphans 0. Nothing to fix.
+- Live deploy: Netlify current deploy 6b065aa1 is ready (main commit 4ba6d0a, GitHub Actions run succeeded). Newer main commits only touch reports/, which does not trigger a deploy by design. Site files on main = live.
+- Live page check (WebFetch): not possible again (URL permission prompt not answered). Not verified directly. Search Console crawls on 2026-11-24 show correct canonicals.
+- Search Console sitemap: submitted 21, indexed 0 (counter still lagging), errors 0, warnings 0 (last read by Google 2026-11-25).
+- Search Console inspection (10 URLs): 9 indexed. 1 "Discovered - currently not indexed" (packages/workflow-automation; yesterday "URL is unknown to Google", so Google now knows it). Indexed: 9 of 10 (yesterday 9 of 10). Home page last crawled 2026-11-25 01:54 UTC, before the brand fix deploy, so the "Invalid object type for field brand" warning is still from the old crawl. Recheck after the next crawl.
+- Search Console performance (28 days): clicks 2, impressions 6, CTR 33.3%, average position 2.7. All on the home page. No query rows returned (Google hides rare queries).
+- Netlify form "contact": exists. 0 submissions.
+- Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
+- Changes today: none (log entry only).
