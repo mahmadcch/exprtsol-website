@@ -57,3 +57,15 @@ One entry per day. Newest at the bottom.
 - Netlify form "contact": exists. 0 submissions.
 - Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
 - Changes today: none (log entry only).
+
+## 2026-11-28 (Saturday)
+- Build: OK. Pages built: 23 (21 indexable + 404 + thank-you, both noindex). In sitemap: 21. Sitemap and build match.
+- Audit: problems 0, broken links 0, duplicate titles 0, orphans 0. Nothing to fix.
+- Live deploy: Netlify current deploy 6b065aa1 is ready (main commit 4ba6d0a). No site files changed on main since then (only reports/). Site files on main = live.
+- Live page check (WebFetch): NOT DONE this run. All 8 fetches were blocked by the fetch permission layer (permission prompt not answered). Live titles, canonicals, robots.txt and sitemap not verified directly today. Search Console below shows Google can read the site.
+- Search Console sitemap: submitted 21, indexed 0 (counter still lagging), errors 0, warnings 0 (last read by Google 2026-11-25).
+- Search Console inspection (10 URLs): 9 indexed. 1 "Discovered - currently not indexed" (packages/workflow-automation, same as yesterday). Indexed: 9 of 10 (yesterday 9 of 10). Home page last crawled 2026-11-25 01:54 UTC, before the brand fix deploy, so the "Invalid object type for field brand" warning is still from the old crawl. Other home warnings are optional Product/Merchant fields (review, aggregateRating, return policy, shipping): not fixed, would need real data.
+- Search Console performance (28 days): clicks 2, impressions 8, CTR 25.0%, average position 26.6. Home page: 2 clicks, 6 impressions, position 2.7. New: services/custom-ai-integrations, 2 impressions, position 98.5, for the query "custom whisper integration solutions".
+- Netlify form "contact": exists. 0 submissions.
+- Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
+- Changes today: none (log entry only).
