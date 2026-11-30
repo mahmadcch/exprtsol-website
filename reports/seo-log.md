@@ -81,3 +81,15 @@ One entry per day. Newest at the bottom.
 - Netlify form "contact": exists. 0 submissions.
 - Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
 - Changes today: none (log entry only).
+
+## 2026-11-30 (Monday)
+- Build: OK. Pages built: 23 (21 indexable + 404 + thank-you, both noindex). In sitemap: 21. Sitemap and build match.
+- Audit: problems 0, broken links 0, duplicate titles 0, orphans 0. Nothing to fix.
+- Live deploy: Netlify current deploy 6b065aa1 is ready (main commit 4ba6d0a, GitHub Actions). No site files changed on main since then (only reports/). Site files on main = live.
+- Live page check (WebFetch): NOT DONE this run. All 8 fetches were blocked by the fetch permission layer (permission prompt not answered; same as 2026-11-28 and 2026-11-29). Live titles, canonicals, robots.txt and sitemap not verified directly today.
+- Search Console sitemap: submitted 21, indexed 0 (counter still lagging), errors 0, warnings 0 (last read by Google 2026-11-28 22:14 UTC).
+- Search Console inspection (10 URLs): 9 indexed. 1 "Discovered - currently not indexed" (packages/workflow-automation, unchanged; yesterday "URL is unknown to Google"). Indexed: 9 of 10 (yesterday 9 of 10). Home page was last crawled 2026-11-25 01:54 UTC, before the brand fix deploy, so the "Invalid object type for field brand" warning is still from the old crawl. Other warnings are optional Product/Merchant fields (review, aggregateRating, shippingDetails, return policy): not fixed, would need real data.
+- Search Console performance (28 days, 2026-11-01 to 2026-11-29): clicks 3, impressions 15, CTR 20.0%, average position 33.7 (same as yesterday). Pages: home 2 clicks / 6 impressions / pos 2.7; services/ai-native-web 1 click / 1 impr / pos 3; services/custom-ai-integrations 0 / 4 / pos 97.3; services/document-intelligence 0 / 2 / pos 43.5; packages/document-intelligence-pilot 0 / 1 / pos 6; services/knowledge-rag 0 / 1 / pos 4. Queries: "custom whisper integration solutions" (4 impr, pos 97.3), "ai document extraction solutions line items amount" (1 impr, pos 75).
+- Netlify form "contact": exists. 0 submissions.
+- Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
+- Changes today: none (log entry only).
