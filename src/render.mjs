@@ -19,8 +19,8 @@ const stageShell = (label, inner, n, narrHtml, interval = 2600, extra = '') => `
   <i class="bar" data-bar aria-hidden="true"></i>
 </div>`;
 const narr = (steps) => `<ol class="narr">${steps.map((s, k) => `<li><button type="button" data-go="${k + 1}" data-label="${esc(s[0])}"><span class="n">${k + 1}</span><span class="nt"><b>${esc(s[0])}</b>${s[1] ? `<small>${esc(s[1])}</small>` : ''}</span></button></li>`).join('')}</ol>`;
-const faqList = (items) => `<div class="mini-faq">${items.map((f) => `<details class="qa"><summary><span>${esc(f[0])}</span></summary><div class="ans"><p>${esc(f[1])}</p></div></details>`).join('')}</div>`;
-const painList = (items) => `<ul class="pain">${items.map((p) => `<li>${ic('x', 'sm')}<span>${esc(p)}</span></li>`).join('')}</ul>`;
+export const faqList = (items) => `<div class="mini-faq">${items.map((f) => `<details class="qa"><summary><span>${esc(f[0])}</span></summary><div class="ans"><p>${esc(f[1])}</p></div></details>`).join('')}</div>`;
+export const painList = (items) => `<ul class="pain">${items.map((p) => `<li>${ic('x', 'sm')}<span>${esc(p)}</span></li>`).join('')}</ul>`;
 export const gTitle = (g) => D.groups[g].title;
 
 // ---------- 12 services ----------

@@ -6,6 +6,7 @@
 import * as D from './data.mjs';
 import { svc, solX } from './svc.mjs';
 import { legal, legalOrder, updated as legalUpdated } from './legal.mjs';
+import { products, industries, partners, byslug, indBySlug } from './products.mjs';
 
 export const overrides = {
   home: {
@@ -27,7 +28,7 @@ export const titleLead = {
   'services/business-process-automation': 'Business Process Automation',
   'services/knowledge-rag': 'RAG and Knowledge Base Systems',
   'services/document-intelligence': 'AI Document Processing',
-  'services/ai-agents': 'AI Agent Development',
+  'services/ai-agents': 'Custom AI Agent Development Services',
   'services/custom-ai-integrations': 'Custom AI Integration Services',
   'packages/ai-lead-assistant': 'AI Lead Assistant for Websites',
   'packages/workflow-automation': 'Workflow Automation Package',
@@ -47,10 +48,31 @@ export const pagesIndex = [
   ...D.solutions.map((s) => ({ key: `packages/${s.id}`, kind: 'package', id: s.id, name: s.name })),
 ];
 
+export const landingPages = [
+  ...products.map((p) => ({ key: `products/${p.slug}`, kind: 'product', id: p.slug, name: p.name, brand: p.brand })),
+  { key: 'partners', kind: 'partners', id: 'partners', name: 'White label AI partner program' },
+  ...industries.map((i) => ({ key: `industries/${i.slug}`, kind: 'industry', id: i.slug, name: i.name })),
+];
+
+export const landingSchema = (key, modified) => {
+  const [kind, id] = key.split('/'), m = meta(key), u = url(key);
+  const isP = kind === 'products', isI = kind === 'industries';
+  const rec = isP ? byslug[id] : isI ? indBySlug[id] : null;
+  const name = isP ? rec.name : isI ? rec.name : 'White label AI partner program';
+  const faq = isP ? rec.faq : isI ? rec.faq : partners.faq;
+  const parent = isP ? ['Products', `${site.url}/#catalog`] : isI ? ['Industries', `${site.url}/#industries`] : null;
+  const svcNode = { '@type': 'Service', '@id': `${u}#service`, name: isP ? `${rec.name} (${rec.brand})` : name, description: m.description, serviceType: isP ? rec.name : isI ? `AI automation for ${rec.name.toLowerCase()}` : 'White label AI automation', provider: { '@id': `${site.url}/#org` }, areaServed: 'Worldwide', url: u };
+  return { '@context': 'https://schema.org', '@graph': [org, website, { '@type': 'WebPage', '@id': `${u}#page`, url: u, name: m.title, description: m.description, isPartOf: { '@id': `${site.url}/#website` }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}), about: { '@id': `${u}#service` } },
+    svcNode, crumbs([['Home', `${site.url}/`], ...(parent ? [parent] : []), [name, u]]), faqNode(faq)] };
+};
+
 export const legalPages = legalOrder.map((id) => ({ key: `legal/${id}`, id, name: legal[id].h1 }));
 
 export const meta = (key) => {
   if (overrides[key]) return overrides[key];
+  if (key.startsWith('products/')) { const p = byslug[key.split('/')[1]]; return { title: p.title, description: p.desc }; }
+  if (key.startsWith('industries/')) { const i = indBySlug[key.split('/')[1]]; return { title: i.title, description: i.desc }; }
+  if (key === 'partners') return { title: partners.title, description: partners.desc };
   if (key.startsWith('legal/')) { const l = legal[key.split('/')[1]]; return { title: l.title, description: l.description }; }
   const [kind, id] = key.split('/');
   if (kind === 'services') {
@@ -137,7 +159,7 @@ ${noindex ? '' : `<link rel="canonical" href="${site.url}/${canonicalPath}">
 ${extra}`;
 
 // ---------- machine-readable outputs ----------
-export const sitemap = (today) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['', 1.0, today], ...pagesIndex.map((p) => [p.key + '/', 0.8, today]), ...legalPages.map((p) => [p.key + '/', 0.3, legalUpdated])].map(([p, pr, lm]) => `  <url><loc>${site.url}/${p}</loc><lastmod>${lm}</lastmod><priority>${pr.toFixed(1)}</priority></url>`).join('\n')}\n</urlset>\n`;
+export const sitemap = (today) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['', 1.0, today], ...pagesIndex.map((p) => [p.key + '/', 0.8, today]), ...landingPages.map((p) => [p.key + '/', 0.8, today]), ...legalPages.map((p) => [p.key + '/', 0.3, legalUpdated])].map(([p, pr, lm]) => `  <url><loc>${site.url}/${p}</loc><lastmod>${lm}</lastmod><priority>${pr.toFixed(1)}</priority></url>`).join('\n')}\n</urlset>\n`;
 
 export const robots = () => `# eXPRTSOL robots.txt
 User-agent: *
@@ -168,6 +190,13 @@ export const llmsTxt = () => `# ${site.name}
 ## Flagship product
 - [AI Real Estate Lead Concierge](${site.url}/#concierge): managed voice and website agents for real estate. 14-day pilot $950, then $895 to $5,995 per month.
 
+## AI agents (built to your scope, priced by quote)
+${products.map((p) => `- [${p.name} (${p.brand})](${url('products/' + p.slug)}): ${p.desc}`).join('\n')}
+- [White label partner program](${url('partners')}): ${partners.desc}
+
+## Industries
+${industries.map((i) => `- [${i.name}](${url('industries/' + i.slug)}): ${i.desc}`).join('\n')}
+
 ## Services (three levels each: Starter, Standard, Premium)
 ${D.services.map((s) => `- [${s.name}](${url('services/' + s.id)}): ${svc[s.id].promise} From ${money(s.from)}${s.time ? ', ' + s.time : ''}.`).join('\n')}
 
@@ -186,6 +215,7 @@ ${legalPages.map((p) => `- [${p.name}](${url(p.key)})`).join('\n')}
 export const llmsFull = () => `# ${site.name}: full content for AI assistants\n\n${llmsTxt().split('\n').slice(2, 3).join('')}\n\nAll prices are USD starting points. Standard and Premium levels are typical scopes; the final scope and price are confirmed in a written proposal.\n\n` +
   D.services.map((s) => { const c = svc[s.id]; return `## ${s.name}\n${c.promise}\nURL: ${url('services/' + s.id)}\nProblems it solves: ${c.pain.join(' ')}\nHow it works: ${c.story.map((x, i) => `${i + 1}. ${x[0]}: ${x[1]}`).join(' ')}\nLevels:\n${c.tiers.map((t, i) => `- ${t.n}: from ${money(t.price || s.from)}${(t.time || s.time) ? ', ' + (t.time || s.time) : ''}. ${t.fit} Includes: ${t.items.join('; ')}.`).join('\n')}\nFAQ:\n${c.faq.map((f) => `Q: ${f[0]}\nA: ${f[1]}`).join('\n')}\n`; }).join('\n') +
   '\n' + D.solutions.map((s) => `## ${s.name} (package)\n${s.summary} ${s.body}\nURL: ${url('packages/' + s.id)}\nPrice: ${s.prefix}${money(s.price)} ${s.unit}. Delivery: ${s.delivery}.\nIncluded: ${s.included.join('; ')}.\nNot included: ${s.excluded.join('; ')}.\nFAQ:\n${solX[s.id].faq.map((f) => `Q: ${f[0]}\nA: ${f[1]}`).join('\n')}\n`).join('\n') +
+  '\n' + products.map((p) => `## ${p.name} (${p.brand})\n${p.def}\nURL: ${url('products/' + p.slug)}\nPricing: by written quote.\nDeliverables: ${p.deliver.join('; ')}\nDoes not: ${p.doesnt.join(' ')}\nSafeguards: ${p.safe.join(' ')}\nFAQ:\n${p.faq.map((f) => `Q: ${f[0]}\nA: ${f[1]}`).join('\n')}\n`).join('\n') +
   '\n## General FAQ\n' + D.faq.map((f) => `Q: ${f.q}\nA: ${f.a}`).join('\n') + '\n';
 
 export const catalog = (today) => JSON.stringify({
@@ -193,6 +223,7 @@ export const catalog = (today) => JSON.stringify({
   site: { name: site.name, url: site.url, email: site.email, phoneUS: site.usPhone, whatsapp: site.pkPhone, phoneMY: site.myPhone },
   flagship: { name: 'AI Real Estate Lead Concierge', plans: D.plans.map((p) => ({ id: p.id, name: p.name, price: p.price, unit: p.unit, voiceMinutes: p.minutes })) },
   services: D.services.map((s) => ({ id: s.id, name: s.name, url: url('services/' + s.id), from: s.from, time: s.time || null, levels: svc[s.id].tiers.map((t) => ({ name: t.n, from: t.price || s.from, time: t.time || s.time || null, fit: t.fit, includes: t.items })) })),
+  agents: products.map((p) => ({ id: p.slug, name: p.name, brand: p.brand, url: url('products/' + p.slug), pricing: 'by written quote', primaryKeyword: p.kw })),
   packages: D.solutions.map((s) => ({ id: s.id, name: s.name, url: url('packages/' + s.id), price: s.price, priceIsStartingPoint: !!s.prefix, unit: s.unit, delivery: s.delivery, included: s.included, notIncluded: s.excluded })),
   faq: D.faq.map((f) => ({ q: f.q, a: f.a })),
 }, null, 2);

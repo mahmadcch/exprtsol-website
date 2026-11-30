@@ -23,14 +23,14 @@
     <nav class="nav-links" id="navlinks" aria-label="Primary">
       <div class="dd">
         <button class="dd-btn" aria-expanded="false" aria-controls="dd-products">Products <svg class="ic sm"><use href="#i-chev"/></svg></button>
-        <div class="dd-panel" id="dd-products">
+        <div class="dd-panel wide" id="dd-products">
           <a class="dd-card" href="#concierge">
             <span class="dd-badge">Flagship</span>
             <strong>AI Real Estate Lead Concierge</strong>
             <span>Voice and website agents that answer, qualify, schedule, route and record.</span>
           </a>
-          <a href="#catalog">All AI products</a>
-          <a href="#solutions">AI solution packages</a>
+          <div class="dd-cols">{{nav_products}}</div>
+          <a class="dd-all" href="partners/">White label partner program</a>
         </div>
       </div>
       <div class="dd">
