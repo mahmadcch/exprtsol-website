@@ -93,3 +93,15 @@ One entry per day. Newest at the bottom.
 - Netlify form "contact": exists. 0 submissions.
 - Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
 - Changes today: none (log entry only).
+
+## 2026-12-01 (Tuesday)
+- Build: OK. Pages built: 23 (21 indexable + 404 + thank-you, both noindex). In sitemap: 21. Sitemap and build match.
+- Audit: problems 0, broken links 0, duplicate titles 0, orphans 0. Nothing to fix.
+- Live deploy: Netlify current deploy 6b065aa1 is ready (same as before). No site files changed on main since 4ba6d0a (only reports/). Site files on main = live.
+- Live page check (WebFetch): NOT DONE this run. All 8 fetches were blocked (PROVENANCE_REQUIRED, permission prompt not answered; same as 2026-11-28 to 2026-11-30). Live titles, canonicals, robots.txt and sitemap not verified directly today.
+- Search Console sitemap: submitted 21, indexed 0 (counter still lagging), errors 0, warnings 0 (last read by Google 2026-11-28 22:14 UTC).
+- Search Console inspection (10 URLs): 8 indexed. Not indexed: packages/workflow-automation ("URL is unknown to Google", unchanged) and /about/ ("unknown to Google"; this URL does not exist on the site, it was a wrong pick by the checker, not a fault). So 8 of 9 real pages indexed (yesterday 9 of 10 with a different set). Home last crawled 2026-11-25 01:54 UTC, before the brand fix, so the "Invalid object type for field brand" warning is still from the old crawl. Other warnings are optional Merchant/Product fields: not fixed (needs real data).
+- Search Console performance (28 days, 2026-11-03 to 2026-11-30): clicks 3, impressions 19, CTR 15.8%, average position 32.8. Pages: home 2 clicks / 8 impr / pos 6; services/ai-native-web 1 / 1 / 3; services/custom-ai-integrations 0 / 4 / 97.3; services/document-intelligence 0 / 4 / 43.3; packages/document-intelligence-pilot 0 / 1 / 6; services/knowledge-rag 0 / 1 / 4. Queries: "custom whisper integration solutions" (4 impr, pos 97.3), "ai document extraction solutions line items amount" (1 impr, pos 75).
+- Netlify form "contact": exists. 0 submissions.
+- Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
+- Changes today: none (log entry only).
