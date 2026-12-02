@@ -122,7 +122,7 @@ ul,ol{padding:0;list-style:none}
 .tabs-h button[aria-selected="true"]{background:var(--metal);color:#1a1405;border-color:transparent}
 .arrows{display:flex;gap:8px}
 .arrows button{width:46px;height:46px;border-radius:50%;background:none;border:1px solid rgba(190,205,240,.25);display:grid;place-items:center;color:#fff;transition:all .25s}
-.arrows button:first-child .ic{transform:rotate(180deg)}
+#prevSlide .ic{transform:rotate(180deg)}
 .arrows button:hover{border-color:var(--brass);color:var(--brass)}
 .viz-note{font-size:.82rem;color:#8e9ac0;text-align:center;margin-top:10px}
 /* console (hero visual) */
