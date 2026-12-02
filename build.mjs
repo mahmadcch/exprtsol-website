@@ -5,6 +5,8 @@ import { execSync } from 'node:child_process';
 import * as D from './src/data.mjs';
 import { map as R, esc, ic, brand, svcSection, solSection } from './src/render.mjs';
 import * as SEO from './src/seo.mjs';
+import { productBody, industryBody, partnersBody, hubBody, railHtml } from './src/pages.mjs';
+import { products, industries } from './src/products.mjs';
 import { legalHtml, legalOrder, legal, updated as legalUpdated } from './src/legal.mjs';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
@@ -70,6 +72,11 @@ const map = {
   head_home: SEO.headTags({ canonicalPath: '', title: SEO.meta('home').title, description: SEO.meta('home').description }),
   jsonld_home: SEO.ld(SEO.homeSchema(today)),
   jsonld_faq: SEO.ld(SEO.faqSchema()),
+  home_agents: `<ul class="rel-grid">${products.map((x) => `<li><a href="products/${x.slug}/">${ic(x.icon)}<span class="pn">${esc(x.name)}</span><span class="pp">from ${'$' + x.price.setup.toLocaleString('en-US')} + ${'$' + x.price.monthly.toLocaleString('en-US')}/mo</span></a></li>`).join('')}<li><a href="partners/">${ic('layers')}<span class="pn">White label partner program</span><span class="pp">Agencies</span></a></li></ul>`,
+  agents_rail: railHtml(),
+  nav_products: [products.slice(0, 5), products.slice(5)].map((g, k) => `<div><p class="dd-h">${k ? 'Operations and insight' : 'Customer-facing agents'}</p>${g.map((x) => `<a href="products/${x.slug}/">${esc(x.name)}</a>`).join('')}</div>`).join(''),
+  foot_products: products.map((x) => `<li><a href="products/${x.slug}/">${esc(x.name)}</a></li>`).join(''),
+  foot_industries: industries.map((x) => `<li><a href="industries/${x.slug}/">${esc(x.name)}</a></li>`).join('') + '<li><a href="partners/">White label partners</a></li>',
   foot_services: D.services.map((x) => `<li><a href="services/${x.id}/">${esc(x.name)}</a></li>`).join(''),
   foot_packages: D.solutions.map((x) => `<li><a href="packages/${x.id}/">${esc(x.name)}</a></li>`).join(''),
 };
@@ -93,7 +100,7 @@ const rel = (h, depth) => {
   const pre = depth ? '../'.repeat(depth) : './';
   return h.replace(/href="#contact"([^>]*?)data-pick="([^"]+)"/g, (m, a, id) => `href="${pre}?pick=${id}#contact"${a}data-pick="${id}"`)
     .replace(/href="#top"/g, `href="${pre}"`).replace(/href="#(?!i-)/g, `href="${pre}#`)
-    .replace(/(href|src)="(assets|services|packages|legal)\//g, `$1="${pre}$2/`);
+    .replace(/(href|src)="(assets|services|packages|legal|products|industries|partners)\//g, `$1="${pre}$2/`);
 };
 const sprite0 = sprite;
 const pageShell = ({ key, depth, title, description, body, schema, noindex = false }) => `<!DOCTYPE html>
@@ -149,6 +156,11 @@ for (const id of legalOrder) {
   fs.mkdirSync(dist(key), { recursive: true });
   fs.writeFileSync(dist(key + '/index.html'), pageShell({ key, depth: 2, title: m.title, description: m.description, body, schema: SEO.ld(SEO.legalSchema(key, legalUpdated)) })); pageCount++;
 }
+const writeLanding = (key, body) => { const m = SEO.meta(key); fs.mkdirSync(dist(key), { recursive: true }); fs.writeFileSync(dist(key + '/index.html'), pageShell({ key, depth: key.split('/').length, title: m.title, description: m.description, body, schema: SEO.ld(SEO.landingSchema(key, today)) })); pageCount++; };
+for (const p of products) writeLanding(`products/${p.slug}`, productBody(p));
+for (const i of industries) writeLanding(`industries/${i.slug}`, industryBody(i));
+writeLanding('partners', partnersBody());
+writeLanding('products', hubBody());
 // 404 (Netlify serves /404.html for unknown paths)
 fs.writeFileSync(dist('404.html'), pageShell({ key: '', depth: 0, title: 'Page not found | eXPRTSOL', description: 'This page does not exist. Use the links to find a service, an AI package or the contact form.', noindex: true,
   body: `<section class="sec tone-b nf"><div class="wrap"><p class="eyebrow">Error 404</p><h1 class="h-lg">That page is not here.</h1><p class="sec-sub">It may have moved. Pick a service or package below, or go back to the home page.</p><ul class="rel-grid">${D.services.map((x) => `<li><a href="services/${x.id}/">${ic(x.icon)}<span class="pn">${esc(x.name)}</span><span class="pp mono">from ${D.money(x.from)}</span></a></li>`).join('')}</ul><p><a class="btn btn-brass" href="./">Back to the home page</a></p></div></section>` }));

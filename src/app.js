@@ -230,6 +230,42 @@
     if (tabs[0]) tabs[0].style.setProperty('--hp', 0);
   }
 
+  /* ---------- ten-agent slider: moves by itself, pauses on hover, focus, the pause button and the global pause ---------- */
+  $$('[data-rail]').forEach(function (rail) {
+    var track = $('.ar-track', rail), cards = $$('.ar-card', rail), bar = $('[data-rail-bar]', rail), play = $('[data-rail-play]', rail);
+    var prev = $('[data-rail-prev]', rail), next = $('[data-rail-next]', rail);
+    var idx = 0, vis = false, user = false, hov = false, foc = false, raf = 0, t0 = 0, MS = 3800, settle = 0;
+    function stepPx() { var c = cards[0]; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 16) : 300; }
+    function perView() { return Math.max(1, Math.round((track.clientWidth + 16) / stepPx())); }
+    function maxIdx() { return Math.max(0, cards.length - perView()); }
+    function running() { return vis && !user && !hov && !foc && motionOn(); }
+    function kick() { cancelAnimationFrame(raf); t0 = 0; if (bar) bar.style.width = '0'; if (running()) raf = requestAnimationFrame(loop); }
+    function go(n) {
+      var m = maxIdx(); idx = n < 0 ? m : n > m ? 0 : n;
+      track.scrollTo({ left: idx * stepPx(), behavior: reduce ? 'auto' : 'smooth' }); kick();
+    }
+    function loop(ts) {
+      if (!running()) { raf = 0; return; }
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / MS); if (bar) bar.style.width = (p * 100) + '%';
+      if (p >= 1) { go(idx + 1); return; }
+      raf = requestAnimationFrame(loop);
+    }
+    track.addEventListener('scroll', function () { clearTimeout(settle); settle = setTimeout(function () { idx = Math.min(maxIdx(), Math.round(track.scrollLeft / stepPx())); }, 120); }, { passive: true });
+    if (prev) prev.addEventListener('click', function () { go(idx - 1); });
+    if (next) next.addEventListener('click', function () { go(idx + 1); });
+    if (play) play.addEventListener('click', function () {
+      user = !user; play.setAttribute('aria-pressed', String(user));
+      play.setAttribute('aria-label', user ? 'Resume the slider' : 'Pause the slider'); kick();
+    });
+    rail.addEventListener('mouseenter', function () { hov = true; kick(); });
+    rail.addEventListener('mouseleave', function () { hov = false; kick(); });
+    rail.addEventListener('focusin', function () { foc = true; kick(); });
+    rail.addEventListener('focusout', function () { foc = false; kick(); });
+    doc.addEventListener('motionchange', kick);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; kick(); }, { threshold: 0.3 }).observe(rail);
+  });
+
   /* ---------- generic tabs (data-tabs), optional auto-advance (data-autotabs) ---------- */
   $$('[data-tabs]').forEach(function (box) {
     var list = $('[role="tablist"]', box), bs = $$('[role="tab"]', box), auto = box.hasAttribute('data-autotabs'), idx = 0;

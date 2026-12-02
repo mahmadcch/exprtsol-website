@@ -12,15 +12,15 @@ export const mail = (topic, what) => `mailto:${site.email}?subject=${enc('Inquir
 export const wa = (text) => `${site.wa}?text=${enc(text)}`;
 export const brand = '<span class="bn"><i>e</i>XPRTSOL</span>';
 
-const stageShell = (label, inner, n, narrHtml, interval = 2600, extra = '') => `<div class="stage" data-scene data-steps="${n}" data-interval="${interval}"${extra} aria-label="Animated walkthrough: ${esc(label)}">
+export const stageShell = (label, inner, n, narrHtml, interval = 2600, extra = '') => `<div class="stage" data-scene data-steps="${n}" data-interval="${interval}"${extra} aria-label="Animated walkthrough: ${esc(label)}">
   <div class="stage-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="stage-t"><span class="pulse" aria-hidden="true"></span><span data-label>${esc(label)}</span></span><button class="scn-toggle" type="button" data-toggle aria-label="Pause or play this animation"><span aria-hidden="true"></span></button></div>
   <div class="stage-body">${inner}</div>
   ${narrHtml}
   <i class="bar" data-bar aria-hidden="true"></i>
 </div>`;
-const narr = (steps) => `<ol class="narr">${steps.map((s, k) => `<li><button type="button" data-go="${k + 1}" data-label="${esc(s[0])}"><span class="n">${k + 1}</span><span class="nt"><b>${esc(s[0])}</b>${s[1] ? `<small>${esc(s[1])}</small>` : ''}</span></button></li>`).join('')}</ol>`;
-const faqList = (items) => `<div class="mini-faq">${items.map((f) => `<details class="qa"><summary><span>${esc(f[0])}</span></summary><div class="ans"><p>${esc(f[1])}</p></div></details>`).join('')}</div>`;
-const painList = (items) => `<ul class="pain">${items.map((p) => `<li>${ic('x', 'sm')}<span>${esc(p)}</span></li>`).join('')}</ul>`;
+export const narr = (steps) => `<ol class="narr">${steps.map((s, k) => `<li><button type="button" data-go="${k + 1}" data-label="${esc(s[0])}"><span class="n">${k + 1}</span><span class="nt"><b>${esc(s[0])}</b>${s[1] ? `<small>${esc(s[1])}</small>` : ''}</span></button></li>`).join('')}</ol>`;
+export const faqList = (items) => `<div class="mini-faq">${items.map((f) => `<details class="qa"><summary><span>${esc(f[0])}</span></summary><div class="ans"><p>${esc(f[1])}</p></div></details>`).join('')}</div>`;
+export const painList = (items) => `<ul class="pain">${items.map((p) => `<li>${ic('x', 'sm')}<span>${esc(p)}</span></li>`).join('')}</ul>`;
 export const gTitle = (g) => D.groups[g].title;
 
 // ---------- 12 services ----------
