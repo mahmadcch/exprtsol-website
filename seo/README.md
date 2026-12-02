@@ -8,7 +8,7 @@ Branch: `seo/implementation-2026-11-30`. Research date: 2026-11-30. Nothing here
 | B. Competitor research summary | `B-competitor-summary.md` |
 | C. Keyword research spreadsheet (14 required columns) | `keyword-research.csv` |
 | D. Website keyword map | `keyword-map.csv`, `cannibalization-rules.md` |
-| E. Updated XML sitemap | `sitemap.xml` (35 URLs) |
+| E. Updated XML sitemap | `sitemap.xml` (36 URLs) |
 | F. Title and meta inventory | `title-meta-inventory.csv` |
 | G. Internal linking map | `internal-links.csv` |
 | H. Content cluster strategy for the ten agents | `H-content-clusters.md` |

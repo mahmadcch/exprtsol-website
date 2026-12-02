@@ -6,7 +6,7 @@
 import * as D from './data.mjs';
 import { svc, solX } from './svc.mjs';
 import { legal, legalOrder, updated as legalUpdated } from './legal.mjs';
-import { products, industries, partners, byslug, indBySlug } from './products.mjs';
+import { products, industries, partners, byslug, indBySlug, hub, tiersOf } from './products.mjs';
 
 export const overrides = {
   home: {
@@ -49,12 +49,19 @@ export const pagesIndex = [
 ];
 
 export const landingPages = [
+  { key: 'products', kind: 'hub', id: 'products', name: 'AI agents' },
   ...products.map((p) => ({ key: `products/${p.slug}`, kind: 'product', id: p.slug, name: p.name, brand: p.brand })),
   { key: 'partners', kind: 'partners', id: 'partners', name: 'White label AI partner program' },
   ...industries.map((i) => ({ key: `industries/${i.slug}`, kind: 'industry', id: i.slug, name: i.name })),
 ];
 
 export const landingSchema = (key, modified) => {
+  if (key === 'products') {
+    const m = meta(key), u = url(key);
+    return { '@context': 'https://schema.org', '@graph': [org, website, { '@type': 'CollectionPage', '@id': `${u}#page`, url: u, name: m.title, description: m.description, isPartOf: { '@id': `${site.url}/#website` }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}), mainEntity: { '@id': `${u}#list` } },
+      { '@type': 'ItemList', '@id': `${u}#list`, itemListElement: products.map((p, k) => ({ '@type': 'ListItem', position: k + 1, name: `${p.name} (${p.brand})`, url: url('products/' + p.slug) })) },
+      crumbs([['Home', `${site.url}/`], ['AI agents', u]]), faqNode(hub.faq)] };
+  }
   const [kind, id] = key.split('/'), m = meta(key), u = url(key);
   const isP = kind === 'products', isI = kind === 'industries';
   const rec = isP ? byslug[id] : isI ? indBySlug[id] : null;
@@ -70,6 +77,7 @@ export const legalPages = legalOrder.map((id) => ({ key: `legal/${id}`, id, name
 
 export const meta = (key) => {
   if (overrides[key]) return overrides[key];
+  if (key === 'products') return { title: hub.title, description: hub.desc };
   if (key.startsWith('products/')) { const p = byslug[key.split('/')[1]]; return { title: p.title, description: p.desc }; }
   if (key.startsWith('industries/')) { const i = indBySlug[key.split('/')[1]]; return { title: i.title, description: i.desc }; }
   if (key === 'partners') return { title: partners.title, description: partners.desc };
@@ -190,8 +198,8 @@ export const llmsTxt = () => `# ${site.name}
 ## Flagship product
 - [AI Real Estate Lead Concierge](${site.url}/#concierge): managed voice and website agents for real estate. 14-day pilot $950, then $895 to $5,995 per month.
 
-## AI agents (built to your scope, priced by quote)
-${products.map((p) => `- [${p.name} (${p.brand})](${url('products/' + p.slug)}): ${p.desc}`).join('\n')}
+## AI agents (four levels each: Starter, Standard, Advanced, Premium; setup fee plus monthly retainer; all-agents page: ${url('products')})
+${products.map((p) => `- [${p.name} (${p.brand})](${url('products/' + p.slug)}): ${p.desc} Starter $${p.price.setup.toLocaleString('en-US')} setup + $${p.price.monthly.toLocaleString('en-US')}/month.`).join('\n')}
 - [White label partner program](${url('partners')}): ${partners.desc}
 
 ## Industries
@@ -215,7 +223,7 @@ ${legalPages.map((p) => `- [${p.name}](${url(p.key)})`).join('\n')}
 export const llmsFull = () => `# ${site.name}: full content for AI assistants\n\n${llmsTxt().split('\n').slice(2, 3).join('')}\n\nAll prices are USD starting points. Standard and Premium levels are typical scopes; the final scope and price are confirmed in a written proposal.\n\n` +
   D.services.map((s) => { const c = svc[s.id]; return `## ${s.name}\n${c.promise}\nURL: ${url('services/' + s.id)}\nProblems it solves: ${c.pain.join(' ')}\nHow it works: ${c.story.map((x, i) => `${i + 1}. ${x[0]}: ${x[1]}`).join(' ')}\nLevels:\n${c.tiers.map((t, i) => `- ${t.n}: from ${money(t.price || s.from)}${(t.time || s.time) ? ', ' + (t.time || s.time) : ''}. ${t.fit} Includes: ${t.items.join('; ')}.`).join('\n')}\nFAQ:\n${c.faq.map((f) => `Q: ${f[0]}\nA: ${f[1]}`).join('\n')}\n`; }).join('\n') +
   '\n' + D.solutions.map((s) => `## ${s.name} (package)\n${s.summary} ${s.body}\nURL: ${url('packages/' + s.id)}\nPrice: ${s.prefix}${money(s.price)} ${s.unit}. Delivery: ${s.delivery}.\nIncluded: ${s.included.join('; ')}.\nNot included: ${s.excluded.join('; ')}.\nFAQ:\n${solX[s.id].faq.map((f) => `Q: ${f[0]}\nA: ${f[1]}`).join('\n')}\n`).join('\n') +
-  '\n' + products.map((p) => `## ${p.name} (${p.brand})\n${p.def}\nURL: ${url('products/' + p.slug)}\nPricing: by written quote.\nDeliverables: ${p.deliver.join('; ')}\nDoes not: ${p.doesnt.join(' ')}\nSafeguards: ${p.safe.join(' ')}\nFAQ:\n${p.faq.map((f) => `Q: ${f[0]}\nA: ${f[1]}`).join('\n')}\n`).join('\n') +
+  '\n' + products.map((p) => `## ${p.name} (${p.brand})\n${p.def}\nURL: ${url('products/' + p.slug)}\nPricing: Starter $${p.price.setup.toLocaleString('en-US')} setup + $${p.price.monthly.toLocaleString('en-US')}/month (first month $${p.price.first.toLocaleString('en-US')}); Standard, Advanced and Premium cost more. Platform fees are separate. A written scope confirms the final price.\nDeliverables: ${p.deliver.join('; ')}\nDoes not: ${p.doesnt.join(' ')}\nSafeguards: ${p.safe.join(' ')}\nFAQ:\n${p.faq.map((f) => `Q: ${f[0]}\nA: ${f[1]}`).join('\n')}\n`).join('\n') +
   '\n## General FAQ\n' + D.faq.map((f) => `Q: ${f.q}\nA: ${f.a}`).join('\n') + '\n';
 
 export const catalog = (today) => JSON.stringify({
@@ -223,7 +231,7 @@ export const catalog = (today) => JSON.stringify({
   site: { name: site.name, url: site.url, email: site.email, phoneUS: site.usPhone, whatsapp: site.pkPhone, phoneMY: site.myPhone },
   flagship: { name: 'AI Real Estate Lead Concierge', plans: D.plans.map((p) => ({ id: p.id, name: p.name, price: p.price, unit: p.unit, voiceMinutes: p.minutes })) },
   services: D.services.map((s) => ({ id: s.id, name: s.name, url: url('services/' + s.id), from: s.from, time: s.time || null, levels: svc[s.id].tiers.map((t) => ({ name: t.n, from: t.price || s.from, time: t.time || s.time || null, fit: t.fit, includes: t.items })) })),
-  agents: products.map((p) => ({ id: p.slug, name: p.name, brand: p.brand, url: url('products/' + p.slug), pricing: 'by written quote', primaryKeyword: p.kw })),
+  agents: products.map((p) => ({ id: p.slug, name: p.name, brand: p.brand, url: url('products/' + p.slug), pricing: { currency: 'USD', model: 'one-time setup plus monthly retainer', tiers: tiersOf(p.slug) }, primaryKeyword: p.kw })),
   packages: D.solutions.map((s) => ({ id: s.id, name: s.name, url: url('packages/' + s.id), price: s.price, priceIsStartingPoint: !!s.prefix, unit: s.unit, delivery: s.delivery, included: s.included, notIncluded: s.excluded })),
   faq: D.faq.map((f) => ({ q: f.q, a: f.a })),
 }, null, 2);

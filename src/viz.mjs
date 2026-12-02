@@ -80,8 +80,52 @@ const agent = () => `<div class="v-agent">
   <div class="va-log" aria-hidden="true"><p><i></i>Reading the request</p><p><i></i>Looking up the account</p><p><i></i>Drafting a reply</p><p class="w"><i></i>Waiting for approval</p></div>
 </div>`;
 
+// ---- product stages ----
+const cal = () => { const c = ['x', 'f', 'x', 'f', 'f', 'x', 'f', 'x', 'f', 'f', 'x', 'f'], t = ['9:00', '9:30', '10:00', '10:30', '11:00', '11:30', '1:00', '1:30', '2:00', '2:30', '3:00', '3:30'];
+  return `<div class="v-cal">
+  <div class="vk-head" data-s="1"><b>${i('cal')} Thursday</b><span>Live calendar</span></div>
+  <div class="vk-grid">${c.map((k, n) => `<i class="${k}" data-s="${k === 'x' ? 1 : 2}">${t[n]}</i>`).join('')}<u class="vk-pick" data-s="3">11:00 booked</u></div>
+  <div class="vk-chips"><em data-s="3">${i('check')} Confirmed to the customer</em><em data-s="4">${i('route')} Reminder scheduled</em><em data-s="4">${i('check')} CRM updated</em></div>
+</div>`; };
+const score = () => `<div class="v-score">
+  <div class="vq" data-s="1"><span>Need</span><b>Kitchen remodel</b>${i('check')}</div>
+  <div class="vq" data-s="1"><span>Location</span><b>In your service area</b>${i('check')}</div>
+  <div class="vq" data-s="2"><span>Timing</span><b>Spring start</b>${i('check')}</div>
+  <div class="vq" data-s="2"><span>Budget</span><b>Within your range</b>${i('check')}</div>
+  <div class="vsc" data-s="3"><small>Fit against your rules</small><div class="vsc-bar"><i></i></div><b>High fit, reason shown</b></div>
+  <div class="vro" data-s="4"><em>${i('route')} Routed to the senior estimator</em><em>${i('spark')} Owner alerted</em></div>
+</div>`;
+const signals = () => `<div class="v-sig">
+  <div class="vg-acc" data-s="1">${i('building')}<div><b>Mid-size logistics firm</b><small>Matches your customer profile</small></div></div>
+  <div class="vg-chips"><em data-s="2">${i('spark')} New depot announced</em><em data-s="2">${i('spark')} Hiring operations managers</em><em data-s="2">${i('spark')} New leadership</em></div>
+  <div class="vg-brief" data-s="3"><b>${i('doc')} Research brief</b><i></i><i class="s"></i><i></i><small>Each fact links to its source</small></div>
+  <div class="vg-draft" data-s="4"><b>Draft message</b><span class="w">${i('shield')} Waiting for your approval. Nothing is sent.</span></div>
+</div>`;
+const wa = () => `<div class="v-wa">
+  <div class="vwa-head"><span class="av"></span><b>Your business</b><small>WhatsApp</small></div>
+  <p class="vc-b me" data-s="1"><span>Do you have a slot this week?</span></p>
+  <p class="vc-b ai" data-s="2"><span>Yes: Wednesday 11:00 or Thursday 15:00. Which suits you?</span></p>
+  <p class="vc-b me" data-s="3"><span>Thursday, please.</span></p>
+  <p class="vc-b ok" data-s="4">${i('check')}<span>Booked for Thursday 15:00. Saved to your CRM.</span></p>
+</div>`;
+const check = () => `<div class="v-chk">
+  <div class="vh-top" data-s="1"><span class="av"></span><div><b>New hire: Operations</b><small>Starts Monday</small></div></div>
+  <ul class="vh-list">
+    <li data-s="1">${i('check')}<span>Offer accepted. Checklist created.</span></li>
+    <li data-s="2">${i('check')}<span>Documents requested and tracked.</span></li>
+    <li data-s="3">${i('check')}<span>Accounts and equipment requested.</span></li>
+    <li data-s="4">${i('check')}<span>First-week questions answered from the handbook.</span></li>
+  </ul>
+  <div class="vh-prog" data-s="1"><i></i></div>
+</div>`;
+
 export const viz = (spec, steps = 4) => {
   switch (spec.t) {
+    case 'cal': return cal();
+    case 'score': return score();
+    case 'signals': return signals();
+    case 'wa': return wa();
+    case 'check': return check();
     case 'wire': return wire();
     case 'dash': return dash();
     case 'phone': return phone();

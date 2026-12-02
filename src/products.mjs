@@ -155,7 +155,7 @@ export const products = [
     slug: 'ai-document-processing', brand: 'Document Intelligence', name: 'AI Document Processing', icon: 'doc',
     kw: 'AI document processing services', kw2: ['AI invoice data extraction services', 'automated PDF data extraction', 'AI document processing for accounting firms'],
     title: 'AI Document Processing Services | Document Intelligence',
-    desc: 'Extract and classify data from invoices, forms and PDFs, validate it against your rules and send it to your systems. Human review for exceptions. Get a quote.',
+    desc: 'Extract data from invoices, forms and PDFs, check it against your rules and send it to your systems. Human review for exceptions. Get a quote.',
     h1: 'AI document processing services for invoices, forms and PDFs',
     def: 'AI document processing reads documents such as invoices, forms and contracts, extracts the fields you need, checks them against your rules and sends clean data to your systems. Document Intelligence routes low-confidence results to a person for review.',
     problems: ['Staff key in invoice and form data by hand.', 'Documents arrive in many layouts.', 'Errors are found late, after data has moved on.', 'Month-end work piles up.'],
@@ -272,3 +272,78 @@ export const industries = [
   },
 ];
 export const indBySlug = Object.fromEntries(industries.map((i) => [i.slug, i]));
+
+// ---------- pricing (supplied by the owner on 2026-12-02: Starter column) ----------
+// Starter = the owner's table. Standard, Advanced and Premium are proposed multiples, pending owner approval.
+// All figures are starting points. A written scope confirms the final price. Platform fees (telephony, WhatsApp, model usage) are separate.
+const PRICE = {
+  'ai-voice-receptionist': [499, 149], 'ai-appointment-booking': [699, 199], 'ai-lead-qualification': [999, 249], 'ai-sales-development': [1499, 299],
+  'ai-customer-support': [799, 199], 'ai-whatsapp-agent': [699, 149], 'ai-workflow-automation': [1499, 299], 'ai-document-processing': [1999, 399],
+  'ai-employee-onboarding': [1499, 299], 'ai-business-intelligence': [2499, 499],
+};
+const UNIT = { 'ai-voice-receptionist': 'phone line', 'ai-appointment-booking': 'booking channel', 'ai-lead-qualification': 'lead source', 'ai-sales-development': 'target list', 'ai-customer-support': 'support channel', 'ai-whatsapp-agent': 'WhatsApp number', 'ai-workflow-automation': 'workflow', 'ai-document-processing': 'document type', 'ai-employee-onboarding': 'role template', 'ai-business-intelligence': 'recurring report' };
+const setupRound = (v) => Math.round(v / 100) * 100 - 1, monthRound = (v) => Math.round(v / 10) * 10 - 1;
+const MULT = [[1, 1], [1.6, 1.6], [2.6, 2.5], [4, 4]];
+export const TIER_NAMES = ['Starter', 'Standard', 'Advanced', 'Premium'];
+export const tiersOf = (slug) => {
+  const [s, m] = PRICE[slug], u = UNIT[slug];
+  const items = [
+    [`1 ${u}`, '1 integration', 'The core flow, built and tested with you', 'Monthly review call'],
+    [`Up to 2 ${u}s`, 'Up to 3 integrations', 'Custom wording, rules and escalation paths', 'Fortnightly tuning of the flow'],
+    [`Up to 4 ${u}s`, 'Up to 6 integrations', 'Custom reporting and approval steps', 'Weekly review and priority fixes'],
+    [`${u[0].toUpperCase() + u.slice(1)}s scoped to your business`, 'Custom integrations built to your systems', 'A named engineer on your account', 'Support terms written into your agreement'],
+  ];
+  const fit = ['One flow, one connection. A clean way to start.', 'More channels and rules for a busy team.', 'Several teams or locations, with reporting.', 'Larger or more complex operations, scoped together.'];
+  return MULT.map((k, i) => { const setup = i ? setupRound(s * k[0]) : s, monthly = i ? monthRound(m * k[1]) : m; return { name: TIER_NAMES[i], fit: fit[i], items: items[i], setup, monthly, first: setup + monthly }; });
+};
+export const starter = (slug) => tiersOf(slug)[0];
+export const PRICE_NOTE = 'Setup is paid once. The monthly retainer covers hosting, monitoring, maintenance and support. Third-party platform charges, such as phone minutes, WhatsApp conversation fees and language-model usage, are billed by those providers and are not included. A written scope confirms the final price before work starts.';
+
+// ---------- short card text and animation content ----------
+const EXTRA = {
+  'ai-voice-receptionist': { blurb: 'Answers every call, asks your intake questions and books the visit.', viz: { t: 'chat', voice: true, lines: [['me', 'Hi, my air conditioner stopped cooling. Can someone come tomorrow?'], ['ai', 'Sorry to hear that. What is the address, and is the unit not cooling or not starting?'], ['ai', 'I can book tomorrow between 10 and noon. Shall I confirm?'], ['ok', 'Booked. Summary and details sent to your dispatcher.']] },
+    story: [['A call comes in', 'The agent answers in your wording, day or night.'], ['It asks your questions', 'Name, address, issue and urgency, the same way every time.'], ['It books the visit', 'It offers only slots that are free in your calendar.'], ['Your team gets the summary', 'A written note lands in your CRM. A person takes over when needed.']] },
+  'ai-appointment-booking': { blurb: 'Books, confirms, reschedules and reminds, straight into your calendar.', viz: { t: 'cal' },
+    story: [['It reads your calendar', 'Busy and free time come from your live calendar, not a copy.'], ['It offers real slots', 'Only times that fit your rules, staff and buffers.'], ['The customer picks one', 'Booked and confirmed in the same conversation.'], ['Reminders and updates', 'A reminder goes out on time and the CRM is updated.']] },
+  'ai-lead-qualification': { blurb: 'Asks the right questions, scores the lead and routes it to the right person.', viz: { t: 'score' },
+    story: [['A new inquiry arrives', 'From a form, chat or email, it is picked up at once.'], ['It asks your questions', 'Need, location, timing and budget, in plain words.'], ['It scores against your rules', 'Fit is shown with the reason, using criteria you approved.'], ['It routes and alerts', 'The right person is told, with a summary on the record.']] },
+  'ai-sales-development': { blurb: 'Researches target accounts and drafts outreach for your reps to approve.', viz: { t: 'signals' },
+    story: [['Pick a target account', 'From the profile of customers you want.'], ['Watch for signals', 'Hiring, new locations or leadership changes you defined.'], ['Prepare the brief', 'A one-page summary with source links for each fact.'], ['A person approves', 'Drafts wait for your rep. Nothing is sent automatically.']] },
+  'ai-customer-support': { blurb: 'Answers from your approved help content and hands over what it cannot.', viz: { t: 'chat', browser: true, lines: [['me', 'What is your returns window?'], ['ai', 'Our returns page covers that. I have linked it here. <em>[1]</em>'], ['me', 'My item arrived damaged.'], ['flag', 'I am passing this to our team with the details, so a person can help.']] },
+    story: [['A customer asks', 'On your website or helpdesk, at any hour.'], ['It answers from your content', 'Only from material you approved, with the source shown.'], ['It knows its limits', 'Damage, disputes and sensitive topics go to a person.'], ['Your team gets context', 'The whole conversation arrives on the ticket.']] },
+  'ai-whatsapp-agent': { blurb: 'Replies in WhatsApp, captures leads, books visits and syncs to your CRM.', viz: { t: 'wa' },
+    story: [['A customer messages you', 'On the WhatsApp number they already use.'], ['The agent replies', 'From content you approved, in your tone.'], ['It books or captures', 'A slot is booked or the lead details are collected.'], ['Saved to your CRM', 'Your team sees the chat and can take over any time.']] },
+  'ai-workflow-automation': { blurb: 'Connects your tools and adds AI steps, with approvals where they matter.', viz: { t: 'flow', nodes: ['Email arrives', 'AI classifies it', 'CRM updated', 'Owner approves', 'Reply sent'] },
+    story: [['A request arrives', 'An email, form or message starts the workflow.'], ['AI reads and sorts it', 'It classifies the request and drafts a reply.'], ['Systems stay in sync', 'The CRM and sheets are updated for you.'], ['A person approves', 'High-impact steps wait for a yes. Every run is logged.']] },
+  'ai-document-processing': { blurb: 'Reads invoices and forms, checks the data and sends it to your systems.', viz: { t: 'docs' },
+    story: [['A document arrives', 'By email or upload, in any common layout.'], ['Fields are extracted', 'Supplier, dates, totals and line items.'], ['Checks catch problems', 'Totals that do not add up go to a reviewer.'], ['Approved data is exported', 'Every value links back to its source document.']] },
+  'ai-employee-onboarding': { blurb: 'Runs new-hire checklists, collects documents and answers first-week questions.', viz: { t: 'check' },
+    story: [['An offer is accepted', 'A role-specific checklist starts by itself.'], ['Documents are requested', 'Reminders go out until nothing is missing.'], ['Access is requested', 'IT and managers receive their tasks.'], ['Questions are answered', 'From approved policy content, with HR as the backstop.']] },
+  'ai-business-intelligence': { blurb: 'Builds recurring reports from your data and explains what changed.', viz: { t: 'dash' },
+    story: [['Connect your data', 'Spreadsheets, databases and tools you approve.'], ['Define the metrics', 'Each figure and how it is calculated, written down.'], ['Build the report', 'Charts and a plain-language summary that cites the numbers.'], ['Ask questions', 'Managers ask in everyday words, within approved data.']] },
+};
+for (const p of products) {
+  Object.assign(p, EXTRA[p.slug]);
+  { const base = p.desc.replace(/ ?(Request a quote|Get a quote)\.$/, '').trim(), d = (n) => '$' + n.toLocaleString('en-US');
+    const opts = [` From ${d(starter(p.slug).setup)} setup, ${d(starter(p.slug).monthly)}/mo.`, ` From ${d(starter(p.slug).setup)} + ${d(starter(p.slug).monthly)}/mo.`, ` Plans from ${d(starter(p.slug).setup)}.`];
+    p.desc = base + (opts.find((o) => base.length + o.length >= 140 && base.length + o.length <= 160) || opts[1]); }
+  p.price = starter(p.slug);
+  // the "what does it cost" answer now states real prices
+  const price = `${'$' + p.price.setup.toLocaleString('en-US')} setup and ${'$' + p.price.monthly.toLocaleString('en-US')} a month`;
+  p.faq = p.faq.map((f) => /cost|priced/i.test(f[0]) ? [f[0], `Starter begins at ${price}. Standard, Advanced and Premium add channels, integrations and support. Platform charges from phone, WhatsApp or model providers are separate. A written scope confirms the final price before work starts.`] : f);
+}
+
+export const hub = {
+  title: 'AI Agents for Business: Plans and Pricing | eXPRTSOL',
+  desc: 'Ten AI agents for business with clear setup and monthly pricing: voice receptionist, booking, lead qualification, support, WhatsApp, workflow and more.',
+  h1: 'Ten AI agents for business, with clear setup and monthly pricing',
+  def: 'Each agent is built around your business and your tools. You pay a one-time setup fee and a monthly retainer, and every agent comes in four levels: Starter, Standard, Advanced and Premium. Pick the one closest to your problem, or ask us which fits.',
+  faq: [
+    ['How is the pricing structured?', 'Each agent has a one-time setup fee and a monthly retainer. The first-month total is the setup fee plus one month. The retainer covers hosting, monitoring, maintenance and support.'],
+    ['What are the four levels?', 'Starter is one channel and one integration. Standard, Advanced and Premium add channels, integrations, tuning and support. The exact scope for each is on every agent page.'],
+    ['Are phone, WhatsApp and AI model costs included?', 'No. Charges from telephony, WhatsApp and language-model providers are billed by those providers. We estimate them in your written scope.'],
+    ['Are these final prices?', 'They are starting prices. A written scope confirms what is included, what is not, and the final price before any work starts.'],
+    ['Can I start with one agent and add others later?', 'Yes. The agents share a similar design, so adding a second one usually builds on the connections already made.'],
+    ['Which agent should I choose first?', 'Start with the problem that costs you the most today, such as missed calls, slow replies or manual data entry. Book a call and we will help you choose.'],
+  ],
+};
