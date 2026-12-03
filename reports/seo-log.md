@@ -118,3 +118,15 @@ One entry per day. Newest at the bottom.
 - Open PR #1 (seo/implementation-2026-11-30, ten AI agent pages, partners, industries): still waiting for owner review.
 - Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
 - Changes today: none (log entry only).
+
+## 2026-12-03 (Thursday)
+- Build: OK. Pages built: 38 (36 indexable + 404 + thank-you, both noindex). In sitemap: 36 (yesterday 21). Sitemap and build match. Growth is from PR #1 (ten AI agent product pages, products hub, partners, three industry pages), merged by the owner on 2026-12-02 18:13 UTC, plus the hero slider fix.
+- Audit: problems 0, broken links 0, duplicate titles 0, orphans 0. Nothing to fix.
+- Live deploy: Netlify current deploy 6b106367 is ready (GitHub Actions 9e42a38, published 2026-12-02 18:28 UTC). 9e42a38 is the latest main commit, so live = main.
+- Live page check (WebFetch): NOT DONE this run. Fetches were blocked (PROVENANCE_REQUIRED, permission prompt not answered; same as 2026-11-28 to 2026-12-02). Live titles, canonicals, robots.txt and sitemap not verified directly today.
+- Search Console sitemap: submitted 21, indexed 0 (counter still lagging), errors 0, warnings 0 (last read by Google 2026-11-28 22:14 UTC). Google has not yet re-read the sitemap with the 36 new URLs.
+- Search Console inspection (10 URLs): 8 indexed. Not indexed: packages/workflow-automation ("Discovered - currently not indexed", unchanged) and products/ ("URL is unknown to Google", new page, expected). Home last crawled 2026-11-25, before the brand fix, so the "Invalid object type for field brand" warning is still from the old crawl. Other warnings are optional Product/Merchant fields: not fixed (needs real data).
+- Search Console performance (28 days, 2026-11-05 to 2026-12-02): clicks 3, impressions 20, CTR 15.0%, average position 34.7. Pages: home 2 clicks / 9 impr / pos 13.1; services/ai-native-web 1 / 1 / 3; services/custom-ai-integrations 0 / 4 / 97.3; services/document-intelligence 0 / 4 / 43.3; packages/document-intelligence-pilot 0 / 1 / 6; services/knowledge-rag 0 / 1 / 4. Queries: "custom whisper integration solutions" (4 impr, pos 97.3), "ai document extraction solutions line items amount" (1 impr, pos 75), "exprtec product tour" (1 impr, pos 70, new).
+- Netlify form "contact": exists. Last submission timestamp 2026-12-02 02:58 UTC (details not read).
+- Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
+- Changes today: none (log entry only).
