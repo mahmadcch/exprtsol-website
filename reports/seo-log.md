@@ -130,3 +130,15 @@ One entry per day. Newest at the bottom.
 - Netlify form "contact": exists. Last submission timestamp 2026-12-02 02:58 UTC (details not read).
 - Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
 - Changes today: none (log entry only).
+
+## 2026-12-04 (Friday)
+- Build: OK. Pages built: 38 (36 indexable + 404 + thank-you, both noindex). In sitemap: 36. Sitemap and build match (same as yesterday).
+- Audit: problems 0, broken links 0, duplicate titles 0, orphans 0. Nothing to fix.
+- Live deploy: Netlify current deploy 6b106367 is ready. Last site-file commit on main is 9e42a38 (only reports/ changed since), so live = main.
+- Live page check (WebFetch): NOT DONE this run. Fetches were blocked (PROVENANCE_REQUIRED, permission prompt not answered; same as 2026-11-28 to 2026-12-03). Live titles, canonicals, robots.txt and sitemap not verified directly today. Local dist/robots.txt allows crawling and names the sitemap.
+- Search Console sitemap: submitted 21, indexed 0 (counter still lagging), errors 0, warnings 0 (last read by Google 2026-11-28 22:14 UTC). Google has still not re-read the sitemap with the 36 URLs. Sitemap is listed, so no resubmit.
+- Search Console inspection (10 URLs): 5 indexed (home, services/premium-websites, services/ai-agents, services/web-applications, legal/privacy). Not indexed: packages/workflow-automation ("Discovered - currently not indexed", unchanged); products/, products/ai-voice-receptionist, partners/, industries/ecommerce ("URL is unknown to Google", new pages, expected). Home last crawled 2026-11-25, before the brand fix, so the "Invalid object type for field brand" warning is still from the old crawl. Other warnings are optional Product/Merchant fields: not fixed (needs real data).
+- Search Console performance (28 days, 2026-11-06 to 2026-12-03): clicks 3, impressions 24, CTR 12.5%, average position 40.8. Pages: home 2 clicks / 10 impr / pos 12.9; services/ai-native-web 1 / 1 / 3; services/custom-ai-integrations 0 / 4 / 97.3; services/document-intelligence 0 / 4 / 43.3; services/business-process-automation 0 / 2 / 90 (new); services/mobile-applications 0 / 1 / 96 (new); packages/document-intelligence-pilot 0 / 1 / 6; services/knowledge-rag 0 / 1 / 4. Queries: "custom whisper integration solutions" (4 impr, pos 97.3), "business process automation malaysia" (2, pos 90, new), "apps developer malaysia price" (1, pos 96, new), "ai document extraction solutions line items amount" (1, pos 75), "exprtec product tour" (1, pos 70).
+- Netlify form "contact": exists. Last submission timestamp 2026-12-02 02:58 UTC (unchanged; details not read).
+- Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
+- Changes today: none (log entry only).
