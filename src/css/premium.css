@@ -122,3 +122,21 @@ body#top .ar-card:not(.lu-card):hover{border-color:rgba(240,221,176,.55);box-sha
   .film .stage-body{grid-column:1;grid-row:2;min-height:300px}
   .film .narr{grid-column:2;grid-row:2;align-content:center;border-left:1px solid var(--line);border-top:0}
 }
+
+/* ---------- floating dock: Book a meeting + Back to top ---------- */
+.dock{position:fixed;right:22px;bottom:22px;z-index:95;display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.dock.on{opacity:1;transform:none;pointer-events:auto}
+.dock-book{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px 0 16px;border-radius:99px;background:var(--metal);color:#1a1405;font-weight:700;font-size:.95rem;text-decoration:none;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 34px -10px rgba(0,0,0,.55),0 8px 26px -10px rgba(210,177,118,.65);transition:transform .2s ease,box-shadow .2s ease}
+.dock-book:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 18px 38px -10px rgba(0,0,0,.6),0 12px 30px -8px rgba(210,177,118,.85)}
+.dock-book:active{transform:scale(.97)}
+.dock-book .ic{width:20px;height:20px}
+.dock-top{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(190,205,240,.32);background:rgba(8,13,30,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;cursor:pointer;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.dock-top .ic{width:20px;height:20px;transform:rotate(-90deg)}
+.dock-top:hover{transform:translateY(-2px);border-color:var(--brass);background:rgba(20,28,56,.92)}
+.dock-top:active{transform:scale(.94)}
+@media (max-width:760px){
+  .dock{right:14px;bottom:calc(86px + env(safe-area-inset-bottom))}
+  .dock-book{display:none}
+}
+@media (prefers-reduced-motion:reduce){.dock,.dock-book,.dock-top{transition:none}}
+@media print{.dock{display:none}}

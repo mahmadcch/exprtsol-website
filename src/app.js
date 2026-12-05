@@ -500,6 +500,26 @@
   })();
 })();
 
+/* ---------- floating dock: shows after scrolling, back-to-top ---------- */
+(function () {
+  var dock = document.getElementById('dock'), up = document.getElementById('toTop');
+  if (!dock) return;
+  var ticking = false;
+  function sync() {
+    ticking = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    dock.classList.toggle('on', y > Math.max(360, window.innerHeight * 0.5));
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+  if (up) up.addEventListener('click', function () {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    var h = document.querySelector('.skip'); if (h) { try { h.focus({ preventScroll: true }); h.blur(); } catch (e) {} }
+  });
+})();
+
 /* Opening the files straight from a folder (file://) has no web server to serve a folder's index.html, so
    folder links show a directory listing. Point them at index.html there. On the live site this does nothing. */
 (function () {
