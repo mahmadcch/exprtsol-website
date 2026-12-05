@@ -90,5 +90,6 @@ export const lineupHtml = () => {
     + luRow('services', 'Services', 'Twelve ways to build and automate with us.', 'services', svcs)
     + luRow('solutions', 'AI packages', 'Fixed-scope starting points with a fixed price.', 'packages', pkgs)
     + luRow('industries', 'Industries and partners', 'Where the agents already fit.', 'industries', inds)
+    + `<div class="wrap lu-about"><h3>Want to see how we work first?</h3><p>Our delivery process, selected work, how we handle responsible AI, and how pricing works.</p><div class="fx-links"><a href="about/#process">How we work ${chev}</a><a href="about/#work">Selected work ${chev}</a><a href="about/#responsible">Responsible AI ${chev}</a><a href="about/#pricing">How pricing works ${chev}</a><a href="about/">About eXPRTSOL ${chev}</a></div></div>`
     + `</section>`;
 };

@@ -94,3 +94,8 @@
 .fx .stage{background:linear-gradient(180deg,#141d52,#0a0f2c);color:#eef2fb;border-color:rgba(154,171,235,.22)}
 .hl-h{color:#fff}
 .agcmp .pr-table thead th:nth-child(2){text-align:left}
+
+.lu-about{margin-top:clamp(40px,6vw,72px);padding-top:clamp(28px,4vw,44px);border-top:1px solid rgba(190,205,240,.16);text-align:center}
+.lu-about h3{font-size:clamp(1.25rem,2.2vw,1.6rem);margin:0 0 8px}
+.lu-about p{max-width:56ch;margin:0 auto;color:var(--mut)}
+.lu-about .fx-links a{color:var(--brass-hi)}
