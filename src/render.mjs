@@ -151,7 +151,7 @@ const ind_panels = D.industries.map((x, i) => `<div class="tab-panel${i ? '' : '
   <ol class="flowstrip sm" aria-label="Example workflow">${x.workflows.map((f, k) => `<li style="--i:${k}"><span>${esc(f)}</span></li>`).join('')}<i class="dot" aria-hidden="true"></i></ol>
   <div class="rec"><div><h4>Recommended solutions</h4><ul class="chips">${x.solutions.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div><div><h4>Software services</h4><ul class="chips">${x.services.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div></div>
   <p class="guard">${ic('shield')}<span>${esc(x.caveat)}</span></p>
-  <div class="cta-row">${x.flagship ? `<a class="btn btn-brass" href="#concierge">See the Lead Concierge ${ic('arrow')}</a>` : ''}<a class="btn btn-ghost" href="#pricing">See pricing</a><a class="textlink" href="${mail(x.name, 'your work for ' + x.name)}" data-pick="${x.id}">Email about ${esc(x.name)}</a></div>
+  <div class="cta-row">${x.flagship ? `<a class="btn btn-brass" href="#concierge">See the Lead Concierge ${ic('arrow')}</a>` : ''}<a class="btn btn-ghost" href="about/#pricing">See pricing</a><a class="textlink" href="${mail(x.name, 'your work for ' + x.name)}" data-pick="${x.id}">Email about ${esc(x.name)}</a></div>
 </div>`).join('');
 
 // ---------- demos: a system log beside a live mini interface ----------

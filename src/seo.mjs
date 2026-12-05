@@ -51,11 +51,16 @@ export const pagesIndex = [
 export const landingPages = [
   { key: 'products', kind: 'hub', id: 'products', name: 'AI agents' },
   ...products.map((p) => ({ key: `products/${p.slug}`, kind: 'product', id: p.slug, name: p.name, brand: p.brand })),
+  { key: 'about', kind: 'about', id: 'about', name: 'About eXPRTSOL' },
   { key: 'partners', kind: 'partners', id: 'partners', name: 'White label AI partner program' },
   ...industries.map((i) => ({ key: `industries/${i.slug}`, kind: 'industry', id: i.slug, name: i.name })),
 ];
 
 export const landingSchema = (key, modified) => {
+  if (key === 'about') {
+    const m = meta(key), u = url(key);
+    return { '@context': 'https://schema.org', '@graph': [org, website, { '@type': 'AboutPage', '@id': `${u}#page`, url: u, name: m.title, description: m.description, isPartOf: { '@id': `${site.url}/#website` }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}) }, crumbs([['Home', `${site.url}/`], ['About', u]])] };
+  }
   if (key === 'products') {
     const m = meta(key), u = url(key);
     return { '@context': 'https://schema.org', '@graph': [org, website, { '@type': 'CollectionPage', '@id': `${u}#page`, url: u, name: m.title, description: m.description, isPartOf: { '@id': `${site.url}/#website` }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}), mainEntity: { '@id': `${u}#list` } },
@@ -67,7 +72,7 @@ export const landingSchema = (key, modified) => {
   const rec = isP ? byslug[id] : isI ? indBySlug[id] : null;
   const name = isP ? rec.name : isI ? rec.name : 'White label AI partner program';
   const faq = isP ? rec.faq : isI ? rec.faq : partners.faq;
-  const parent = isP ? ['Products', `${site.url}/#catalog`] : isI ? ['Industries', `${site.url}/#industries`] : null;
+  const parent = isP ? ['AI agents', `${site.url}/products/`] : isI ? ['Industries', `${site.url}/#industries`] : null;
   const svcNode = { '@type': 'Service', '@id': `${u}#service`, name: isP ? `${rec.name} (${rec.brand})` : name, description: m.description, serviceType: isP ? rec.name : isI ? `AI automation for ${rec.name.toLowerCase()}` : 'White label AI automation', provider: { '@id': `${site.url}/#org` }, areaServed: 'Worldwide', url: u };
   return { '@context': 'https://schema.org', '@graph': [org, website, { '@type': 'WebPage', '@id': `${u}#page`, url: u, name: m.title, description: m.description, isPartOf: { '@id': `${site.url}/#website` }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}), about: { '@id': `${u}#service` } },
     svcNode, crumbs([['Home', `${site.url}/`], ...(parent ? [parent] : []), [name, u]]), faqNode(faq)] };
@@ -80,6 +85,7 @@ export const meta = (key) => {
   if (key === 'products') return { title: hub.title, description: hub.desc };
   if (key.startsWith('products/')) { const p = byslug[key.split('/')[1]]; return { title: p.title, description: p.desc }; }
   if (key.startsWith('industries/')) { const i = indBySlug[key.split('/')[1]]; return { title: i.title, description: i.desc }; }
+  if (key === 'about') return { title: 'About eXPRTSOL: Process, Work, Responsible AI and Pricing', description: 'How eXPRTSOL works: the team, the delivery process, past work, responsible AI safeguards, how pricing works and where to find resources for AI projects.' };
   if (key === 'partners') return { title: partners.title, description: partners.desc };
   if (key.startsWith('legal/')) { const l = legal[key.split('/')[1]]; return { title: l.title, description: l.description }; }
   const [kind, id] = key.split('/');

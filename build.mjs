@@ -5,7 +5,7 @@ import { execSync } from 'node:child_process';
 import * as D from './src/data.mjs';
 import { map as R, esc, ic, brand, svcSection, solSection } from './src/render.mjs';
 import * as SEO from './src/seo.mjs';
-import { productBody, industryBody, partnersBody, hubBody, railHtml } from './src/pages.mjs';
+import { productBody, industryBody, partnersBody, hubBody, railHtml, lineupHtml } from './src/pages.mjs';
 import { products, industries } from './src/products.mjs';
 import { legalHtml, legalOrder, legal, updated as legalUpdated } from './src/legal.mjs';
 
@@ -74,6 +74,7 @@ const map = {
   jsonld_faq: SEO.ld(SEO.faqSchema()),
   home_agents: `<ul class="rel-grid">${products.map((x) => `<li><a href="products/${x.slug}/">${ic(x.icon)}<span class="pn">${esc(x.name)}</span><span class="pp">from ${'$' + x.price.setup.toLocaleString('en-US')} + ${'$' + x.price.monthly.toLocaleString('en-US')}/mo</span></a></li>`).join('')}<li><a href="partners/">${ic('layers')}<span class="pn">White label partner program</span><span class="pp">Agencies</span></a></li></ul>`,
   agents_rail: railHtml(),
+  lineup: lineupHtml(),
   nav_products: [products.slice(0, 5), products.slice(5)].map((g, k) => `<div><p class="dd-h">${k ? 'Operations and insight' : 'Customer-facing agents'}</p>${g.map((x) => `<a href="products/${x.slug}/">${esc(x.name)}</a>`).join('')}</div>`).join(''),
   foot_products: products.map((x) => `<li><a href="products/${x.slug}/">${esc(x.name)}</a></li>`).join(''),
   foot_industries: industries.map((x) => `<li><a href="industries/${x.slug}/">${esc(x.name)}</a></li>`).join('') + '<li><a href="partners/">White label partners</a></li>',
@@ -84,7 +85,7 @@ let html = ['01-top', '02-flagship', '03-offer', '04-close'].map((p) => fs.readF
 // two passes: some placeholders (brand, logo) appear inside generated blocks
 for (let pass = 0; pass < 2; pass++) html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in map)) throw new Error('Missing placeholder: ' + k); return map[k]; });
 fs.writeFileSync(dist('index.html'), html);
-const css = ['base', 'sections', 'responsive', 'theme-light.generated', 'themes'].map((f) => fs.readFileSync(src(`css/${f}.css`), 'utf8')).join('\n');
+const css = ['base', 'sections', 'responsive', 'lineup', 'theme-light.generated', 'themes'].map((f) => fs.readFileSync(src(`css/${f}.css`), 'utf8')).join('\n');
 fs.writeFileSync(dist('styles.css'), css);
 fs.copyFileSync(src('app.js'), dist('app.js'));
 
@@ -100,7 +101,7 @@ const rel = (h, depth) => {
   const pre = depth ? '../'.repeat(depth) : './';
   return h.replace(/href="#contact"([^>]*?)data-pick="([^"]+)"/g, (m, a, id) => `href="${pre}?pick=${id}#contact"${a}data-pick="${id}"`)
     .replace(/href="#top"/g, `href="${pre}"`).replace(/href="#(?!i-)/g, `href="${pre}#`)
-    .replace(/(href|src)="(assets|services|packages|legal|products|industries|partners)\//g, `$1="${pre}$2/`);
+    .replace(/(href|src)="(assets|services|packages|legal|products|industries|partners|about)\//g, `$1="${pre}$2/`);
 };
 const sprite0 = sprite;
 const pageShell = ({ key, depth, title, description, body, schema, noindex = false }) => `<!DOCTYPE html>
@@ -161,6 +162,7 @@ for (const p of products) writeLanding(`products/${p.slug}`, productBody(p));
 for (const i of industries) writeLanding(`industries/${i.slug}`, industryBody(i));
 writeLanding('partners', partnersBody());
 writeLanding('products', hubBody());
+writeLanding('about', `<section class="sec tone-a lp-hero ab-hero"><div class="wrap"><p class="svc-kick">${ic('building')}<span>Company</span></p><h1 class="h-lg">About eXPRTSOL</h1><p class="lp-def">Who we are, how a project runs, the work we have done, how we handle responsible AI, and how pricing and engagement work.</p></div></section>` + fill(fs.readFileSync(src('parts/05-about.html'), 'utf8')));
 // 404 (Netlify serves /404.html for unknown paths)
 fs.writeFileSync(dist('404.html'), pageShell({ key: '', depth: 0, title: 'Page not found | eXPRTSOL', description: 'This page does not exist. Use the links to find a service, an AI package or the contact form.', noindex: true,
   body: `<section class="sec tone-b nf"><div class="wrap"><p class="eyebrow">Error 404</p><h1 class="h-lg">That page is not here.</h1><p class="sec-sub">It may have moved. Pick a service or package below, or go back to the home page.</p><ul class="rel-grid">${D.services.map((x) => `<li><a href="services/${x.id}/">${ic(x.icon)}<span class="pn">${esc(x.name)}</span><span class="pp mono">from ${D.money(x.from)}</span></a></li>`).join('')}</ul><p><a class="btn btn-brass" href="./">Back to the home page</a></p></div></section>` }));

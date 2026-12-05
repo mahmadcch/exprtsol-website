@@ -238,7 +238,8 @@
     function stepPx() { var c = cards[0]; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 16) : 300; }
     function perView() { return Math.max(1, Math.round((track.clientWidth + 16) / stepPx())); }
     function maxIdx() { return Math.max(0, cards.length - perView()); }
-    function running() { return vis && !user && !hov && !foc && motionOn(); }
+    var manual = rail.hasAttribute('data-manual');
+    function running() { return !manual && vis && !user && !hov && !foc && motionOn(); }
     function kick() { cancelAnimationFrame(raf); t0 = 0; if (bar) bar.style.width = '0'; if (running()) raf = requestAnimationFrame(loop); }
     function go(n) {
       var m = maxIdx(); idx = n < 0 ? m : n > m ? 0 : n;
@@ -265,6 +266,18 @@
     doc.addEventListener('motionchange', kick);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; kick(); }, { threshold: 0.3 }).observe(rail);
   });
+
+  /* ---------- agents page: plan configurator and sticky sub-nav highlight ---------- */
+  var cfg = $('[data-cfg]');
+  if (cfg) cfg.addEventListener('change', function () { $$('.cfg-panel').forEach(function (p) { p.hidden = p.getAttribute('data-agent') !== cfg.value; }); });
+  var sn = $('.sn nav');
+  if (sn && 'IntersectionObserver' in window) {
+    var links = $$('a', sn), secs = links.map(function (a) { return doc.getElementById((a.getAttribute('href') || '').slice(1)); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a, i) { a.setAttribute('aria-current', String(secs[i] === e.target)); }); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(function (s) { if (s) io.observe(s); });
+  }
 
   /* ---------- generic tabs (data-tabs), optional auto-advance (data-autotabs) ---------- */
   $$('[data-tabs]').forEach(function (box) {
