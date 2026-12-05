@@ -85,7 +85,7 @@ let html = ['01-top', '02-flagship', '03-offer', '04-close'].map((p) => fs.readF
 // two passes: some placeholders (brand, logo) appear inside generated blocks
 for (let pass = 0; pass < 2; pass++) html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in map)) throw new Error('Missing placeholder: ' + k); return map[k]; });
 fs.writeFileSync(dist('index.html'), html);
-const css = ['base', 'sections', 'responsive', 'lineup', 'theme-light.generated', 'themes'].map((f) => fs.readFileSync(src(`css/${f}.css`), 'utf8')).join('\n');
+const css = ['base', 'sections', 'responsive', 'lineup', 'premium', 'theme-light.generated', 'themes'].map((f) => fs.readFileSync(src(`css/${f}.css`), 'utf8')).join('\n');
 fs.writeFileSync(dist('styles.css'), css);
 fs.copyFileSync(src('app.js'), dist('app.js'));
 

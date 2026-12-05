@@ -267,6 +267,73 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; kick(); }, { threshold: 0.3 }).observe(rail);
   });
 
+  /* ---------- agents page: the film (ten chapters, one per agent) ---------- */
+  $$('[data-film]').forEach(function (f) {
+    var chs = $$('.film-ch', f), N = chs.length, CH = 9000, TOTAL = N * CH, t = 0, cur = 0, playing = false, vis = false, raf = 0, last = 0;
+    var fill = $('[data-film-fill]', f), time = $('[data-film-time]', f), title = $('[data-film-title]', f), cnt = $('[data-film-count]', f), big = $('[data-film-big]', f), bigT = $('[data-film-big-t]', f);
+    var pbtn = $('[data-film-play]', f), track = $('[data-film-track]', f), cb = $$('[data-film-ch]', f), names = cb.map(function (b) { return b.textContent.trim(); });
+    function fmt(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+    function show(k, restart) {
+      if (k !== cur || restart) {
+        chs.forEach(function (c, i) { c.classList.toggle('on', i === k); if (i === k) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true'); });
+        cb.forEach(function (b, i) { if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+        title.textContent = 'AI ' + names[k]; cnt.textContent = (k + 1) + ' / ' + N;
+        var sc = $('[data-scene]', chs[k]); if (sc && sc.sceneApi) sc.sceneApi.restart(1);
+        cur = k;
+      }
+    }
+    function paint() {
+      var pct = Math.min(100, t / TOTAL * 100); fill.style.width = pct + '%'; time.textContent = fmt(t) + ' / ' + fmt(TOTAL);
+      track.setAttribute('aria-valuenow', String(Math.round(pct)));
+    }
+    function setPlaying(on) {
+      playing = on; f.classList.toggle('playing', on); f.classList.remove('idle'); pbtn.setAttribute('aria-pressed', String(on));
+      f.classList.toggle('paused-film', !on && t > 0 && t < TOTAL); cancelAnimationFrame(raf); last = 0; if (on) raf = requestAnimationFrame(loop);
+    }
+    function loop(ts) {
+      if (!playing) return;
+      if (!last) last = ts;
+      var dt = ts - last; last = ts;
+      if (vis && motionOn()) {
+        t += Math.min(dt, 120);
+        if (t >= TOTAL) { t = TOTAL; paint(); end(); return; }
+        show(Math.min(N - 1, Math.floor(t / CH)));
+        paint();
+      }
+      raf = requestAnimationFrame(loop);
+    }
+    function end() { playing = false; f.classList.remove('playing'); f.classList.add('ended'); pbtn.setAttribute('aria-pressed', 'false'); bigT.textContent = 'Watch again'; }
+    function goto(k, autoplay) {
+      t = k * CH; f.classList.remove('ended'); bigT.textContent = 'Watch the 90 second film'; show(k, true); paint();
+      if (autoplay) setPlaying(true);
+    }
+    big.addEventListener('click', function () { if (t >= TOTAL || f.classList.contains('ended')) goto(0, true); else setPlaying(true); });
+    pbtn.addEventListener('click', function () { if (f.classList.contains('ended')) goto(0, true); else setPlaying(!playing); });
+    cb.forEach(function (b, i) { b.addEventListener('click', function () { goto(i, true); }); });
+    function seek(e) { var r = track.getBoundingClientRect(); var x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); t = Math.min(TOTAL - 1, x * TOTAL); f.classList.remove('ended'); show(Math.floor(t / CH), true); paint(); }
+    track.addEventListener('click', seek);
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); goto(Math.max(0, Math.min(N - 1, cur + (e.key === 'ArrowRight' ? 1 : -1)))); }
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0.3 }).observe(f); else vis = true;
+    f.filmApi = { goto: goto };
+    paint();
+  });
+  doc.addEventListener('click', function (e) {
+    var j = e.target.closest && e.target.closest('[data-film-jump]');
+    if (j) { var f = $('[data-film]'); if (f && f.filmApi) { f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); f.filmApi.goto(+j.getAttribute('data-film-jump'), true); } return; }
+    var c = e.target.closest && e.target.closest('[data-cfg-pick]');
+    if (c) { var sel = $('[data-cfg]'); if (sel) { sel.value = c.getAttribute('data-cfg-pick'); sel.dispatchEvent(new Event('change')); } }
+  });
+
+  /* ---------- home hero: soft light that follows the pointer (fine pointers only) ---------- */
+  var heroEl = $('.hero');
+  if (heroEl && window.matchMedia && window.matchMedia('(pointer:fine)').matches && !reduce) {
+    heroEl.addEventListener('pointermove', function (e) {
+      var r = heroEl.getBoundingClientRect(); heroEl.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); heroEl.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    }, { passive: true });
+  }
+
   /* ---------- agents page: plan configurator and sticky sub-nav highlight ---------- */
   var cfg = $('[data-cfg]');
   if (cfg) cfg.addEventListener('change', function () { $$('.cfg-panel').forEach(function (p) { p.hidden = p.getAttribute('data-agent') !== cfg.value; }); });
