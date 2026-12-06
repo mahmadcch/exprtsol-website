@@ -154,3 +154,15 @@ One entry per day. Newest at the bottom.
 - Netlify form "contact": exists. Last submission timestamp 2026-12-02 02:58 UTC (unchanged; details not read).
 - Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
 - Changes today: none (log entry only).
+
+## 2026-12-06 (Sunday)
+- Build: OK. Pages built: 39 (37 indexable + 404 + thank-you, both noindex). In sitemap: 37 (yesterday 36). Sitemap and build match. The new page is /about/ (owner commits of 2026-12-05: Apple-style restructure, premium home, floating dock, About link).
+- Audit: problems 0, broken links 0, duplicate titles 0, orphans 0. Nothing to fix.
+- Live deploy: Netlify current deploy 6b13be3d is ready ("GitHub Actions 2960de1", published 2026-12-05 07:33 UTC). 2960de1 is the latest main commit (only the log commit came after, so live = main).
+- Live page check (WebFetch): NOT DONE this run. Fetch was blocked again (PROVENANCE_REQUIRED, permission prompt not answered; same as 2026-11-28 to 2026-12-05). Live titles, canonicals, robots.txt and sitemap not verified directly today. Local dist/robots.txt allows crawling and names the sitemap.
+- Search Console sitemap: submitted 36, indexed 0 (counter still lagging), errors 0, warnings 0. Last read by Google 2026-12-04 20:39 UTC, so it has not yet seen /about/. Sitemap is listed, so no resubmit.
+- Search Console inspection (10 URLs): 8 indexed (home, about, products/, services/premium-websites, services/ai-agents, legal/privacy, partners/, industries/ecommerce). Not indexed: products/ai-whatsapp-agent ("URL is unknown to Google"), packages/workflow-automation ("Discovered - currently not indexed", back to the earlier state). /about/ was crawled by Google on 2026-12-05 07:41 UTC and indexed already. Home last crawled 2026-12-05 07:38 UTC: Product snippets now show only "Missing field review / aggregateRating" (optional); the old "Invalid object type for field brand" warning is gone. Merchant listing warnings (return policy, shipping) are optional: not fixed (needs real business data).
+- Search Console performance (28 days, 2026-11-08 to 2026-12-05): clicks 3, impressions 39, CTR 7.7%, average position 45.9. Pages: home 2 clicks / 16 impr / pos 9.4; services/ai-native-web 1 / 3 / 6.7; services/custom-ai-integrations 0 / 9 / 97.2; services/business-process-automation 0 / 6 / 65.5; services/document-intelligence 0 / 5 / 36.2; legal/privacy 0 / 3 / 20.3; others 1 to 2 impr. Queries: "custom whisper integration solutions" (7 impr, pos 96.7), "business process automation malaysia" (3, pos 91), "request a quote for ai integration services" (2, pos 99, new), "enterprise process automation solutions" (1, pos 100, new), "apps developer malaysia price" (1, pos 96), "ai document extraction solutions line items amount" (1, pos 75), "exprtec product tour" (1, pos 70). No click came from a query shown.
+- Netlify form "contact": exists. Last submission timestamp 2026-12-02 02:58 UTC (unchanged; details not read).
+- Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
+- Changes today: none (log entry only).
