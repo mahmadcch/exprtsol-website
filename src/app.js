@@ -534,6 +534,17 @@
   });
 })();
 
+/* Home: arrow buttons for the Latest guides row. Swipe, trackpad and keyboard scrolling work without them. */
+(function () {
+  var tr = document.getElementById('latTrack'), pv = document.getElementById('latPrev'), nx = document.getElementById('latNext');
+  if (!tr || !pv || !nx) return;
+  var step = function () { var c = tr.querySelector('.lat-card'); return c ? c.getBoundingClientRect().width + 18 : 300; };
+  var sync = function () { pv.disabled = tr.scrollLeft < 4; nx.disabled = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4; };
+  pv.addEventListener('click', function () { tr.scrollBy({ left: -step() }); });
+  nx.addEventListener('click', function () { tr.scrollBy({ left: step() }); });
+  tr.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); sync();
+})();
+
 /* Opening the files straight from a folder (file://) has no web server to serve a folder's index.html, so
    folder links show a directory listing. Point them at index.html there. On the live site this does nothing. */
 (function () {

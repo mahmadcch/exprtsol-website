@@ -71,3 +71,15 @@ export const rss = (posts, today) => `<?xml version="1.0" encoding="UTF-8"?>
 ${posts.map((p) => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/${p.id}/</link><guid isPermaLink="true">${site.url}/blog/${p.id}/</guid><pubDate>${new Date(p.date + 'T00:00:00Z').toUTCString()}</pubDate><category>${esc(catName(p.category))}</category><description>${esc(p.description)}</description></item>`).join('\n')}
 </channel></rss>
 `;
+
+// Home page: "Latest guides" slider. A scroll-snap row (works without JS); app.js adds the arrow buttons.
+export const latestSlider = (posts) => {
+  const list = posts.slice().sort((a, b) => (b.date + (b.featured ? '1' : '0')).localeCompare(a.date + (a.featured ? '1' : '0'))).slice(0, 6);
+  const arrow = (d) => `<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+  return `<section class="sec s-b latest" id="guides" aria-labelledby="latest-h"><div class="wrap">
+  <div class="latest-top"><div><p class="eyebrow">Guides</p><h2 class="h-lg" id="latest-h">Latest guides</h2><p class="sec-sub">What AI voice and automation cost, how to set them up, and what to measure.</p></div>
+  <div class="latest-ctl" aria-label="Scroll the guides"><button type="button" class="lat-btn" id="latPrev" aria-label="Previous guides" disabled>${arrow('M15 6l-6 6 6 6')}</button><button type="button" class="lat-btn" id="latNext" aria-label="Next guides">${arrow('M9 6l6 6-6 6')}</button></div></div>
+  <div class="latest-track" id="latTrack" tabindex="0" role="region" aria-label="Latest guides, scrolls sideways">${list.map((p) => `<article class="bcard lat-card"><p class="bcat">${esc(catName(p.category))}</p><h3><a href="blog/${p.id}/">${esc(p.title)}</a></h3><p class="bdesc">${esc(p.description)}</p><p class="bmeta"><time datetime="${p.date}">${fmtDate(p.date)}</time> · ${p.minutes} min read</p></article>`).join('')}</div>
+  <p class="latest-all"><a class="fx-link" href="blog/">See all guides ${chev}</a></p>
+</div></section>`;
+};

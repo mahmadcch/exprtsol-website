@@ -29,6 +29,21 @@
 .blog-empty{margin-top:12px}
 .blog-cta .sec-sub{margin:10px 0 22px}
 
+/* home: latest guides slider */
+.latest-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.latest-top .h-lg{margin:10px 0 8px}
+.latest-ctl{display:flex;gap:10px;flex:none}
+.lat-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--card-b);background:var(--card);display:grid;place-items:center;transition:border-color .2s,opacity .2s}
+.lat-btn:hover:not(:disabled){border-color:var(--brass)}
+.lat-btn:disabled{opacity:.35;cursor:default}
+.lat-btn .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.latest-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;margin:0 -2px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.latest-track:focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:var(--r)}
+.lat-card{flex:0 0 min(380px,82vw);scroll-snap-align:start}
+.latest-all{margin-top:14px}
+@media (max-width:640px){.latest-top{flex-direction:column;align-items:flex-start}.latest-ctl{display:none}}
+@media (prefers-reduced-motion:reduce){.latest-track{scroll-behavior:auto}}
+
 /* article */
 .bp-head{padding-top:clamp(8px,2vw,28px);padding-bottom:clamp(8px,2vw,24px)}
 .bp-narrow{width:min(760px,100% - 40px);margin-inline:auto}

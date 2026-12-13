@@ -7,7 +7,7 @@ import { map as R, esc, ic, brand, svcSection, solSection } from './src/render.m
 import * as SEO from './src/seo.mjs';
 import { productBody, industryBody, partnersBody, hubBody, railHtml, lineupHtml } from './src/pages.mjs';
 import { products, industries } from './src/products.mjs';
-import { loadPosts, indexBody, postBody, rss } from './src/blogpages.mjs';
+import { loadPosts, indexBody, postBody, rss, latestSlider } from './src/blogpages.mjs';
 import { blogCategories } from './src/blog.mjs';
 import { legalHtml, legalOrder, legal, updated as legalUpdated } from './src/legal.mjs';
 
@@ -65,8 +65,10 @@ fs.cpSync(src('assets'), dist('assets'), { recursive: true });
 const logo = `<img class="logo-img" src="assets/logo.png" width="38" height="38" alt="">${brand}`;
 
 // ---------- assemble ----------
+const bposts = loadPosts(root);
 const map = {
   ...R,
+  latest_guides: latestSlider(bposts),
   sprite, logo, book: site.book, email: site.email, usPhone: site.usPhone, usTel: site.usTel, pkPhone: site.pkPhone, pkTel: site.pkTel, myPhone: site.myPhone, myTel: site.myTel, founder: site.founder,
   arrow: ic('arrow'),
   founder_note: site.founderNote ? `<figure class="fnote">${site.founderPhoto ? `<img src="${site.founderPhoto}" width="104" height="104" alt="${esc(site.founder)}, founder of eXPRTSOL" loading="lazy" decoding="async">` : ''}<blockquote><p>${esc(site.founderNote)}</p></blockquote><figcaption>${esc(site.founder)}, founder</figcaption></figure>` : '',
@@ -166,7 +168,6 @@ writeLanding('partners', partnersBody());
 writeLanding('products', hubBody());
 writeLanding('about', `<section class="sec tone-a lp-hero ab-hero"><div class="wrap"><p class="svc-kick">${ic('building')}<span>Company</span></p><h1 class="h-lg">About eXPRTSOL</h1><p class="lp-def">Who we are, how a project runs, the work we have done, how we handle responsible AI, and how pricing and engagement work.</p></div></section>` + fill(fs.readFileSync(src('parts/05-about.html'), 'utf8')));
 // ---------- blog: index, posts, RSS ----------
-const bposts = loadPosts(root);
 {
   const m = SEO.meta('blog'), feed = `<link rel="alternate" type="application/rss+xml" title="eXPRTSOL guides" href="../blog/rss.xml">`;
   fs.mkdirSync(dist('blog'), { recursive: true });
