@@ -28,7 +28,7 @@ const render = (md, pre) => {
   return h;
 };
 
-const card = (p, pre) => `<article class="bcard" data-cat="${p.category}"><p class="bcat">${esc(catName(p.category))}</p><h3><a href="${pre}blog/${p.id}/">${esc(p.title)}</a></h3><p class="bdesc">${esc(p.description)}</p><p class="bmeta"><time datetime="${p.date}">${fmtDate(p.date)}</time> · ${p.minutes} min read</p></article>`;
+const card = (p, pre) => `<article class="bcard" data-cat="${p.category}"><p class="bcat">${esc(catName(p.category))}</p><h3><a href="${pre}blog/${p.id}/">${esc(p.title)}</a></h3><p class="bdesc">${esc(p.description)}</p><p class="bmeta">${p.minutes} min read</p></article>`;
 
 export const indexBody = (posts) => {
   const feat = posts.filter((p) => p.featured), rest = posts;
@@ -55,7 +55,7 @@ export const postBody = (p, posts) => {
   <p class="bcat"><a href="../">${esc(catName(p.category))}</a></p>
   <h1 class="bp-title">${esc(p.title)}</h1>
   <p class="bp-lede">${esc(p.description)}</p>
-  <div class="bp-by"><img class="bp-av" src="../../${blogAuthor.photo}" width="48" height="48" alt="" loading="lazy" decoding="async"><p><span class="bp-name">${esc(blogAuthor.name)}</span><span class="bp-role">${esc(blogAuthor.role)}</span></p><p class="bp-when"><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated ? `<br>Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time>` : ''}<br>${p.minutes} min read</p></div>
+  <div class="bp-by"><img class="bp-av" src="../../${blogAuthor.photo}" width="48" height="48" alt="" loading="lazy" decoding="async"><p><span class="bp-name">${esc(blogAuthor.name)}</span><span class="bp-role">${esc(blogAuthor.role)}</span></p><p class="bp-when">${p.updated ? `Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time><br>` : ''}${p.minutes} min read</p></div>
 </div></header>
 <div class="wrap bp-narrow"><div class="prose">${render(p.md, '../../')}</div>
   <aside class="bp-cta" aria-label="Talk to us"><h2>Want help applying this?</h2><p>Book a free strategy call. We map your situation and send a written scope and price. No obligation.</p><p><a class="btn btn-brass" href="${site.book}" target="_blank" rel="noopener">Book a Free Strategy Call</a> <a class="btn btn-ghost" href="../../products/">See AI agents and pricing</a></p></aside>
@@ -79,7 +79,7 @@ export const latestSlider = (posts) => {
   return `<section class="sec s-b latest" id="guides" aria-labelledby="latest-h"><div class="wrap">
   <div class="latest-top"><div><p class="eyebrow">Guides</p><h2 class="h-lg" id="latest-h">Latest guides</h2><p class="sec-sub">What AI voice and automation cost, how to set them up, and what to measure.</p></div>
   <div class="latest-ctl" aria-label="Scroll the guides"><button type="button" class="lat-btn" id="latPrev" aria-label="Previous guides" disabled>${arrow('M15 6l-6 6 6 6')}</button><button type="button" class="lat-btn" id="latNext" aria-label="Next guides">${arrow('M9 6l6 6-6 6')}</button></div></div>
-  <div class="latest-track" id="latTrack" tabindex="0" role="region" aria-label="Latest guides, scrolls sideways">${list.map((p) => `<article class="bcard lat-card"><p class="bcat">${esc(catName(p.category))}</p><h3><a href="blog/${p.id}/">${esc(p.title)}</a></h3><p class="bdesc">${esc(p.description)}</p><p class="bmeta"><time datetime="${p.date}">${fmtDate(p.date)}</time> · ${p.minutes} min read</p></article>`).join('')}</div>
+  <div class="latest-track" id="latTrack" tabindex="0" role="region" aria-label="Latest guides, scrolls sideways">${list.map((p) => `<article class="bcard lat-card"><p class="bcat">${esc(catName(p.category))}</p><h3><a href="blog/${p.id}/">${esc(p.title)}</a></h3><p class="bdesc">${esc(p.description)}</p><p class="bmeta">${p.minutes} min read</p></article>`).join('')}</div>
   <p class="latest-all"><a class="fx-link" href="blog/">See all guides ${chev}</a></p>
 </div></section>`;
 };

@@ -163,4 +163,4 @@ Take a baseline for two to four weeks, then compare against the 14-day pilot.
 
 ---
 
-*Published December 13, 2026. eXPRTSOL prices are the ones on our pricing pages today and can change. Examples and templates in this guide are illustrations, not results from clients. Always confirm current details with each vendor before you buy.*
+*eXPRTSOL prices are the ones on our pricing pages today and can change. Examples and templates in this guide are illustrations, not results from clients. Always confirm current details with each vendor before you buy.*
