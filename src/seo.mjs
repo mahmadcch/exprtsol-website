@@ -7,6 +7,7 @@ import * as D from './data.mjs';
 import { svc, solX } from './svc.mjs';
 import { legal, legalOrder, updated as legalUpdated } from './legal.mjs';
 import { products, industries, partners, byslug, indBySlug, hub, tiersOf } from './products.mjs';
+import { blogPosts, blogCategories, blogAuthor } from './blog.mjs';
 
 export const overrides = {
   home: {
@@ -52,9 +53,26 @@ export const landingPages = [
   { key: 'products', kind: 'hub', id: 'products', name: 'AI agents' },
   ...products.map((p) => ({ key: `products/${p.slug}`, kind: 'product', id: p.slug, name: p.name, brand: p.brand })),
   { key: 'about', kind: 'about', id: 'about', name: 'About eXPRTSOL' },
+  { key: 'blog', kind: 'blog', id: 'blog', name: 'Guides' },
   { key: 'partners', kind: 'partners', id: 'partners', name: 'White label AI partner program' },
   ...industries.map((i) => ({ key: `industries/${i.slug}`, kind: 'industry', id: i.slug, name: i.name })),
 ];
+
+export const blogSchema = (key, modified) => {
+  const author = { '@type': 'Person', name: blogAuthor.name, jobTitle: blogAuthor.role, worksFor: { '@id': `${site.url}/#org` } };
+  if (key === 'blog') {
+    const u = url('blog'), m = meta('blog');
+    return { '@context': 'https://schema.org', '@graph': [org, website, { '@type': 'CollectionPage', '@id': `${u}#page`, url: u, name: m.title, description: m.description, isPartOf: { '@id': `${site.url}/#website` }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}) },
+      { '@type': 'Blog', '@id': `${u}#blog`, url: u, name: `${site.name} guides`, publisher: { '@id': `${site.url}/#org` }, inLanguage: 'en', blogPost: blogPosts.map((b) => ({ '@id': `${url('blog/' + b.id)}#article` })) },
+      { '@type': 'ItemList', '@id': `${u}#list`, itemListElement: blogPosts.map((b, k) => ({ '@type': 'ListItem', position: k + 1, name: b.title, url: url('blog/' + b.id) })) },
+      crumbs([['Home', `${site.url}/`], ['Guides', u]])] };
+  }
+  const b = blogPosts.find((x) => x.id === key.slice(5)), u = url(key), m = meta(key);
+  return { '@context': 'https://schema.org', '@graph': [org, website,
+    { '@type': 'BlogPosting', '@id': `${u}#article`, mainEntityOfPage: { '@id': `${u}#page` }, headline: b.title, description: b.description, datePublished: b.date, dateModified: b.updated || b.date, inLanguage: 'en', author, publisher: { '@id': `${site.url}/#org` }, image: `${site.url}/assets/og-image.png`, articleSection: blogCategories.find((c) => c.id === b.category).name, keywords: b.tags.join(', '), isPartOf: { '@id': `${url('blog')}#blog` } },
+    { '@type': 'WebPage', '@id': `${u}#page`, url: u, name: m.title, description: m.description, isPartOf: { '@id': `${site.url}/#website` }, inLanguage: 'en' },
+    crumbs([['Home', `${site.url}/`], ['Guides', url('blog')], [b.title, u]])] };
+};
 
 export const landingSchema = (key, modified) => {
   if (key === 'about') {
@@ -85,6 +103,8 @@ export const meta = (key) => {
   if (key === 'products') return { title: hub.title, description: hub.desc };
   if (key.startsWith('products/')) { const p = byslug[key.split('/')[1]]; return { title: p.title, description: p.desc }; }
   if (key.startsWith('industries/')) { const i = indBySlug[key.split('/')[1]]; return { title: i.title, description: i.desc }; }
+  if (key === 'blog') return { title: 'AI Voice, Lead and Automation Guides | eXPRTSOL', description: 'Practical guides on AI voice agents, real estate lead handling, appointment booking and automation: what they cost, how to set them up and what to measure.' };
+  if (key.startsWith('blog/')) { const b = blogPosts.find((x) => x.id === key.slice(5)); return { title: `${b.seoTitle} | ${site.name}`, description: b.description }; }
   if (key === 'about') return { title: 'About eXPRTSOL: Process, Work, Responsible AI and Pricing', description: 'How eXPRTSOL works: the team, the delivery process, past work, responsible AI safeguards, how pricing works and where to find resources for AI projects.' };
   if (key === 'partners') return { title: partners.title, description: partners.desc };
   if (key.startsWith('legal/')) { const l = legal[key.split('/')[1]]; return { title: l.title, description: l.description }; }
@@ -151,14 +171,14 @@ export const homeSchema = (modified) => {
 export const faqSchema = () => ({ '@context': 'https://schema.org', ...faqNode(D.faq.map((f) => [f.q, f.a])) });
 export const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
-export const headTags = ({ key, canonicalPath, title, description, extra = '', noindex = false }) => `<title>${title}</title>
+export const headTags = ({ key, canonicalPath, title, description, extra = '', noindex = false, ogType = 'website' }) => `<title>${title}</title>
 <meta name="description" content="${description.replace(/"/g, '&quot;')}">
 <meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}">
 ${noindex ? '' : `<link rel="canonical" href="${site.url}/${canonicalPath}">
 `}
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:locale" content="en_US">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ogType}">
 <meta property="og:title" content="${title.replace(/"/g, '&quot;')}">
 <meta property="og:description" content="${description.replace(/"/g, '&quot;')}">
 <meta property="og:url" content="${site.url}/${canonicalPath}">
@@ -173,7 +193,7 @@ ${noindex ? '' : `<link rel="canonical" href="${site.url}/${canonicalPath}">
 ${extra}`;
 
 // ---------- machine-readable outputs ----------
-export const sitemap = (today) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['', 1.0, today], ...pagesIndex.map((p) => [p.key + '/', 0.8, today]), ...landingPages.map((p) => [p.key + '/', 0.8, today]), ...legalPages.map((p) => [p.key + '/', 0.3, legalUpdated])].map(([p, pr, lm]) => `  <url><loc>${site.url}/${p}</loc><lastmod>${lm}</lastmod><priority>${pr.toFixed(1)}</priority></url>`).join('\n')}\n</urlset>\n`;
+export const sitemap = (today) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['', 1.0, today], ...pagesIndex.map((p) => [p.key + '/', 0.8, today]), ...landingPages.map((p) => [p.key + '/', 0.8, today]), ...blogPosts.map((b) => ['blog/' + b.id + '/', 0.6, b.updated || b.date]), ...legalPages.map((p) => [p.key + '/', 0.3, legalUpdated])].map(([p, pr, lm]) => `  <url><loc>${site.url}/${p}</loc><lastmod>${lm}</lastmod><priority>${pr.toFixed(1)}</priority></url>`).join('\n')}\n</urlset>\n`;
 
 export const robots = () => `# eXPRTSOL robots.txt
 User-agent: *
@@ -217,6 +237,10 @@ ${D.services.map((s) => `- [${s.name}](${url('services/' + s.id)}): ${svc[s.id].
 ## AI packages (fixed scope)
 ${D.solutions.map((s) => `- [${s.name}](${url('packages/' + s.id)}): ${s.summary} ${s.prefix}${money(s.price)} ${s.unit}, ${s.delivery}.`).join('\n')}
 
+## Guides
+- [All guides](${url('blog')}): practical guides on AI voice agents, real estate lead handling, booking and automation. RSS: ${site.url}/blog/rss.xml
+${blogPosts.map((b) => `- [${b.title}](${url('blog/' + b.id)}): ${b.description}`).join('\n')}
+
 ## Company
 - [Home, pricing, process and FAQ](${site.url}/)
 - Contact: ${site.email}, ${site.usPhone} (US), WhatsApp ${site.pkPhone} (Pakistan), ${site.myPhone} (Kuala Lumpur, Malaysia)
@@ -229,6 +253,7 @@ ${legalPages.map((p) => `- [${p.name}](${url(p.key)})`).join('\n')}
 export const llmsFull = () => `# ${site.name}: full content for AI assistants\n\n${llmsTxt().split('\n').slice(2, 3).join('')}\n\nAll prices are USD starting points. Standard and Premium levels are typical scopes; the final scope and price are confirmed in a written proposal.\n\n` +
   D.services.map((s) => { const c = svc[s.id]; return `## ${s.name}\n${c.promise}\nURL: ${url('services/' + s.id)}\nProblems it solves: ${c.pain.join(' ')}\nHow it works: ${c.story.map((x, i) => `${i + 1}. ${x[0]}: ${x[1]}`).join(' ')}\nLevels:\n${c.tiers.map((t, i) => `- ${t.n}: from ${money(t.price || s.from)}${(t.time || s.time) ? ', ' + (t.time || s.time) : ''}. ${t.fit} Includes: ${t.items.join('; ')}.`).join('\n')}\nFAQ:\n${c.faq.map((f) => `Q: ${f[0]}\nA: ${f[1]}`).join('\n')}\n`; }).join('\n') +
   '\n' + D.solutions.map((s) => `## ${s.name} (package)\n${s.summary} ${s.body}\nURL: ${url('packages/' + s.id)}\nPrice: ${s.prefix}${money(s.price)} ${s.unit}. Delivery: ${s.delivery}.\nIncluded: ${s.included.join('; ')}.\nNot included: ${s.excluded.join('; ')}.\nFAQ:\n${solX[s.id].faq.map((f) => `Q: ${f[0]}\nA: ${f[1]}`).join('\n')}\n`).join('\n') +
+  '\n' + blogPosts.map((b) => `## Guide: ${b.title}\nURL: ${url('blog/' + b.id)}\nPublished: ${b.date}. Topic: ${blogCategories.find((c) => c.id === b.category).name}.\n${b.description}\n`).join('\n') +
   '\n' + products.map((p) => `## ${p.name} (${p.brand})\n${p.def}\nURL: ${url('products/' + p.slug)}\nPricing: Starter $${p.price.setup.toLocaleString('en-US')} setup + $${p.price.monthly.toLocaleString('en-US')}/month (first month $${p.price.first.toLocaleString('en-US')}); Standard, Advanced and Premium cost more. Platform fees are separate. A written scope confirms the final price.\nDeliverables: ${p.deliver.join('; ')}\nDoes not: ${p.doesnt.join(' ')}\nSafeguards: ${p.safe.join(' ')}\nFAQ:\n${p.faq.map((f) => `Q: ${f[0]}\nA: ${f[1]}`).join('\n')}\n`).join('\n') +
   '\n## General FAQ\n' + D.faq.map((f) => `Q: ${f.q}\nA: ${f.a}`).join('\n') + '\n';
 
@@ -239,5 +264,6 @@ export const catalog = (today) => JSON.stringify({
   services: D.services.map((s) => ({ id: s.id, name: s.name, url: url('services/' + s.id), from: s.from, time: s.time || null, levels: svc[s.id].tiers.map((t) => ({ name: t.n, from: t.price || s.from, time: t.time || s.time || null, fit: t.fit, includes: t.items })) })),
   agents: products.map((p) => ({ id: p.slug, name: p.name, brand: p.brand, url: url('products/' + p.slug), pricing: { currency: 'USD', model: 'one-time setup plus monthly retainer', tiers: tiersOf(p.slug) }, primaryKeyword: p.kw })),
   packages: D.solutions.map((s) => ({ id: s.id, name: s.name, url: url('packages/' + s.id), price: s.price, priceIsStartingPoint: !!s.prefix, unit: s.unit, delivery: s.delivery, included: s.included, notIncluded: s.excluded })),
+  guides: blogPosts.map((b) => ({ id: b.id, title: b.title, url: url('blog/' + b.id), published: b.date, category: b.category, summary: b.description })),
   faq: D.faq.map((f) => ({ q: f.q, a: f.a })),
 }, null, 2);

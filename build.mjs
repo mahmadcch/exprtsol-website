@@ -7,6 +7,8 @@ import { map as R, esc, ic, brand, svcSection, solSection } from './src/render.m
 import * as SEO from './src/seo.mjs';
 import { productBody, industryBody, partnersBody, hubBody, railHtml, lineupHtml } from './src/pages.mjs';
 import { products, industries } from './src/products.mjs';
+import { loadPosts, indexBody, postBody, rss } from './src/blogpages.mjs';
+import { blogCategories } from './src/blog.mjs';
 import { legalHtml, legalOrder, legal, updated as legalUpdated } from './src/legal.mjs';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
@@ -85,7 +87,7 @@ let html = ['01-top', '02-flagship', '03-offer', '04-close'].map((p) => fs.readF
 // two passes: some placeholders (brand, logo) appear inside generated blocks
 for (let pass = 0; pass < 2; pass++) html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in map)) throw new Error('Missing placeholder: ' + k); return map[k]; });
 fs.writeFileSync(dist('index.html'), html);
-const css = ['base', 'sections', 'responsive', 'lineup', 'premium', 'theme-light.generated', 'themes'].map((f) => fs.readFileSync(src(`css/${f}.css`), 'utf8')).join('\n');
+const css = ['base', 'sections', 'responsive', 'lineup', 'premium', 'blog', 'theme-light.generated', 'themes'].map((f) => fs.readFileSync(src(`css/${f}.css`), 'utf8')).join('\n');
 fs.writeFileSync(dist('styles.css'), css);
 fs.copyFileSync(src('app.js'), dist('app.js'));
 
@@ -101,15 +103,15 @@ const rel = (h, depth) => {
   const pre = depth ? '../'.repeat(depth) : './';
   return h.replace(/href="#contact"([^>]*?)data-pick="([^"]+)"/g, (m, a, id) => `href="${pre}?pick=${id}#contact"${a}data-pick="${id}"`)
     .replace(/href="#top"/g, `href="${pre}"`).replace(/href="#(?!i-)/g, `href="${pre}#`)
-    .replace(/(href|src)="(assets|services|packages|legal|products|industries|partners|about)\//g, `$1="${pre}$2/`);
+    .replace(/(href|src)="(assets|services|packages|legal|products|industries|partners|about|blog)\//g, `$1="${pre}$2/`);
 };
 const sprite0 = sprite;
-const pageShell = ({ key, depth, title, description, body, schema, noindex = false }) => `<!DOCTYPE html>
+const pageShell = ({ key, depth, title, description, body, schema, noindex = false, ogType = 'website', headExtra = '' }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${SEO.headTags({ canonicalPath: key ? key + '/' : '', title, description, noindex })}
+${SEO.headTags({ canonicalPath: key ? key + '/' : '', title, description, noindex, ogType, extra: headExtra })}
 <meta name="theme-color" content="#060a1c">
 <link rel="icon" type="image/png" href="${'../'.repeat(depth)}assets/favicon-64.png">
 <link rel="preload" href="${'../'.repeat(depth)}assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -163,6 +165,20 @@ for (const i of industries) writeLanding(`industries/${i.slug}`, industryBody(i)
 writeLanding('partners', partnersBody());
 writeLanding('products', hubBody());
 writeLanding('about', `<section class="sec tone-a lp-hero ab-hero"><div class="wrap"><p class="svc-kick">${ic('building')}<span>Company</span></p><h1 class="h-lg">About eXPRTSOL</h1><p class="lp-def">Who we are, how a project runs, the work we have done, how we handle responsible AI, and how pricing and engagement work.</p></div></section>` + fill(fs.readFileSync(src('parts/05-about.html'), 'utf8')));
+// ---------- blog: index, posts, RSS ----------
+const bposts = loadPosts(root);
+{
+  const m = SEO.meta('blog'), feed = `<link rel="alternate" type="application/rss+xml" title="eXPRTSOL guides" href="../blog/rss.xml">`;
+  fs.mkdirSync(dist('blog'), { recursive: true });
+  fs.writeFileSync(dist('blog/index.html'), pageShell({ key: 'blog', depth: 1, title: m.title, description: m.description, body: `<div class="wrap crumbs"><nav aria-label="Breadcrumb"><ol><li><a href="#top">Home</a></li><li aria-current="page">Guides</li></ol></nav></div>` + indexBody(bposts), schema: SEO.ld(SEO.blogSchema('blog', today)), headExtra: feed })); pageCount++;
+  for (const p of bposts) {
+    const key = `blog/${p.id}`, pm = SEO.meta(key);
+    const head = `<meta property="article:published_time" content="${p.date}">\n<meta property="article:modified_time" content="${p.updated || p.date}">\n<meta property="article:section" content="${esc(blogCategories.find((c) => c.id === p.category).name)}">\n<link rel="alternate" type="application/rss+xml" title="eXPRTSOL guides" href="../../blog/rss.xml">`;
+    fs.mkdirSync(dist(key), { recursive: true });
+    fs.writeFileSync(dist(key + '/index.html'), pageShell({ key, depth: 2, title: pm.title, description: pm.description, body: crumbsHtml('Guides', '../', p.title) + postBody(p, bposts), schema: SEO.ld(SEO.blogSchema(key, today)), ogType: 'article', headExtra: head })); pageCount++;
+  }
+  fs.writeFileSync(dist('blog/rss.xml'), rss(bposts, today));
+}
 // 404 (Netlify serves /404.html for unknown paths)
 fs.writeFileSync(dist('404.html'), pageShell({ key: '', depth: 0, title: 'Page not found | eXPRTSOL', description: 'This page does not exist. Use the links to find a service, an AI package or the contact form.', noindex: true,
   body: `<section class="sec tone-b nf"><div class="wrap"><p class="eyebrow">Error 404</p><h1 class="h-lg">That page is not here.</h1><p class="sec-sub">It may have moved. Pick a service or package below, or go back to the home page.</p><ul class="rel-grid">${D.services.map((x) => `<li><a href="services/${x.id}/">${ic(x.icon)}<span class="pn">${esc(x.name)}</span><span class="pp mono">from ${D.money(x.from)}</span></a></li>`).join('')}</ul><p><a class="btn btn-brass" href="./">Back to the home page</a></p></div></section>` }));

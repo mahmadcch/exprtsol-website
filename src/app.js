@@ -520,6 +520,20 @@
   });
 })();
 
+/* Guides page: filter the article list by topic. Without JS every guide is listed. */
+(function () {
+  var bar = document.querySelector('.bfilter'), grid = document.getElementById('blogGrid');
+  if (!bar || !grid) return;
+  var empty = document.getElementById('blogEmpty');
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-blog-cat]'); if (!b) return;
+    var cat = b.getAttribute('data-blog-cat'), shown = 0;
+    bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); x.classList.toggle('on', x === b); });
+    grid.querySelectorAll('.bcard').forEach(function (c) { var on = cat === 'all' || c.getAttribute('data-cat') === cat; c.hidden = !on; if (on) shown++; });
+    if (empty) empty.hidden = shown > 0;
+  });
+})();
+
 /* Opening the files straight from a folder (file://) has no web server to serve a folder's index.html, so
    folder links show a directory listing. Point them at index.html there. On the live site this does nothing. */
 (function () {
