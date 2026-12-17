@@ -286,3 +286,15 @@ One entry per day. Newest at the bottom.
 - Netlify form "contact": exists. Last submission timestamp 2026-12-09 02:31 UTC (unchanged; details not read).
 - Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
 - Changes today: none (log entry only).
+
+## 2026-12-17 (Thursday)
+- Build: OK. Pages built: 48 (46 indexable + 404 + thank-you, both noindex). In sitemap: 46 (same as yesterday). Sitemap and build match.
+- Audit: problems 0, broken links 0, duplicate titles 0, orphans 0. Nothing to fix.
+- Live deploy: Netlify current deploy 6b1edff1 is ready (same as yesterday), built from main commit 2dd0b32. Only reports/ changed on main since, so live = main.
+- Live page check (WebFetch): NOT DONE this run. Fetches were blocked again (PROVENANCE_REQUIRED, permission prompt not answered; home, robots.txt, sitemap.xml tried; site pages do not appear in web search). Live titles, canonicals, robots.txt and sitemap not verified directly today. Local dist/robots.txt allows crawling and names the sitemap.
+- Search Console sitemap: submitted 46, indexed 0 (counter still lagging), errors 0, warnings 0. Last read by Google 2026-12-15 08:15 UTC (unchanged). Sitemap is listed, so no resubmit.
+- Search Console inspection (10 URLs): 8 indexed (home, about, services/premium-websites, services/ai-agents, services/web-applications, products/ai-voice-receptionist, industries/ecommerce, legal/cookies). Not indexed: packages/workflow-automation ("Discovered - currently not indexed"); products/ai-business-intelligence ("URL is unknown to Google", was "Discovered - currently not indexed" on 2026-12-16 log; it is in the sitemap and in the build, so no site fix needed). Home Product snippets show only optional "Missing field review / aggregateRating"; Merchant listing warnings are optional: not fixed (needs real business data).
+- Search Console performance (28 days, 2026-11-18 to 2026-12-15): clicks 4, impressions 113, CTR 3.5%, average position 57.8. Pages: home 3 clicks / 23 impr / pos 7.7; services/ai-native-web 1 / 4 / 5.8; services/custom-ai-integrations 0 / 21 / 93.7; products/ai-employee-onboarding 0 / 15 / 87.6; services/document-intelligence 0 / 10 / 60.8; products/ai-document-processing 0 / 8 / 72.5; services/business-process-automation 0 / 8 / 71.6; partners 0 / 5 / 38.2. Queries: "custom whisper integration solutions" (16 impr, pos 95.1), "ai-powered employee onboarding platform" (5, pos 88), "business process automation malaysia" (5, pos 90.6), "ai onboarding tools" (4, pos 83), "intelligent data extraction consultant" (4, pos 94), then 1-3 impressions each (19 others). No click came from a query shown. No Guides page has impressions yet.
+- Netlify form "contact": exists. Last submission timestamp 2026-12-09 02:31 UTC (unchanged; details not read).
+- Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
+- Changes today: none (log entry only).
