@@ -322,3 +322,15 @@ One entry per day. Newest at the bottom.
 - Netlify form "contact": exists. Last submission timestamp 2026-12-09 02:31 UTC (unchanged; details not read).
 - Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
 - Changes today: none (log entry only).
+
+## 2026-12-20 (Sunday)
+- Build: OK. Pages built: 48 (46 indexable + 404 + thank-you, both noindex). In sitemap: 46 (same as yesterday). Sitemap and build match.
+- Audit: problems 0, broken links 0, duplicate titles 0, orphans 0. Nothing to fix.
+- Live deploy: Netlify current deploy 6b1edff1 is ready (same as yesterday), built from main commit 2dd0b32. No site files changed on main since (only reports/), so live = main.
+- Live page check (WebFetch): NOT DONE this run. The fetch of the home page was blocked again (PROVENANCE_REQUIRED, permission prompt not answered); site pages do not appear in web search, so no result link was available. Live titles, canonicals, robots.txt and sitemap not verified directly today. Local dist/robots.txt allows crawling and names the sitemap. Search Console shows Google fetched the sitemap on 2026-12-18 and the home page canonical matches the build.
+- Search Console sitemap: submitted 46, indexed 0 (counter still lagging), errors 0, warnings 0. Last read by Google 2026-12-18 13:34 UTC (unchanged). Sitemap is listed, so no resubmit.
+- Search Console inspection (10 URLs): 8 indexed (home, services/ai-native-web, services/document-intelligence, services/custom-ai-integrations, products/ai-document-processing, products/ai-whatsapp-agent, blog/voice-ai-pricing-models-explained, legal/privacy). Not indexed: packages/workflow-automation and products/ai-business-intelligence (both "Discovered - currently not indexed", same since 2026-12-13 / 2026-12-17). Both are in the sitemap and the build and are linked from 47 pages each, so no site fix needed. Home Product snippets show only optional "Missing field review / aggregateRating"; Merchant listing warnings are optional: not fixed (needs real business data).
+- Search Console performance (28 days, 2026-11-21 to 2026-12-18): clicks 4, impressions 191, CTR 2.1%, average position 61.1. Pages: home 3 clicks / 23 impr / pos 7.7; services/ai-native-web 1 / 4 / 5.8; products/ai-document-processing 0 / 32 / 74.2; products/ai-employee-onboarding 0 / 24 / 88.4; blog/ai-appointment-booking-small-business-guide 0 / 16 / 64.9; blog/real-estate-crm-automation-guide 0 / 10 / 82.1; blog/voice-ai-pricing-models-explained 0 / 6 / 10.5; partners 0 / 5 / 38.2. Queries (top 25, all 0 clicks): "ai appointment scheduling for business" (10 impr, pos 73.6), "ai-powered employee onboarding platform" (8, pos 88), "ai onboarding tools" (5, pos 83.4), "business process automation malaysia" (5, pos 90.6), "ai document conversion services" (4, pos 85.3), then 1-3 impressions each.
+- Netlify form "contact": exists. Last submission timestamp 2026-12-09 02:31 UTC (unchanged; details not read).
+- Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
+- Changes today: none (log entry only).
