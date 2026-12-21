@@ -224,6 +224,7 @@ else                   → COLD: Monthly nurture, re-score on engagement
 - [How to Qualify Real Estate Leads with AI](/blog/how-to-qualify-real-estate-leads-with-ai/)
 - [Conversational AI vs. Traditional IVR](/blog/conversational-ai-vs-ivr-which-wins/)
 - [AI Voice Receptionist Cost](/blog/ai-voice-receptionist-cost/)
+- [AI Receptionist for Real Estate Teams](/solutions/real-estate-ai-receptionist/)
 
 ---
 

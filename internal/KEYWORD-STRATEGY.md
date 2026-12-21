@@ -56,3 +56,62 @@ Track per target: impressions, average position, clicks, and whether the page is
 - Volume and difficulty are third-party estimates for the US. Malaysia, Pakistan and UAE numbers are very small.
 - No tool here shows backlink counts of competitors; this was not run.
 - The 20-query SERP sample is a snapshot from 2026-12-21.
+
+---
+
+# Wave 2 SERP check and per-page keyword map (2026-12-21)
+
+20 more live Google checks (Serper, about $0.02). Verdict = who holds page one today.
+
+| Query | Page one today | Verdict |
+|---|---|---|
+| ai answering service for hvac companies | small AI vendors, one Reddit thread | **Winnable** |
+| ai document processing for accounting firms | small vendors, LinkedIn | **Winnable** |
+| ai knowledge base assistant for business | small vendors | **Winnable** |
+| business process automation services small business | small agencies, Reddit | **Winnable** |
+| voice ai pricing per minute | small blogs and vendors | **Winnable-ish** |
+| ai lead qualification for real estate | Salesforce, Retell, ElevenLabs plus small sites | Medium |
+| custom ai agent development services | agencies, Reddit | Medium |
+| ai workflow automation services | agencies, n8n, EY | Medium |
+| conversational ai vs ivr | Regal, Bland, NiCE and similar | Medium |
+| real estate crm automation | Lofty, Zoho, IXACT | Medium |
+| ai voice receptionist for business | Zoom, Net2phone, GoTo | Hard-medium |
+| white label ai automation agency | small agencies, Reddit | Medium |
+| rag consulting services | agencies | Medium-hard |
+| ai chatbot for small business website | small vendors | Medium |
+| employee onboarding automation ai | mixed | Medium-hard |
+| ai customer support for shopify stores | Shopify, app store | Hard, do not chase |
+| invoice processing automation small business | Concur, Ramp | Hard, do not chase |
+| whatsapp ai agent for business | Meta | Hard, do not chase |
+| automated business reporting ai tool | Zoho, ThoughtSpot | Hard, do not chase |
+| ai sales development rep automation | IBM, Salesforce, 11x | Hard, skip |
+
+## Keyword map (one primary phrase per page, no two pages share one)
+| Page | Primary phrase | Change made |
+|---|---|---|
+| /solutions/real-estate-ai-receptionist/ | ai receptionist for real estate | new page (wave 1) |
+| /blog/speed-to-lead-real-estate-guide/ | speed to lead real estate | new guide |
+| /blog/ai-voice-receptionist-cost/ | ai receptionist cost | retitled, FAQ present |
+| /blog/ai-vs-human-answering-service-real-estate/ | real estate answering service | new guide |
+| /blog/how-to-qualify-real-estate-leads-with-ai/ | ai lead qualification for real estate | retitled, People-also-ask FAQ added |
+| /blog/voice-ai-pricing-models-explained/ | voice ai pricing per minute | retitled, FAQ added |
+| /blog/how-to-add-ai-chatbot-to-website/ | ai chatbot for small business website | retitled |
+| /blog/ai-appointment-booking-small-business-guide/ | ai appointment booking small business | FAQ added, link fix (wave 3 term, not chased) |
+| /blog/real-estate-crm-automation-guide/ | real estate crm automation | FAQ added, link fix |
+| /blog/conversational-ai-vs-ivr-which-wins/ | conversational ai vs ivr | unchanged (already matches) |
+| /blog/ai-lead-qualification-best-practices/ | ai lead qualification best practices | link to real estate page |
+| /industries/home-services/ | ai answering service for hvac companies | 2 People-also-ask FAQs added |
+| /industries/professional-services/ | ai document processing for accounting firms | 2 FAQs added |
+| /industries/ecommerce/ | ai customer support shopify | 1 FAQ added, no head-term push |
+| /products/ai-voice-receptionist/ | ai voice receptionist | 2 FAQs added |
+| /products/ai-lead-qualification/ | ai lead qualification | 2 FAQs added |
+| /products/ai-workflow-automation/ | ai workflow automation services | 2 FAQs added |
+| /products/ai-document-processing/ | ai document processing | 2 FAQs added |
+| /products/ai-customer-support/, /ai-business-intelligence/ | ai customer support, automated reporting | 1 FAQ each |
+| /services/business-process-automation/ | business process automation services | **H1 now keyworded** |
+| /services/ai-agents/ | custom ai agent development services | H1 keyworded |
+| /services/knowledge-rag/ | ai knowledge base assistant, rag | H1 keyworded |
+| other 9 service pages and 5 package pages | see `h1Lead` in `src/seo.mjs` | H1 keyworded |
+
+Titles on products, services, packages and industries already carried search phrases before this pass. This pass added H1s and questions, not a new title scheme.
+Honest limit: nothing here promises page one. Realistic in 45 to 60 days: the "Winnable" rows and the real-estate pages. The "Hard" rows are left alone on purpose.

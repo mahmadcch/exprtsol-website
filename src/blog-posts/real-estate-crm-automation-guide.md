@@ -259,7 +259,7 @@ We build and run the pieces of this funnel that benefit most from automation. Sc
 
 | What you need | Where to start | Starting price |
 |---------------|----------------|----------------|
-| Answering and qualifying inbound calls and web inquiries, booking, CRM routing | [AI Real Estate Lead Concierge](/services/conversational-voice-ai/) | $950 14-day pilot, then from $895 per month |
+| Answering and qualifying inbound calls and web inquiries, booking, CRM routing | [AI Real Estate Lead Concierge](/solutions/real-estate-ai-receptionist/) | $950 14-day pilot, then from $895 per month |
 | A workflow that links your CRM, inbox and reporting | [Workflow Automation](/packages/workflow-automation/) | $1,290 launch scope |
 | A website assistant that captures leads and hands over to a person | [AI Lead Assistant](/packages/ai-lead-assistant/) | $690 one-time |
 | Custom integration with your own systems | [AI Integration Sprint](/packages/ai-integration-sprint/) | From $4,990 |
@@ -268,12 +268,28 @@ We build and run the pieces of this funnel that benefit most from automation. Sc
 
 ---
 
+## Common questions
+
+**What is real estate CRM automation?**
+
+Rules that move an inquiry through your funnel without manual copying: capture the lead, route it to an agent, start follow-up, create tasks and keep the record current. A person still makes the decisions that matter.
+
+**Where should a brokerage start?**
+
+With the step where leads go cold today, usually the first response. Fix that, connect it to the CRM, then add nurture and task automation one at a time.
+
+**Do we have to replace our CRM?**
+
+No. The aim is to add steps to the CRM you already run. Where a connection is not possible, the scope says so before any price is agreed.
+
 ## Related guides
 
 - [How to Qualify Real Estate Leads with AI](/blog/how-to-qualify-real-estate-leads-with-ai/)
 - [AI Voice Receptionist Cost](/blog/ai-voice-receptionist-cost/)
 - [Conversational AI vs. Traditional IVR](/blog/conversational-ai-vs-ivr-which-wins/)
 - [AI Lead Qualification Best Practices](/blog/ai-lead-qualification-best-practices/)
+- [AI Receptionist for Real Estate Teams](/solutions/real-estate-ai-receptionist/)
+- [Speed to Lead in Real Estate: A Practical Guide](/blog/speed-to-lead-real-estate-guide/)
 
 ---
 

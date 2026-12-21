@@ -204,11 +204,25 @@ Whichever route you choose, add up these lines from each provider's current pric
 
 The **AI Appointment Booking** agent handles the booking conversation, calendar sync and reminders for you, built and tuned with you. It starts at **$699 setup and $199 per month** (Starter), with Standard, Advanced and Premium levels that add channels, integrations and support. See the [agent page](/products/ai-appointment-booking/) for what each level includes.
 
-If you run a real estate brokerage and want voice, web and CRM routing together, the [AI Real Estate Lead Concierge](/services/conversational-voice-ai/) starts with a $950 14-day pilot.
+If you run a real estate brokerage and want voice, web and CRM routing together, the [AI Real Estate Lead Concierge](/solutions/real-estate-ai-receptionist/) starts with a $950 14-day pilot.
 
 [Book a Strategy Call →](https://calendly.com/mahmadazeem87/xpertsolutions-xprtsol-com) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20AI%20Appointment%20Booking)
 
 ---
+
+## Common questions
+
+**Can AI book appointments directly into my calendar?**
+
+Yes, when your calendar tool allows two-way access. The agent reads live availability and your booking rules, books the slot, sends a confirmation and handles reschedules and reminders.
+
+**What should the AI never do during booking?**
+
+It should not promise times outside your rules, quote prices you have not approved, or keep going when a caller asks for a person. Those cases go to your team with a written summary.
+
+**How long does setup take?**
+
+The guide gives a typical shape: agree the booking rules, connect the calendar, write the messages, test awkward cases, then launch with a review after the first weeks. Exact timing is confirmed in a written scope.
 
 ## Related guides
 
@@ -216,6 +230,7 @@ If you run a real estate brokerage and want voice, web and CRM routing together,
 - [Conversational AI vs. Traditional IVR](/blog/conversational-ai-vs-ivr-which-wins/)
 - [Real Estate CRM Automation Guide](/blog/real-estate-crm-automation-guide/)
 - [Voice AI Pricing Models Explained](/blog/voice-ai-pricing-models-explained/)
+- [AI Receptionist for Real Estate Teams](/solutions/real-estate-ai-receptionist/)
 
 ---
 

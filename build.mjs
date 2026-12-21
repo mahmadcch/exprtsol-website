@@ -136,14 +136,14 @@ ${rel(footHtml, depth)}
 </body>
 </html>
 `;
-const asH1 = (h) => h.replace(/<h3 class="h-md" id="([^"]+)">([\s\S]*?)<\/h3>/, '<h1 class="h-md" id="$1">$2</h1>')
+const asH1 = (h, lead) => h.replace(/<h3 class="h-md" id="([^"]+)">([\s\S]*?)<\/h3>/, (m, id, t) => `<h1 class="h-md" id="${id}">${lead ? esc(lead) : t}</h1>`)
   .replace(/(<span class="meter"[^>]*>[\s\S]*?<\/span>)<h4>([\s\S]*?)<\/h4>/g, '$1<h3>$2</h3>').replace(/<h4([ >])/g, '<h2$1').replace(/<\/h4>/g, '</h2>');
 const crumbsHtml = (parentLabel, parentHref, name) => `<div class="wrap crumbs"><nav aria-label="Breadcrumb"><ol><li><a href="#top">Home</a></li><li><a href="${parentHref}">${parentLabel}</a></li><li aria-current="page">${esc(name)}</li></ol></nav></div>`;
 const relatedHtml = (title, items) => `<section class="sec related tone-a" aria-labelledby="rel-h"><div class="wrap"><h2 class="h-md" id="rel-h">${title}</h2><ul class="rel-grid">${items.map((x) => `<li><a href="${x.href}">${ic(x.icon)}<span class="pn">${esc(x.name)}</span><span class="pp mono">${x.price}</span></a></li>`).join('')}</ul></div></section>`;
 let pageCount = 0;
 for (const s of D.services) {
   const key = `services/${s.id}`, m = SEO.meta(key);
-  const sec = asH1(svcSection(s, 0)).replace(/<a class="textlink" href="services\/[^"]+\/">[^<]*<\/a>/, '');
+  const sec = asH1(svcSection(s, 0), SEO.h1Lead[key]).replace(/<a class="textlink" href="services\/[^"]+\/">[^<]*<\/a>/, '');
   const same = D.services.filter((x) => x.group === s.group && x.id !== s.id).concat(D.services.filter((x) => x.group !== s.group && x.id !== s.id)).slice(0, 6);
   const body = crumbsHtml('Services', '#services', s.name) + sec + relatedHtml('More services', same.map((x) => ({ href: `services/${x.id}/`, icon: x.icon, name: x.name, price: 'from ' + D.money(x.from) })));
   fs.mkdirSync(dist(key), { recursive: true });
@@ -151,7 +151,7 @@ for (const s of D.services) {
 }
 for (const s of D.solutions) {
   const key = `packages/${s.id}`, m = SEO.meta(key);
-  const sec = asH1(solSection(s, 0)).replace(/<a class="textlink" href="packages\/[^"]+\/">[^<]*<\/a>/, '');
+  const sec = asH1(solSection(s, 0), SEO.h1Lead[key]).replace(/<a class="textlink" href="packages\/[^"]+\/">[^<]*<\/a>/, '');
   const others = D.solutions.filter((x) => x.id !== s.id);
   const body = crumbsHtml('AI packages', '#solutions', s.name) + sec + relatedHtml('More AI packages', others.map((x) => ({ href: `packages/${x.id}/`, icon: x.icon, name: x.name, price: x.prefix + D.money(x.price) })));
   fs.mkdirSync(dist(key), { recursive: true });

@@ -199,6 +199,7 @@ START: What's the primary job?
 - [AI Voice Receptionist Cost](/blog/ai-voice-receptionist-cost/)
 - [Conversational AI vs. Traditional IVR](/blog/conversational-ai-vs-ivr-which-wins/)
 - [AI Lead Qualification Best Practices](/blog/ai-lead-qualification-best-practices/)
+- [AI Appointment Booking for Small Business: A Setup Guide](/blog/ai-appointment-booking-small-business-guide/)
 
 ---
 

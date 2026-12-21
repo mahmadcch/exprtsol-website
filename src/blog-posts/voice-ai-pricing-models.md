@@ -126,11 +126,26 @@ Start managed if you have no engineers to spare, so you learn what works on your
 
 ---
 
+## Common questions
+
+**How much does voice AI cost per minute?**
+
+It depends on which parts the price includes. A platform may quote one rate for the voice layer, with the language model, the phone line and extra features billed on top. Always ask for the all-in cost per minute at your own call volume, and use the formula in this guide to estimate a monthly bill.
+
+**Is per-minute pricing cheaper than a monthly fee?**
+
+At low volume, often yes. As call volume grows, a setup fee plus a monthly service can be easier to predict. The right choice depends on your minutes, how many calls need a person, and who maintains the system.
+
+**What costs are easy to miss?**
+
+Phone and carrier fees, premium voices, model usage, extra integrations, testing time and monitoring after launch. The cost guide lists them.
+
 ## Related guides
 
 - [AI Voice Receptionist Cost: What You Actually Pay](/blog/ai-voice-receptionist-cost/)
 - [Conversational AI vs. Traditional IVR](/blog/conversational-ai-vs-ivr-which-wins/)
 - [How to Add an AI Chatbot to Your Website](/blog/how-to-add-ai-chatbot-to-website/)
+- [AI Receptionist vs Human Answering Service for Real Estate](/blog/ai-vs-human-answering-service-real-estate/)
 
 ---
 

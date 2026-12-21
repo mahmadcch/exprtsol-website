@@ -155,11 +155,28 @@ Take a baseline for two to four weeks, then compare against the 14-day pilot.
 
 ---
 
+## Common questions
+
+**How do you qualify real estate leads with AI?**
+
+Write down the few questions that separate a ready buyer or seller from a browser: what they want, where, by when and how they plan to pay. The agent asks them in the channel the lead used, records the answers, scores them against your rules, and routes the lead to the right agent. A person keeps the final call.
+
+**Can AI replace a real estate lead qualifier?**
+
+It can take the first conversation, especially outside office hours, and hand your team a written summary. It should not decide who is worth your time without rules you wrote, and it should pass the lead to a person when the caller asks or the answer is unclear.
+
+**Where should the qualified lead go?**
+
+Into the CRM your team already uses, with the answers, the score and the reason for it, plus a task for the person who follows up. The real estate page shows how the pieces connect.
+
 ## Related guides
 
-- [AI Voice Receptionist Cost in: Complete Pricing Breakdown](/blog/ai-voice-receptionist-cost/)
+- [AI Receptionist Cost: What You Actually Pay (and What Costs Extra)](/blog/ai-voice-receptionist-cost/)
 - [Conversational AI vs. Traditional IVR: Which Actually Converts Leads?](/blog/conversational-ai-vs-ivr-which-wins/)
 - [Real Estate CRM Automation: From Inquiry to Closed Deal](/blog/real-estate-crm-automation-guide/)
+- [AI Receptionist for Real Estate Teams](/solutions/real-estate-ai-receptionist/)
+- [Speed to Lead in Real Estate: A Practical Guide](/blog/speed-to-lead-real-estate-guide/)
+- [AI Receptionist vs Human Answering Service for Real Estate](/blog/ai-vs-human-answering-service-real-estate/)
 
 ---
 

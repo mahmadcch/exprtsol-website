@@ -242,7 +242,7 @@ export const industries = [
     flow: [['Answer', 'The agent answers and identifies the type of job.'], ['Triage', 'Emergency keywords route to an on-call person at once.'], ['Collect', 'Address, issue, urgency and access details are recorded.'], ['Book', 'A visit is booked into the right technician’s calendar.'], ['Hand off', 'The dispatcher receives a one-paragraph summary.']],
     products: ['ai-voice-receptionist', 'ai-appointment-booking', 'ai-lead-qualification'],
     limits: ['The agent does not diagnose faults or give safety advice. Safety-related calls go to a person.', 'Service-area and pricing rules are set by you.', 'Emergency routing rules are tested before launch.'],
-    faq: [['Can the AI answer after hours for emergencies?', 'It can recognize defined emergency situations and route them to your on-call person. You set and approve those rules.'], ['Will it quote prices?', 'Only if you give it approved pricing. Many firms prefer it to book an estimate instead.'], ['Does it work with our scheduling software?', 'Through calendar or API connections, where available. We confirm at scoping.']],
+    faq: [['Is there an AI answering service for HVAC businesses?', 'Yes. An AI agent can answer calls for HVAC, plumbing and roofing companies, ask what the problem is, record the address and urgency, book a visit and send your dispatcher a summary. Emergency rules are set by you and tested before launch.'], ['How much does an AI answering service cost?', 'Pricing differs by vendor. For ours, see the AI voice receptionist page for setup and monthly prices, and the cost guide for what to compare.'], ['Can the AI answer after hours for emergencies?', 'It can recognize defined emergency situations and route them to your on-call person. You set and approve those rules.'], ['Will it quote prices?', 'Only if you give it approved pricing. Many firms prefer it to book an estimate instead.'], ['Does it work with our scheduling software?', 'Through calendar or API connections, where available. We confirm at scoping.']],
   },
   {
     slug: 'ecommerce', name: 'E-commerce', icon: 'cube',
@@ -255,7 +255,7 @@ export const industries = [
     flow: [['Ask', 'The customer asks on your site or WhatsApp.'], ['Look up', 'With an integration, the agent checks order status.'], ['Answer', 'It replies from your policy and product content.'], ['Escalate', 'Damaged goods, disputes and refunds go to a person.'], ['Record', 'The conversation is logged on the ticket.']],
     products: ['ai-customer-support', 'ai-whatsapp-agent', 'ai-workflow-automation'],
     limits: ['The agent does not issue refunds unless an approved action is built.', 'Order lookup needs an integration with your store platform.', 'Product advice is limited to the catalog content you provide.'],
-    faq: [['Does it integrate with Shopify?', 'It can, where scoped. Order lookup needs a store integration, which we confirm at scoping.'], ['Can it handle returns?', 'It can explain the policy and collect details. Approval of a return stays with your team unless you define otherwise.'], ['Will it work in other languages?', 'Language support is scoped per project. Confirm the languages you need at scoping.']],
+    faq: [['Can AI handle customer support for a Shopify store?', 'It can answer common questions such as order status, delivery and returns policy from your approved information, and hand anything else to your team. Refunds and exceptions stay with a person unless you set the rules.'], ['Does it integrate with Shopify?', 'It can, where scoped. Order lookup needs a store integration, which we confirm at scoping.'], ['Can it handle returns?', 'It can explain the policy and collect details. Approval of a return stays with your team unless you define otherwise.'], ['Will it work in other languages?', 'Language support is scoped per project. Confirm the languages you need at scoping.']],
   },
   {
     slug: 'professional-services', name: 'Accounting and Professional Services', icon: 'doc',
@@ -268,7 +268,7 @@ export const industries = [
     flow: [['Receive', 'Documents arrive by email or upload.'], ['Classify', 'Each document is identified and filed.'], ['Extract', 'Defined fields are read and checked.'], ['Review', 'A professional reviews exceptions.'], ['Report', 'Approved data feeds the client’s file or report.']],
     products: ['ai-document-processing', 'ai-employee-onboarding', 'ai-business-intelligence'],
     limits: ['The agent does not give tax, legal or financial advice.', 'Professionals remain responsible for the work product.', 'Client data handling follows your engagement terms and local rules; confirm with your own advisor.'],
-    faq: [['Can AI prepare tax or accounting work?', 'It can extract and organize data. Professional judgment and sign-off stay with your team.'], ['Is client data secure?', 'We design access and storage with you. We do not claim certifications we do not hold.'], ['Which accounting tools can it connect to?', 'Tools with an API or export, confirmed at scoping.']],
+    faq: [['How does AI document processing work for accounting firms?', 'Documents arrive by email or upload. The agent reads each one, extracts the fields you need, checks them against your rules and sends clean records to your accounting tool. Anything uncertain waits in a review queue for a person.'], ['Which AI is best for document processing?', 'It depends on your documents, volume and tools. We test on your own samples before agreeing to build, so the choice rests on measured accuracy and not on a brand name.'], ['Can AI prepare tax or accounting work?', 'It can extract and organize data. Professional judgment and sign-off stay with your team.'], ['Is client data secure?', 'We design access and storage with you. We do not claim certifications we do not hold.'], ['Which accounting tools can it connect to?', 'Tools with an API or export, confirmed at scoping.']],
   },
 ];
 export const indBySlug = Object.fromEntries(industries.map((i) => [i.slug, i]));
@@ -322,12 +322,38 @@ const EXTRA = {
   'ai-business-intelligence': { blurb: 'Builds recurring reports from your data and explains what changed.', viz: { t: 'dash' },
     story: [['Connect your data', 'Spreadsheets, databases and tools you approve.'], ['Define the metrics', 'Each figure and how it is calculated, written down.'], ['Build the report', 'Charts and a plain-language summary that cites the numbers.'], ['Ask questions', 'Managers ask in everyday words, within approved data.']] },
 };
+// Questions people actually ask on Google (People Also Ask, checked 2026-12-21). Answers stay factual and avoid unproven claims.
+const PAA = {
+  'ai-voice-receptionist': [
+    ['How much does an AI voice receptionist cost?', 'Prices vary a lot because vendors bill differently: per minute, per seat, per outcome, or a setup fee plus a monthly service. Ours is a setup fee plus a monthly retainer, listed above. Phone and model charges are separate. Our cost guide shows how to compare quotes at your own call volume.'],
+    ['Can an AI receptionist replace a human receptionist?', 'It can answer calls, ask your intake questions, book visits and pass a summary to your team, including outside office hours. It does not replace judgment. Callers who ask for a person, or whose request is unclear, go to your staff.'],
+  ],
+  'ai-lead-qualification': [
+    ['How do you qualify leads with AI?', 'You write the criteria, such as budget, timing and need. The agent asks those questions in the channel the lead used, records the answers, scores them against your rules and routes the lead to the right person. A person decides what happens next.'],
+    ['What is AI lead qualification for real estate?', 'The same idea applied to buyers and sellers: what they want, where, by when and how they plan to pay. The result goes to the agent as a short summary with a reason for the score.'],
+  ],
+  'ai-workflow-automation': [
+    ['What are AI workflow automation services?', 'A provider designs, builds and maintains automated steps between the tools you already use, for example moving a form entry into your CRM, creating a task and sending a confirmation. AI is used where a step needs reading or writing text. Rules handle the rest.'],
+    ['Which business process should I automate first?', 'Pick a repeated task with a clear start, a clear finish and a cost you can measure, such as hours spent copying data. A written scope confirms what is automated and what stays manual.'],
+  ],
+  'ai-document-processing': [
+    ['Can AI process documents for an accounting firm?', 'It can read invoices, receipts and statements, pull out the fields you choose and send the result to your accounting tool. Low-confidence items go to a person to review. We measure accuracy on your own samples before launch.'],
+    ['How accurate is AI document processing?', 'It depends on document quality and how varied the layouts are. We test on your documents and agree an acceptance level in writing. No system is error-free, so a review step is part of the design.'],
+  ],
+  'ai-customer-support': [
+    ['Can AI answer customer support questions for a small business?', 'Yes, for questions your approved material answers, such as opening hours, delivery, returns and how to book. Anything it cannot answer, or any upset customer, is passed to a person with the conversation attached.'],
+  ],
+  'ai-business-intelligence': [
+    ['Can AI build business reports automatically?', 'It can refresh a recurring report from the data sources you approve, explain what changed in plain language and show the figures it used. Each metric and how it is calculated is written down first.'],
+  ],
+};
 for (const p of products) {
   Object.assign(p, EXTRA[p.slug]);
   { const base = p.desc.replace(/ ?(Request a quote|Get a quote)\.$/, '').trim(), d = (n) => '$' + n.toLocaleString('en-US');
     const opts = [` From ${d(starter(p.slug).setup)} setup, ${d(starter(p.slug).monthly)}/mo.`, ` From ${d(starter(p.slug).setup)} + ${d(starter(p.slug).monthly)}/mo.`, ` Plans from ${d(starter(p.slug).setup)}.`];
     p.desc = base + (opts.find((o) => base.length + o.length >= 140 && base.length + o.length <= 160) || opts[1]); }
   p.price = starter(p.slug);
+  p.faq = p.faq.concat(PAA[p.slug] || []);
   // the "what does it cost" answer now states real prices
   const price = `${'$' + p.price.setup.toLocaleString('en-US')} setup and ${'$' + p.price.monthly.toLocaleString('en-US')} a month`;
   p.faq = p.faq.map((f) => /cost|priced/i.test(f[0]) ? [f[0], `Starter begins at ${price}. Standard, Advanced and Premium add channels, integrations and support. Platform charges from phone, WhatsApp or model providers are separate. A written scope confirms the final price before work starts.`] : f);

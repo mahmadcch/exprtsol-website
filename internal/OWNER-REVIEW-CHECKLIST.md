@@ -32,3 +32,12 @@ Please read the preview, then answer or tick each item.
 
 ## Content
 - [ ] Read the three new guides and the six new pages aloud. Change anything that does not sound like you.
+
+## SEO steps that cannot be done in code (needed for the 50-day target)
+1. Sign in to Google Search Console, submit the sitemap, then use URL Inspection > Request indexing for every new URL (real-estate solution page, /blog/, the 2 new guides, /engagements/, /assessment/) on launch day.
+2. Same in Bing Webmaster Tools (also feeds Copilot and many AI answers).
+3. Add analytics (none installed). Without it you cannot see which pages bring enquiries.
+4. 5 to 10 real backlinks: LinkedIn company page, founder profile, Google Business Profile if eligible, Clutch and GoodFirms-type profiles, useful answers in relevant communities. Never buy links.
+5. Do not backdate guides. If you want steady publishing, release 1 guide a week with true dates.
+6. Review Search Console weekly. Change the title of any page that sits at positions 8 to 20.
+7. Check-ins at launch + 14, 30, 45 and 60 days.

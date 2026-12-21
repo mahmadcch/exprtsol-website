@@ -38,6 +38,25 @@ export const titleLead = {
   'packages/document-intelligence-pilot': 'Document Intelligence Pilot',
   'packages/ai-integration-sprint': 'AI Integration Sprint',
 };
+export const h1Lead = {
+  'services/premium-websites': 'Premium website design and development',
+  'services/web-applications': 'Custom web application development',
+  'services/mobile-applications': 'Mobile app development for iOS and Android',
+  'services/saas-mvp': 'SaaS and MVP development',
+  'services/ux-ui-brand': 'UX, UI and brand design systems',
+  'services/ai-native-web': 'AI-native website development',
+  'services/conversational-voice-ai': 'Conversational AI and voice assistant development',
+  'services/business-process-automation': 'Business process automation services for small and mid-size teams',
+  'services/knowledge-rag': 'AI knowledge base assistant and RAG development',
+  'services/document-intelligence': 'AI document processing and data extraction',
+  'services/ai-agents': 'Custom AI agent development services',
+  'services/custom-ai-integrations': 'Custom AI integration services',
+  'packages/ai-lead-assistant': 'AI lead assistant for your website',
+  'packages/workflow-automation': 'AI workflow automation services, fixed scope',
+  'packages/knowledge-assistant': 'AI knowledge assistant with cited answers',
+  'packages/document-intelligence-pilot': 'AI document processing pilot',
+  'packages/ai-integration-sprint': 'AI integration sprint for your existing app',
+};
 // Use the longer closing line when it still fits in 160 characters.
 const fit = (body, long, short) => { const a = `${body} ${long}`; return a.length <= 160 ? a : clip(`${body} ${short}`, 160); };
 
