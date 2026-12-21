@@ -142,6 +142,43 @@ body{counter-reset:fx}
 .fx-top::after{content:"↑";transition:transform .3s var(--ease)}
 .fx-top:hover::after{transform:translateY(-3px)}
 
+
+/* ---------- compact screens: scroll-reactive, nothing pinned ---------- */
+/* cards rise in one after another (individual transform properties so hover transforms keep working) */
+.fx-mob .fx-rv{opacity:0;translate:0 34px;scale:.975;transition:opacity .75s var(--ease) var(--rd,0ms),translate .85s var(--ease) var(--rd,0ms),scale .85s var(--ease) var(--rd,0ms)}
+.fx-mob .fx-rv.in{opacity:1;translate:0 0;scale:1}
+/* a tap lights the glow where the finger landed */
+.fx-spot.tap::after{opacity:1}
+/* mission: words light up as the paragraph crosses the screen */
+.fx-mob .fx-mission .fx-w2{color:rgba(238,242,251,.2)}
+.fx-mob .fx-mission .fx-w2.on{color:#eef2fb}
+.fx-mob .fx-mission .fx-mtext{max-width:none}
+.fx-mob .fx-mission .fx-stick{min-height:0;padding:clamp(64px,16vw,110px) 0}
+/* paths: the card nearest the middle of the screen wakes */
+.fx-mob .fx-paths .o-paths li{transition:opacity .45s var(--ease)}
+.fx-mob .fx-paths .o-paths li:not(.on){opacity:.62}
+.fx-mob .fx-paths .o-paths li.on .o-path{border-color:rgba(154,171,235,.45);background:linear-gradient(180deg,rgba(154,171,235,.12),rgba(154,171,235,.04));box-shadow:0 0 0 1px rgba(154,171,235,.12),0 18px 44px -22px rgba(42,82,220,.7)}
+.fx-mob .fx-paths .o-path{transition:border-color .45s var(--ease),background .45s var(--ease),box-shadow .45s var(--ease)}
+/* how: one column with a rail that fills as you scroll, the current step opens up */
+.fx-mob .fx-how .o-steps{grid-template-columns:minmax(0,1fr);position:relative;border-top:0;padding-left:26px}
+.fx-mob .fx-how .o-steps::before,.fx-mob .fx-how .o-steps::after{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:2px;border-radius:2px}
+.fx-mob .fx-how .o-steps::before{background:rgba(154,171,235,.2)}
+.fx-mob .fx-how .o-steps::after{background:var(--metal);transform-origin:top;transform:scaleY(var(--p,0));transition:transform .25s linear}
+.fx-mob .fx-how .o-steps li,.fx-mob .fx-how .o-steps li+li{padding:20px 0 20px 14px;border-left:0;border-top:1px solid rgba(154,171,235,.14);opacity:.45;transition:opacity .45s var(--ease)}
+.fx-mob .fx-how .o-steps li:first-child{border-top:0}
+.fx-mob .fx-how .o-steps li.on,.fx-mob .fx-how .o-steps li.done{opacity:1}
+.fx-mob .fx-how .o-steps li.done{opacity:.8}
+.fx-mob .fx-how .o-steps .o-n{transition:background .4s var(--ease),color .4s var(--ease),transform .5s var(--ease)}
+.fx-mob .fx-how .o-steps li.on .o-n{background:var(--brass);color:#1a1405;transform:scale(1.12)}
+.fx-mob .fx-how .o-steps li:not(.on) .fx-sx p:not(:first-child){opacity:.75}
+/* footer wordmark rises in */
+.fx-mob .fx-mark{opacity:0;translate:0 40%;transition:opacity .9s var(--ease),translate 1.1s var(--ease)}
+.fx-mob .fx-mark.in{opacity:1;translate:0 0}
+/* hero: kicker, copy and facts come in as a short sequence on load */
+.fx-mob .o-hero .fx-kick,.fx-mob .o-hero .o-lead,.fx-mob .o-hero .o-sub{animation:fxup .8s var(--ease) both}
+.fx-mob .o-hero .o-lead,.fx-mob .o-hero .o-sub{animation-delay:.35s}
+@keyframes fxup{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
   .fx-r1,.fx-r2,.fx-r3{animation:none}

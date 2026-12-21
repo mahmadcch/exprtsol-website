@@ -85,7 +85,7 @@
       ticking = false;
       var vh = window.innerHeight;
       pins.forEach(function (rec) { if (!rec.on) return; var r = rec.sec.getBoundingClientRect(); if (r.bottom > -vh && r.top < vh * 2) update(rec); });
-      parallax();
+      parallax(); mobileTick();
     });
   }
   function enableAll() { pins.forEach(enable); }
@@ -117,6 +117,7 @@
     });
   }
 
+
   /* ---------- spotlight cards ---------- */
   var spotSel = '.o-path,.lp-card,.pt,.ar-card,.o-why li,.o-flow,.lu-card';
   $$(spotSel).forEach(function (el) { el.classList.add('fx-spot'); });
@@ -126,5 +127,68 @@
     var t = e.target.closest && e.target.closest('.fx-spot'); if (!t) return;
     if (sp) return; sp = requestAnimationFrame(function () { sp = 0; var b = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - b.left) + 'px'); t.style.setProperty('--my', (e.clientY - b.top) + 'px'); });
   }, { passive: true });
+  /* ---------- compact screens (phones, small tablets, short windows): same story, no pinning ----------
+     The pinned versions need a big tall window. Here the sections stay in normal flow and react to scroll instead:
+     mission words light up as the paragraph crosses the screen, the list item nearest the middle of the screen wakes,
+     cards rise in one after another, and a tap makes the spotlight glow. Only transform, opacity and colour change. */
+  var mob = false;
+  function setMode() {
+    var m = !reduce && !big();
+    if (m === mob) return; mob = m;
+    root.classList.toggle('fx-mob', m);
+  }
+  setMode();
+  var focusLists = $$('.fx-paths .o-paths, .fx-how .o-steps').map(function (ul) { return { ul: ul, items: $$(':scope > li', ul), steps: ul.classList.contains('o-steps'), cur: -1 }; });
+  var mrec = pins.filter(function (r) { return r.mission; })[0];
+  var rvSel = '.fx-spot, .counts li, .o-facts > *, .fx-how .o-steps li, .fx-paths .o-aside, .o-hero .o-actions, .final .btn';
+  var rvEls = $$(rvSel).filter(function (el, i, a) { return a.indexOf(el) === i; });
+  if (!reduce && 'IntersectionObserver' in window) {
+    rvEls.forEach(function (el) {
+      var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+      el.style.setProperty('--rd', Math.min(sib, 5) * 70 + 'ms');
+    });
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target; rio.unobserve(el);
+        el.classList.add('in');
+        setTimeout(function () { el.classList.remove('fx-rv', 'in'); el.style.removeProperty('--rd'); }, 1300);
+      });
+    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.06 });
+    rvEls.forEach(function (el) { if (mob) el.classList.add('fx-rv'); rio.observe(el); });
+    window.addEventListener('resize', function () { setMode(); }, { passive: true });
+  }
+  function mobileTick() {
+    if (!mob) return;
+    var vh = window.innerHeight, line = vh * 0.52;
+    if (mrec && mrec.words.length) {
+      var t = mrec.sec.querySelector('[data-fx-words]'), r = t.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) {
+        var lit = Math.round(clamp((vh * 0.9 - r.top) / (r.height + vh * 0.42), 0, 1) * mrec.words.length);
+        if (lit !== mrec.midx) { mrec.midx = lit; mrec.words.forEach(function (w, k) { w.classList.toggle('on', k < lit); }); }
+      }
+    }
+    focusLists.forEach(function (L) {
+      if (!L.items.length) return;
+      var first = L.items[0].getBoundingClientRect(), last = L.items[L.items.length - 1].getBoundingClientRect();
+      if (last.bottom < 0 || first.top > vh) return;
+      var best = -1, bd = 1e9;
+      L.items.forEach(function (li, i) { var b = li.getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - line); if (d < bd) { bd = d; best = i; } });
+      if (best !== L.cur) { L.cur = best; L.items.forEach(function (li, i) { li.classList.toggle('on', i === best); li.classList.toggle('done', L.steps && i < best); }); }
+      if (L.steps) L.ul.style.setProperty('--p', clamp((line - first.top) / Math.max(1, last.bottom - first.top), 0, 1).toFixed(3));
+    });
+  }
+  /* a tap lights the spotlight where the finger landed */
+  doc.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'touch') return;
+    var t = e.target.closest && e.target.closest('.fx-spot'); if (!t) return;
+    var b = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - b.left) + 'px'); t.style.setProperty('--my', (e.clientY - b.top) + 'px');
+    t.classList.add('tap'); clearTimeout(t.__tp); t.__tp = setTimeout(function () { t.classList.remove('tap'); }, 900);
+  }, { passive: true });
+  /* footer wordmark and back-to-top rise in */
+  var mk = doc.querySelector('.fx-mark');
+  if (mk && 'IntersectionObserver' in window) { var mio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { mk.classList.add('in'); mio.disconnect(); } }); }, { threshold: 0.25 }); mio.observe(mk); } else if (mk) mk.classList.add('in');
+
+
   onScroll();
 })();
