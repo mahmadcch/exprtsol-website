@@ -32,7 +32,7 @@ const phone = () => `<div class="v-phone">
 </div>`;
 
 const design = () => `<div class="v-design">
-  <div class="vs-sw" data-s="1"><i style="--c:#d2b176"></i><i style="--c:#2a52dc"></i><i style="--c:#9aabeb"></i><i style="--c:#4fe3c1"></i><i style="--c:#0a153f"></i></div>
+  <div class="vs-sw" data-s="1"><i style="--c:#d2b176"></i><i style="--c:#6b23e3"></i><i style="--c:#b897ee"></i><i style="--c:#4fe3c1"></i><i style="--c:#1e0841"></i></div>
   <div class="vs-type" data-s="2"><b>Aa</b><div><i></i><i class="s"></i><i class="xs"></i></div></div>
   <div class="vs-comp" data-s="3"><span class="b1">Button</span><span class="b2">Ghost</span><span class="tg"><s></s></span><span class="in">Input</span></div>
   <div class="vs-tok" data-s="4"><em>color.brand</em><em>space.4</em><em>radius.md</em><em>type.h2</em></div>

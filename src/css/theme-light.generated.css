@@ -149,7 +149,7 @@
 .lt .vw-bar span,
 .lt .vw-cards i,
 .lt .why-list button,
-.lt .wp-i{background:var(--card);box-shadow:0 1px 2px rgba(11,21,56,.06),0 8px 24px -14px rgba(11,21,56,.18)}
+.lt .wp-i{background:var(--card);box-shadow:0 1px 2px rgba(27,9,58,.06),0 8px 24px -14px rgba(27,9,58,.18)}
 .lt .arrows button,
 .lt .burger,
 .lt .con-foot,
@@ -179,7 +179,7 @@
 .lt .tabs.vert .tab-panels,
 .lt .vsl,
 .lt .why2,
-.lt .wp-list{background:var(--card);box-shadow:0 1px 2px rgba(11,21,56,.06),0 14px 34px -18px rgba(11,21,56,.22)}
+.lt .wp-list{background:var(--card);box-shadow:0 1px 2px rgba(27,9,58,.06),0 14px 34px -18px rgba(27,9,58,.22)}
 .lt .as-steps li,
 .lt .cap-vis,
 .lt .console,
@@ -201,4 +201,4 @@
 .lt .vsl-stage,
 .lt .vw-frame,
 .lt .vw-phone,
-.lt .vwa-head{--fg:#eef2fb;--mut:#aab6d6;--acc:#d2b176;--card:rgba(255,255,255,.045);--card-b:rgba(154,171,235,.18);--line:rgba(154,171,235,.2);--signal:#4fe3c1;--ok:#4fe3c1;--bad:#ff8f73;--ink-950:#060a1c;--ink-900:#0a1230;--ink-850:#0e1a42;--ink-800:#14235a;color:#eef2fb}
+.lt .vwa-head{--fg:#f2edfc;--mut:#b9a8d8;--acc:#d2b176;--card:rgba(255,255,255,.045);--card-b:rgba(184,151,238,.18);--line:rgba(184,151,238,.2);--signal:#4fe3c1;--ok:#4fe3c1;--bad:#ff8f73;--ink-950:#0e051d;--ink-900:#180832;--ink-850:#210c44;--ink-800:#2e115d;color:#f2edfc}
