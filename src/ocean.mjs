@@ -63,11 +63,13 @@ const boardPanel = (f, k) => {
   </div></div>`;
 };
 
+const ribbons = (cls = '') => `<div class="fx-rib ${cls}" aria-hidden="true"><svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><linearGradient id="fxg1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1a35a0" stop-opacity="0"/><stop offset=".45" stop-color="#2a52dc"/><stop offset=".78" stop-color="#9aabeb"/><stop offset="1" stop-color="#4fe3c1" stop-opacity=".9"/></linearGradient><linearGradient id="fxg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a52dc" stop-opacity="0"/><stop offset=".55" stop-color="#4fe3c1" stop-opacity=".55"/><stop offset="1" stop-color="#9aabeb" stop-opacity=".9"/></linearGradient></defs><g class="fx-r1"><path class="glow" d="M-60 640 C 260 560, 520 700, 800 470 S 1240 170, 1520 60" stroke="url(#fxg1)"/><path d="M-60 640 C 260 560, 520 700, 800 470 S 1240 170, 1520 60" stroke="url(#fxg1)"/></g><g class="fx-r2"><path class="glow" d="M-60 700 C 300 640, 560 560, 860 520 S 1260 300, 1520 220" stroke="url(#fxg2)"/><path d="M-60 700 C 300 640, 560 560, 860 520 S 1260 300, 1520 220" stroke="url(#fxg2)"/></g><g class="fx-r3"><path d="M-60 600 C 240 640, 600 420, 900 420 S 1300 120, 1520 140" stroke="url(#fxg1)"/></g></svg></div>`;
+
 export const homeHero = () => `<section class="hero dark o-hero" aria-labelledby="hero-h">
-  <div class="hero-bg" aria-hidden="true"><i class="scan"></i></div>
+  <div class="hero-bg" aria-hidden="true"><i class="scan"></i></div>${ribbons()}
   <div class="wrap o-hero-grid">
     <div class="o-hero-copy">
-      <p class="o-kick">AI engineering for operations and technology teams</p>
+      <p class="o-kick fx-kick">AI engineering for operations and technology teams</p>
       <h1 class="h-xl" id="hero-h">Put AI to work in the systems your business already runs on.</h1>
       <p class="lead-l o-lead">Pick one workflow that is costing you time or leads. We map it, build it, test it on your own data, connect it to the tools you already use, and only then talk about doing more.</p>
       <div class="cta-row"><a class="btn btn-brass btn-lg" href="#contact">Discuss your workflow ${ic('arrow')}</a><a class="btn btn-ghost btn-lg" href="#how">See how it works</a></div>
@@ -87,6 +89,11 @@ const paths = [
   ['solutions/cross-system-workflows/', 'plug', 'Teams stuck between systems', 'Work that moves by copy and paste between the CRM, email, spreadsheets and finance tools.'],
 ];
 
+export const homeMission = () => `<section class="sec fx-mission" id="mission" aria-labelledby="ms-h" data-fx-mission>${ribbons('dim')}<div class="fx-pin"><div class="fx-stick"><div class="wrap">
+  <p class="fx-label mono" id="ms-h">Our mission</p>
+  <p class="fx-mtext" data-fx-words>We help businesses put AI to work in practical, careful and measurable ways, one workflow at a time, with a person always deciding what matters.</p>
+</div></div></div></section>`;
+
 export const homeProblem = () => `<section class="sec tone-a o-sec o-problem" id="problem-o" aria-labelledby="po-h"><div class="wrap">
   <div class="o-split">
     <h2 class="h-lg" id="po-h">Most AI projects do not fail on the model. They fail at the handoffs.</h2>
@@ -98,11 +105,14 @@ export const homeProblem = () => `<section class="sec tone-a o-sec o-problem" id
   </div>
 </div></section>`;
 
-export const homePaths = () => `<section class="sec tone-b o-sec" id="paths" aria-labelledby="pa-h"><div class="wrap">
+export const homePaths = () => `<section class="sec tone-b o-sec fx-paths" id="paths" aria-labelledby="pa-h" data-fx-pin="${paths.length}"><div class="fx-pin"><div class="fx-stick"><div class="wrap">
   <div class="sec-head"><h2 class="h-lg" id="pa-h">What would you like to improve?</h2><p class="sec-sub">Pick the one that sounds most like your week. Each page shows how the workflow runs, what it connects to, and what it costs.</p></div>
-  <ul class="o-paths">${paths.map((p) => `<li><a class="o-path" href="${p[0]}">${ic(p[1], 'lg')}<h3>${esc(p[2])}</h3><p>${esc(p[3])}</p><span class="o-more">See the workflow ${ic('arrow', 'sm')}</span></a></li>`).join('')}</ul>
+  <div class="fx-pg">
+    <div class="fx-prev" aria-hidden="true">${paths.map((p, i) => `<div class="fx-pv" data-i="${i}">${ic(p[1], 'lg')}<span class="fx-pn mono">0${i + 1}</span><h3>${esc(p[2])}</h3><p>${esc(p[3])}</p><span class="fx-pm">See the workflow ${ic('arrow', 'sm')}</span></div>`).join('')}</div>
+    <ul class="o-paths fx-list">${paths.map((p, i) => `<li data-i="${i}"><a class="o-path" href="${p[0]}"><span class="fx-ico">${ic(p[1], 'lg')}</span><div class="fx-pt"><h3>${esc(p[2])}</h3><p>${esc(p[3])}</p><span class="o-more">See the workflow ${ic('arrow', 'sm')}</span></div><span class="fx-ln mono" aria-hidden="true">0${i + 1}</span></a></li>`).join('')}</ul>
+  </div>
   <p class="o-aside">Run a real estate brokerage? <a class="textlink" href="solutions/real-estate-ai-receptionist/">Start with the AI receptionist for real estate</a>. It is the first workflow we packaged end to end.</p>
-</div></section>`;
+</div></div></div></section>`;
 
 export const homeWhy = () => `<section class="sec tone-a o-sec" id="why" aria-labelledby="why-h"><div class="wrap">
   <div class="o-split o-split-r">
@@ -124,11 +134,14 @@ const how = [
   ['Integrate', 'We connect it to the CRM, inbox, calendar, helpdesk or document store you already use, with only the access it needs.', 'The workflow running inside your systems.'],
   ['Improve', 'We review what it got wrong, tune it, and decide with you whether to take on the next workflow.', 'A review, a tuning list and a clear next step.'],
 ];
-export const homeHow = () => `<section class="sec tone-b o-sec o-how" id="how" aria-labelledby="how-h"><div class="wrap">
+export const homeHow = () => `<section class="sec tone-b o-sec o-how fx-how" id="how" aria-labelledby="how-h" data-fx-pin="${how.length}"><div class="fx-pin"><div class="fx-stick"><div class="wrap">
   <div class="sec-head"><h2 class="h-lg" id="how-h">From one workflow to value, in five steps</h2><p class="sec-sub">We call this Workflow-to-Value. It is deliberately plain: map it, engineer it, prove it, connect it, then improve it.</p></div>
-  <ol class="o-steps">${how.map((s, i) => `<li><span class="o-n">${i + 1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><p class="o-out"><b>You get:</b> ${esc(s[2])}</p></li>`).join('')}</ol>
+  <div class="fx-hw">
+    <div class="fx-stage" aria-hidden="true"><div class="fx-big">${how.map((s, i) => `<span data-i="${i}">0${i + 1}</span>`).join('')}</div><ul class="fx-chips mono">${how.map((s, i) => `<li data-i="${i}">${esc(s[0])}</li>`).join('')}</ul><i class="fx-rail"><b></b></i></div>
+    <ol class="o-steps">${how.map((s, i) => `<li data-i="${i}"><span class="o-n">${i + 1}</span><div class="fx-sb"><h3>${esc(s[0])}</h3><div class="fx-sx"><div><p>${esc(s[1])}</p><p class="o-out"><b>You get:</b> ${esc(s[2])}</p></div></div></div></li>`).join('')}</ol>
+  </div>
   <p class="o-aside"><a class="textlink" href="how-we-work/">How we work, in full</a> · <a class="textlink" href="engagements/">Ways to start, with prices</a></p>
-</div></section>`;
+</div></div></div></section>`;
 
 export const homeBridge = () => `<section class="sec tone-a o-sec o-bridge" id="first-solution" aria-labelledby="fs-h"><div class="wrap o-split">
   <div><h2 class="h-lg" id="fs-h">Start with one workflow worth fixing.</h2></div>

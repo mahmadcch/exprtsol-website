@@ -70,7 +70,7 @@ const bposts = loadPosts(root);
 const map = {
   ...R,
   latest_guides: latestSlider(bposts),
-  o_hero: O.homeHero(), o_problem: O.homeProblem(), o_paths: O.homePaths(), o_why: O.homeWhy(), o_how: O.homeHow(), o_bridge: O.homeBridge(), o_trust: O.homeTrust(), o_proof: O.homeProof(),
+  o_hero: O.homeHero(), o_mission: O.homeMission(), o_problem: O.homeProblem(), o_paths: O.homePaths(), o_why: O.homeWhy(), o_how: O.homeHow(), o_bridge: O.homeBridge(), o_trust: O.homeTrust(), o_proof: O.homeProof(),
   nav_solutions: [...O.solutions.map((x) => `<a href="solutions/${x.id}/">${esc(x.name)}</a>`), '<a href="solutions/real-estate-ai-receptionist/">Real estate AI receptionist</a>', '<a href="assessment/">AI Opportunity Check (free)</a>'].join(''),
   sprite, logo, book: site.book, email: site.email, usPhone: site.usPhone, usTel: site.usTel, pkPhone: site.pkPhone, pkTel: site.pkTel, myPhone: site.myPhone, myTel: site.myTel, founder: site.founder,
   arrow: ic('arrow'),
@@ -92,9 +92,9 @@ let html = ['01-top', '02-flagship', '03-offer', '04-close'].map((p) => fs.readF
 // two passes: some placeholders (brand, logo) appear inside generated blocks
 for (let pass = 0; pass < 2; pass++) html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in map)) throw new Error('Missing placeholder: ' + k); return map[k]; });
 fs.writeFileSync(dist('index.html'), html);
-const css = ['base', 'sections', 'responsive', 'lineup', 'premium', 'blog', 'ocean', 'theme-light.generated', 'themes'].map((f) => fs.readFileSync(src(`css/${f}.css`), 'utf8')).join('\n');
+const css = ['base', 'sections', 'responsive', 'lineup', 'premium', 'blog', 'ocean', 'flow', 'theme-light.generated', 'themes'].map((f) => fs.readFileSync(src(`css/${f}.css`), 'utf8')).join('\n');
 fs.writeFileSync(dist('styles.css'), css);
-fs.copyFileSync(src('app.js'), dist('app.js'));
+fs.writeFileSync(dist('app.js'), fs.readFileSync(src('app.js'), 'utf8') + '\n' + fs.readFileSync(src('flow.js'), 'utf8'));
 
 // ---------- thank-you page ----------
 fs.writeFileSync(dist('thank-you.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Thank you | eXPRTSOL</title><link rel="stylesheet" href="styles.css"></head><body class="ty"><main class="ty-in"><p class="logo">${logo}</p><h1 class="h-lg">Thank you. We have your inquiry.</h1><p class="sec-sub">We will reply by email or your preferred contact method. If it is urgent, call <a href="tel:${site.usTel}">${site.usPhone}</a> or message us on <a href="${site.wa}">WhatsApp</a>.</p><p><a class="btn btn-brass" href="/">Back to eXPRTSOL</a></p></main></body></html>`);
