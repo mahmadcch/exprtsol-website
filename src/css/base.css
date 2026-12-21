@@ -1,6 +1,5 @@
 /* Fonts are served from this site (no request to Google). Licences: SIL Open Font License 1.1, see assets/fonts/LICENSE.txt */
-@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/bricolage-grotesque.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url(assets/fonts/dm-sans.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/hanken-grotesk.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/jetbrains-mono-400.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/jetbrains-mono-500.woff2) format("woff2")}
 @font-face{font-family:"Caveat";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/caveat-600.woff2) format("woff2")}
@@ -13,8 +12,8 @@
   --signal:#4fe3c1;--alert:#ff8f73;
   --metal:linear-gradient(135deg,#f3e2b8 0%,#d2b176 45%,#9a7b3f 100%);
   --bg:var(--ink-900);--bg2:var(--ink-850);--card:rgba(255,255,255,.045);--card-b:rgba(154,171,235,.18);--fg:#eef2fb;--mut:#aab6d6;--acc:var(--brass);--ok:var(--signal);--bad:var(--alert);--line:rgba(154,171,235,.2);
-  --f-d:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
-  --f-b:"DM Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-d:"Chesna Grotesk","Hanken Grotesk","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-b:"Chesna Grotesk","Hanken Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;
   --f-m:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --r:14px;--r-sm:9px;--ease:cubic-bezier(.2,.7,.2,1);
   --nav-h:68px;

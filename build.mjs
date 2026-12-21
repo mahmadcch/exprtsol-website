@@ -119,8 +119,7 @@ const pageShell = ({ key, depth, title, description, body, schema, noindex = fal
 ${SEO.headTags({ canonicalPath: key ? key + '/' : '', title, description, noindex, ogType, extra: headExtra })}
 <meta name="theme-color" content="#060a1c">
 <link rel="icon" type="image/png" href="${'../'.repeat(depth)}assets/favicon-64.png">
-<link rel="preload" href="${'../'.repeat(depth)}assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${'../'.repeat(depth)}assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${'../'.repeat(depth)}assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${'../'.repeat(depth)}styles.css">
 ${schema || ''}
 <script>document.documentElement.classList.add('js')</script>

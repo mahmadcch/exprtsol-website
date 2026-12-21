@@ -144,3 +144,7 @@
 @media (max-width:640px){.o-fl{grid-template-columns:minmax(0,1fr)}}
 .dd-cols.one{grid-template-columns:minmax(0,1fr);gap:0}.dd-cols.one a{white-space:nowrap}
 #dd-solutions{min-width:300px}
+
+/* UX pass: 44px touch targets for stacked text links, per ui-ux-pro-max touch rules */
+.fx-links a{display:inline-flex;align-items:center;min-height:44px}
+.o-opts label{min-height:48px}

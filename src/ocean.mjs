@@ -56,7 +56,7 @@ const boardPanel = (f, k) => {
   return `<div class="o-flow" id="flow-${f.id}" ${k ? 'hidden' : ''} data-flow="${f.id}">
   <div class="o-flow-h"><strong>${esc(f.title)}</strong></div>
   <div class="o-scene" data-scene data-steps="${n}" data-interval="2600" aria-label="Animated example: ${esc(f.title)}">
-    <ol class="o-track" aria-label="Workflow steps">${f.steps.map((s, i) => `<li class="${i === 3 ? 'o-human' : ''}"><button type="button" data-go="${i + 1}" aria-label="Step ${i + 1}: ${esc(s[0])}"><span class="o-dot" aria-hidden="true">${i === 3 ? ic('user', 'sm') : i + 1}</span><span class="o-st">${esc(s[0])}</span></button></li>`).join('')}</ol>
+    <ol class="o-track" aria-label="Workflow steps">${f.steps.map((s, i) => `<li class="${i === 3 ? 'o-human' : ''}"><button type="button" data-go="${i + 1}"><span class="o-dot" aria-hidden="true">${i === 3 ? ic('user', 'sm') : i + 1}</span><span class="o-st">${esc(s[0])}</span></button></li>`).join('')}</ol>
     <div class="o-now" aria-live="off">${f.steps.map((s, i) => `<div class="o-card" data-s="${i + 1}" data-only><p class="o-card-t">${esc(s[1])}</p><p class="o-card-r mono">${esc(s[2])}</p></div>`).join('')}</div>
     <div class="o-board-f"><span class="o-lbl">Illustrative workflow, sample data</span><button class="scn-toggle" type="button" data-toggle aria-label="Pause or play this animation"><span aria-hidden="true"></span></button></div>
     <i class="bar" data-bar aria-hidden="true"></i>
