@@ -70,7 +70,7 @@
 .prose strong{color:var(--fg)}
 .prose hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
 .prose blockquote{margin-inline:0;padding:4px 0 4px 18px;border-left:3px solid var(--brass);color:var(--mut)}
-.prose code{font-family:var(--f-m);font-size:.9em;background:rgba(154,171,235,.12);padding:.1em .35em;border-radius:5px}
+.prose code{font-family:var(--f-m);font-size:.9em;background:rgba(255,255,255,.096);padding:.1em .35em;border-radius:5px}
 .prose pre{margin:1.4em 0;padding:16px 18px;border:1px solid var(--card-b);border-radius:var(--r-sm);background:rgba(0,0,0,.28);overflow-x:auto;font-size:.9rem;line-height:1.6;tab-size:2}
 .prose pre code{background:none;padding:0;font-size:inherit}
 .prose em{color:var(--mut)}
@@ -80,7 +80,7 @@
 .tbl:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .tbl table{border-collapse:collapse;width:100%;min-width:520px;font-size:.96rem;line-height:1.45}
 .tbl th,.tbl td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-.tbl th{font-weight:700;color:var(--fg);background:rgba(154,171,235,.09);white-space:nowrap}
+.tbl th{font-weight:700;color:var(--fg);background:rgba(255,255,255,.072);white-space:nowrap}
 .tbl tr:last-child td{border-bottom:0}
 
 .bp-cta{margin:2.6em 0 1.4em;padding:26px 28px;border:1px solid rgba(210,177,118,.4);border-radius:var(--r);background:linear-gradient(160deg,rgba(210,177,118,.12),rgba(255,255,255,.03))}
