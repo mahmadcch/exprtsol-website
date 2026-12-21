@@ -92,7 +92,7 @@ let html = ['01-top', '02-flagship', '03-offer', '04-close'].map((p) => fs.readF
 // two passes: some placeholders (brand, logo) appear inside generated blocks
 for (let pass = 0; pass < 2; pass++) html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in map)) throw new Error('Missing placeholder: ' + k); return map[k]; });
 fs.writeFileSync(dist('index.html'), html);
-const css = ['base', 'sections', 'responsive', 'lineup', 'premium', 'blog', 'ocean', 'flow', 'theme-light.generated', 'themes'].map((f) => fs.readFileSync(src(`css/${f}.css`), 'utf8')).join('\n');
+const css = ['base', 'sections', 'responsive', 'lineup', 'premium', 'blog', 'ocean', 'flow', 'master', 'theme-light.generated', 'themes'].map((f) => fs.readFileSync(src(`css/${f}.css`), 'utf8')).join('\n');
 fs.writeFileSync(dist('styles.css'), css);
 fs.writeFileSync(dist('app.js'), fs.readFileSync(src('app.js'), 'utf8') + '\n' + fs.readFileSync(src('flow.js'), 'utf8'));
 
@@ -117,9 +117,10 @@ const pageShell = ({ key, depth, title, description, body, schema, noindex = fal
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${SEO.headTags({ canonicalPath: key ? key + '/' : '', title, description, noindex, ogType, extra: headExtra })}
-<meta name="theme-color" content="#060a1c">
+<meta name="theme-color" content="#090b10">
 <link rel="icon" type="image/png" href="${'../'.repeat(depth)}assets/favicon-64.png">
-<link rel="preload" href="${'../'.repeat(depth)}assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${'../'.repeat(depth)}assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${'../'.repeat(depth)}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${'../'.repeat(depth)}styles.css">
 ${schema || ''}
 <script>document.documentElement.classList.add('js')</script>

@@ -23,11 +23,11 @@
 .lu-price{font:500 .95rem var(--f-m);margin-top:6px}
 .lu-card .ar-go{font-weight:600}
 .lu-l{background:#f5f5f7;color:#1d1d1f}.lu-l p{color:#4a4a50}.lu-l .br{color:#8a5f12}.lu-l .ar-ic{background:rgba(138,95,18,.12);color:#8a5f12}.lu-l .lu-price{color:#1d1d1f}.lu-l .ar-go{color:#0a58c9}
-.lu-d{background:linear-gradient(180deg,#151c42,#0a0f2c);color:#fff}.lu-d p{color:#b9c3e3}.lu-d .br{color:var(--brass)}.lu-d .lu-price{color:#fff}.lu-d .ar-go{color:var(--brass-hi)}
+.lu-d{background:linear-gradient(180deg,#141a25,#0d1118);color:#fff}.lu-d p{color:#b9c3e3}.lu-d .br{color:var(--brass)}.lu-d .lu-price{color:#fff}.lu-d .ar-go{color:var(--brass-hi)}
 .lu-row .ar-ctl button{width:40px;height:40px}
 
 /* Sticky sub-nav (agents page) */
-.sn{position:sticky;top:var(--nav-h);z-index:60;background:rgba(7,11,22,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.sn{position:sticky;top:var(--nav-h);z-index:60;background:rgba(9,11,16,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .sn-in{display:flex;align-items:center;gap:26px;min-height:52px}
 .sn-in strong{font:600 1.05rem var(--f-d);letter-spacing:-.01em;white-space:nowrap}
 .sn nav{display:flex;gap:24px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.sn nav::-webkit-scrollbar{display:none}
@@ -36,7 +36,7 @@
 .sn-cta{min-height:36px;padding:6px 16px;font-size:.88rem;white-space:nowrap}
 
 /* Agents hero */
-.hx{padding:clamp(44px,7vw,96px) 0 clamp(40px,6vw,80px);text-align:center;background:radial-gradient(900px 480px at 50% 0%,rgba(42,82,220,.22),transparent 70%),var(--ink-950)}
+.hx{padding:clamp(44px,7vw,96px) 0 clamp(40px,6vw,80px);text-align:center;background:radial-gradient(900px 480px at 50% 0%,rgba(52,74,134,.22),transparent 70%),var(--ink-950)}
 .hx-kick{font:600 1.05rem var(--f-d);color:var(--brass);margin-bottom:12px}
 .hx h1{font:600 clamp(2.3rem,5.8vw,4.5rem)/1.04 var(--f-d);letter-spacing:-.035em;max-width:18ch;margin-inline:auto}
 .hx-def{max-width:62ch;margin:20px auto 0;color:var(--mut);font-size:clamp(1.02rem,1.5vw,1.2rem)}
@@ -51,7 +51,7 @@
 
 /* Feature tiles with a live stage */
 .fx{padding:clamp(72px,10vw,150px) 0;text-align:center}
-.fx-l{background:#f5f5f7;color:#1d1d1f}.fx-d{background:#05070f;color:#fff}
+.fx-l{background:#f5f5f7;color:#1d1d1f}.fx-d{background:#090b10;color:#fff}
 .fx h2{font:600 clamp(2.2rem,5.6vw,4.4rem)/1.04 var(--f-d);letter-spacing:-.035em;max-width:16ch;margin-inline:auto}
 .fx-sub{max-width:54ch;margin:18px auto 0;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.45}
 .fx-l .fx-sub{color:#4a4a50}.fx-d .fx-sub{color:#aeb8d8}
@@ -91,11 +91,11 @@
   .lu-head{align-items:center}
 }
 @media (prefers-reduced-motion:reduce){.lu-card,.lu-card:hover{transition:none;transform:none}}
-.fx .stage{background:linear-gradient(180deg,#141d52,#0a0f2c);color:#eef2fb;border-color:rgba(154,171,235,.22)}
+.fx .stage{background:linear-gradient(180deg,#181f2b,#0d1118);color:#f7f8fa;border-color:rgba(255,255,255,.11)}
 .hl-h{color:#fff}
 .agcmp .pr-table thead th:nth-child(2){text-align:left}
 
-.lu-about{margin-top:clamp(40px,6vw,72px);padding-top:clamp(28px,4vw,44px);border-top:1px solid rgba(190,205,240,.16);text-align:center}
+.lu-about{margin-top:clamp(40px,6vw,72px);padding-top:clamp(28px,4vw,44px);border-top:1px solid rgba(255,255,255,.08);text-align:center}
 .lu-about h3{font-size:clamp(1.25rem,2.2vw,1.6rem);margin:0 0 8px}
 .lu-about p{max-width:56ch;margin:0 auto;color:var(--mut)}
 .lu-about .fx-links a{color:var(--brass-hi)}
