@@ -9,7 +9,11 @@
 
 /* hero: a bright blue sun behind the headline and a teal edge */
 .hero,.final{background:radial-gradient(1100px 600px at 82% -6%,rgba(61,108,255,.46),transparent 68%),radial-gradient(640px 460px at -4% 70%,rgba(79,227,193,.16),transparent 70%),var(--ink-950)}
-body#top .hero .h-xl{background:linear-gradient(105deg,#fff 18%,#d4e2ff 42%,#8db0ff 68%,#4fe3c1 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+body#top .hero .h-xl{color:#fff}
+/* gradient is painted by each word itself (slice of one shared gradient set by flow.js), so the headline can never vanish */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  body#top .hero .h-xl .fx-w>span,body#top .hero .h-xl.fx-grad{background-image:linear-gradient(90deg,#fff 0%,#d4e2ff 30%,#8db0ff 62%,#4fe3c1 100%);background-repeat:no-repeat;background-size:var(--gw,100%) 100%;background-position:calc(var(--gx,0px) * -1) 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+}
 .hero-bg{background-image:linear-gradient(rgba(122,162,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(122,162,255,.09) 1px,transparent 1px)}
 
 /* ribbons: brighter lines, wider glow */

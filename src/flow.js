@@ -34,6 +34,18 @@
     var heads = $$('.o-hero .h-xl, .o-sec .h-lg[id], .o-sec h2.h-md[id]');
     heads.forEach(function (h) { h.classList.add('fx-split'); splitWords(h, 'fx-w'); });
     root.classList.add('fx-ready');
+    function gradSlice() {
+      $$('.hero .h-xl.fx-split').forEach(function (h) {
+        var hr = h.getBoundingClientRect(), w = Math.max(1, hr.width);
+        h.querySelectorAll('.fx-w').forEach(function (word) {
+          var wr = word.getBoundingClientRect(), x = wr.left - hr.left;
+          var i = word.firstElementChild; if (!i) return;
+          i.style.setProperty('--gw', w + 'px'); i.style.setProperty('--gx', x + 'px');
+        });
+      });
+    }
+    gradSlice(); window.addEventListener('resize', gradSlice);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(gradSlice);
     if ('IntersectionObserver' in window) {
       var hio = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); hio.unobserve(e.target); } });
