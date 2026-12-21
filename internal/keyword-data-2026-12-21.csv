@@ -1,0 +1,74 @@
+keyword,market,monthly_volume_avg_est,keyword_difficulty_0_100 (blank = not computed),competition,cpc_usd,intent
+ai agent for appointment booking,US,10,,LOW,15.35,transactional
+ai appointment booking,US,720,20,LOW,21.99,commercial
+ai appointment scheduling,US,720,33,LOW,20.28,commercial
+ai appointment setter,US,1300,8,LOW,74.11,commercial
+ai chatbot for appointment booking,US,10,,LOW,,commercial
+ai chatbot for website,US,1000,43,LOW,36.62,commercial
+ai lead qualification agent,US,390,,LOW,,transactional
+ai receptionist cost,US,880,17,LOW,26.57,informational
+ai receptionist for real estate,US,170,0,LOW,,commercial
+ai receptionist for small business,US,4400,31,LOW,61.23,commercial
+ai receptionist pricing,US,110,18,LOW,59.32,commercial
+ai voice agent cost,US,10,,LOW,,commercial
+ai voice agent for appointment booking,US,10,,LOW,,transactional
+ai voice agent for real estate,US,210,0,LOW,57.04,commercial
+ai voice agent pricing,US,70,0,LOW,36.14,commercial
+ai voice receptionist,US,260,52,LOW,42.1,commercial
+conversational ivr,US,110,0,LOW,,informational
+enterprise rag solutions,US,20,0,LOW,,navigational
+how to add ai chatbot to website,US,20,20,MEDIUM,12.41,informational
+how to qualify real estate leads,US,10,,LOW,,informational
+internal knowledge base ai,US,10,,LOW,,navigational
+real estate ai assistant,US,50,28,LOW,11.9,commercial
+real estate answering service,US,880,0,LOW,,informational
+real estate lead qualification,US,10,0,LOW,,informational
+real estate lead qualification questions,US,,,,,informational
+real estate lead routing,US,10,,MEDIUM,,navigational
+speed to lead real estate,US,320,15,LOW,14.54,informational
+ai agent development company,US,590,0,LOW,43.81,navigational
+ai agent development services,US,480,8,LOW,29.16,commercial
+ai agents for operations,US,20,0,MEDIUM,,commercial
+ai automation agency,US,4400,19,LOW,42.4,navigational
+ai automation consulting,US,720,0,LOW,36.71,commercial
+ai business intelligence,US,2400,0,MEDIUM,0.96,commercial
+ai customer support automation,US,30,,LOW,,commercial
+ai data extraction services,US,10,,,,commercial
+ai document processing services,US,10,,LOW,,commercial
+ai employee onboarding,US,10,4,MEDIUM,,navigational
+ai governance consulting,US,170,0,LOW,25.21,commercial
+ai integration services,US,590,17,LOW,42.67,commercial
+ai knowledge assistant,US,320,0,LOW,30.36,commercial
+ai onboarding tools,US,50,7,MEDIUM,78.48,commercial
+ai opportunity assessment,US,20,,MEDIUM,19.38,commercial
+ai readiness assessment,US,590,0,MEDIUM,76.14,informational
+ai strategy consulting,US,720,9,LOW,45.33,commercial
+ai workflow automation services,US,70,7,LOW,,commercial
+business process automation consulting,US,140,0,LOW,29.73,commercial
+business process automation services,US,170,0,LOW,24.59,commercial
+crm integration services,US,210,5,LOW,23.17,commercial
+custom ai agents for business,US,20,1,LOW,21.52,commercial
+custom ai development services,US,170,25,LOW,89.81,commercial
+custom ai integration,US,10,,LOW,19.97,commercial
+custom ai software development,US,90,13,LOW,,commercial
+document ai solutions,US,10,,,,commercial
+document workflow automation,US,110,6,LOW,133.94,commercial
+enterprise ai integration,US,40,0,LOW,,commercial
+intelligent document processing services,US,30,25,LOW,,commercial
+multi agent ai development,US,10,,LOW,,commercial
+whatsapp ai agent,US,170,23,LOW,19.37,navigational
+whatsapp ai chatbot for business,US,10,,MEDIUM,55.68,transactional
+whatsapp appointment booking bot,US,10,,,,navigational
+white label ai agency,US,260,10,LOW,18.67,commercial
+white label ai services,US,20,8,LOW,,commercial
+white label ai voice agent,US,170,6,LOW,27.83,commercial
+workflow automation consulting,US,90,0,LOW,18.14,commercial
+workflow automation services,US,140,1,LOW,24.49,commercial
+ai automation agency malaysia,MY,40,,MEDIUM,3.95,commercial
+ai company malaysia,MY,90,0,LOW,3.62,commercial
+business process automation malaysia,MY,10,,LOW,,commercial
+custom software development malaysia,MY,20,,MEDIUM,3.86,commercial
+whatsapp chatbot malaysia,MY,50,43,LOW,2.97,navigational
+ai automation agency dubai,AE,90,,MEDIUM,6.82,commercial
+automation companies in pakistan,PK,30,37,LOW,,commercial
+"ai receptionist for real estate (US, Oct-Nov 2026 spike 590-1300)",US,170,0,LOW,,commercial

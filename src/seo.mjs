@@ -7,12 +7,13 @@ import * as D from './data.mjs';
 import { svc, solX } from './svc.mjs';
 import { legal, legalOrder, updated as legalUpdated } from './legal.mjs';
 import { products, industries, partners, byslug, indBySlug, hub, tiersOf } from './products.mjs';
+import { oceanPages, oceanMeta } from './ocean.mjs';
 import { blogPosts, blogCategories, blogAuthor } from './blog.mjs';
 
 export const overrides = {
   home: {
-    title: 'eXPRTSOL | AI Real Estate Lead Concierge and AI Engineering',
-    description: 'AI products and custom software, priced openly. The AI Real Estate Lead Concierge answers, qualifies, schedules and routes every inquiry by voice and web, 24/7.',
+    title: 'eXPRTSOL | AI Engineering and Workflow Automation',
+    description: 'We put AI to work inside the systems you already use, one workflow at a time, with a person approving what matters. Prices published. Real estate AI receptionist.',
   },
   // Per-page overrides go here, for example: 'services/premium-websites': { title: '...', description: '...' },
 };
@@ -54,6 +55,7 @@ export const landingPages = [
   ...products.map((p) => ({ key: `products/${p.slug}`, kind: 'product', id: p.slug, name: p.name, brand: p.brand })),
   { key: 'about', kind: 'about', id: 'about', name: 'About eXPRTSOL' },
   { key: 'blog', kind: 'blog', id: 'blog', name: 'Guides' },
+  ...oceanPages,
   { key: 'partners', kind: 'partners', id: 'partners', name: 'White label AI partner program' },
   ...industries.map((i) => ({ key: `industries/${i.slug}`, kind: 'industry', id: i.slug, name: i.name })),
 ];
@@ -75,6 +77,14 @@ export const blogSchema = (key, modified) => {
 };
 
 export const landingSchema = (key, modified) => {
+  const op = oceanPages.find((x) => x.key === key);
+  if (op) {
+    const m = meta(key), u = url(key), kindType = op.kind === 'ocean-hub' ? 'CollectionPage' : 'WebPage';
+    const chain = [['Home', `${site.url}/`], ...(op.parent ? [[op.parent[0], url(op.parent[1])]] : []), [op.name, u]];
+    return { '@context': 'https://schema.org', '@graph': [org, website, { '@type': kindType, '@id': `${u}#page`, url: u, name: m.title, description: m.description, isPartOf: { '@id': `${site.url}/#website` }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}) },
+      ...(op.kind === 'ocean-solution' ? [{ '@type': 'Service', '@id': `${u}#service`, name: op.name, description: m.description, serviceType: op.name, provider: { '@id': `${site.url}/#org` }, url: u }] : []),
+      crumbs(chain), ...(op.faq.length ? [faqNode(op.faq)] : [])] };
+  }
   if (key === 'about') {
     const m = meta(key), u = url(key);
     return { '@context': 'https://schema.org', '@graph': [org, website, { '@type': 'AboutPage', '@id': `${u}#page`, url: u, name: m.title, description: m.description, isPartOf: { '@id': `${site.url}/#website` }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}) }, crumbs([['Home', `${site.url}/`], ['About', u]])] };
@@ -100,6 +110,7 @@ export const legalPages = legalOrder.map((id) => ({ key: `legal/${id}`, id, name
 
 export const meta = (key) => {
   if (overrides[key]) return overrides[key];
+  { const om = oceanMeta(key); if (om) return om; }
   if (key === 'products') return { title: hub.title, description: hub.desc };
   if (key.startsWith('products/')) { const p = byslug[key.split('/')[1]]; return { title: p.title, description: p.desc }; }
   if (key.startsWith('industries/')) { const i = indBySlug[key.split('/')[1]]; return { title: i.title, description: i.desc }; }
@@ -221,6 +232,9 @@ export const llmsTxt = () => `# ${site.name}
 
 > ${site.name} builds AI products and custom software: websites, web and mobile apps, SaaS, conversational and voice AI, automation, knowledge systems, document intelligence and AI agents. Flagship product: the AI Real Estate Lead Concierge. Prices are published in US dollars as starting points; every project starts from a written scope. Humans approve consequential AI actions.
 
+## Solutions and how we work
+${oceanPages.map((o) => `- [${o.name}](${url(o.key)}): ${oceanMeta(o.key).description}`).join('\n')}
+
 ## Flagship product
 - [AI Real Estate Lead Concierge](${site.url}/#concierge): managed voice and website agents for real estate. 14-day pilot $950, then $895 to $5,995 per month.
 
@@ -264,6 +278,7 @@ export const catalog = (today) => JSON.stringify({
   services: D.services.map((s) => ({ id: s.id, name: s.name, url: url('services/' + s.id), from: s.from, time: s.time || null, levels: svc[s.id].tiers.map((t) => ({ name: t.n, from: t.price || s.from, time: t.time || s.time || null, fit: t.fit, includes: t.items })) })),
   agents: products.map((p) => ({ id: p.slug, name: p.name, brand: p.brand, url: url('products/' + p.slug), pricing: { currency: 'USD', model: 'one-time setup plus monthly retainer', tiers: tiersOf(p.slug) }, primaryKeyword: p.kw })),
   packages: D.solutions.map((s) => ({ id: s.id, name: s.name, url: url('packages/' + s.id), price: s.price, priceIsStartingPoint: !!s.prefix, unit: s.unit, delivery: s.delivery, included: s.included, notIncluded: s.excluded })),
+  solutions: oceanPages.map((o) => ({ id: o.key, name: o.name, url: url(o.key), summary: oceanMeta(o.key).description })),
   guides: blogPosts.map((b) => ({ id: b.id, title: b.title, url: url('blog/' + b.id), published: b.date, category: b.category, summary: b.description })),
   faq: D.faq.map((f) => ({ q: f.q, a: f.a })),
 }, null, 2);

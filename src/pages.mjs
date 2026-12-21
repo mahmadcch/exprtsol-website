@@ -86,7 +86,7 @@ export const lineupHtml = () => {
   const inds = [luCard(0, '#concierge', 'building', 'Flagship', 'Real estate', 'Answer every inquiry before it goes elsewhere.', 'AI Lead Concierge', 'See the concierge'),
     ...industries.map((i, k) => luCard(k + 1, `industries/${i.slug}/`, i.icon, 'Industry', i.name, i.def.split('. ')[0].replace(/\.$/, '') + '.', '')),
     luCard(0, 'partners/', 'layers', 'Partners', 'White label program', 'Resell eXPRTSOL agents under your own brand.', '')];
-  return `<section class="sec lineup" id="lineup" aria-labelledby="lu-h"><div class="wrap lu-intro"><h2 id="lu-h">Explore the lineup.</h2><p>Services, ready-made packages and industry solutions. Open any tile to see exactly what you get and what it costs.</p></div>`
+  return `<section class="sec lineup" id="lineup" aria-labelledby="lu-h"><div class="wrap lu-intro"><h2 id="lu-h">The AI engineering behind the outcome.</h2><p>Services, ready-made packages and industry solutions. Open any tile to see exactly what you get and what it costs.</p></div>`
     + luRow('services', 'Services', 'Twelve ways to build and automate with us.', 'services', svcs)
     + luRow('solutions', 'AI packages', 'Fixed-scope starting points with a fixed price.', 'packages', pkgs)
     + luRow('industries', 'Industries and partners', 'Where the agents already fit.', 'industries', inds)

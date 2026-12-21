@@ -9,6 +9,7 @@ import { productBody, industryBody, partnersBody, hubBody, railHtml, lineupHtml 
 import { products, industries } from './src/products.mjs';
 import { loadPosts, indexBody, postBody, rss, latestSlider } from './src/blogpages.mjs';
 import { blogCategories } from './src/blog.mjs';
+import * as O from './src/ocean.mjs';
 import { legalHtml, legalOrder, legal, updated as legalUpdated } from './src/legal.mjs';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
@@ -69,6 +70,8 @@ const bposts = loadPosts(root);
 const map = {
   ...R,
   latest_guides: latestSlider(bposts),
+  o_hero: O.homeHero(), o_problem: O.homeProblem(), o_paths: O.homePaths(), o_why: O.homeWhy(), o_how: O.homeHow(), o_bridge: O.homeBridge(), o_trust: O.homeTrust(), o_proof: O.homeProof(),
+  nav_solutions: [...O.solutions.map((x) => `<a href="solutions/${x.id}/">${esc(x.name)}</a>`), '<a href="solutions/real-estate-ai-receptionist/">Real estate AI receptionist</a>', '<a href="assessment/">AI Opportunity Check (free)</a>'].join(''),
   sprite, logo, book: site.book, email: site.email, usPhone: site.usPhone, usTel: site.usTel, pkPhone: site.pkPhone, pkTel: site.pkTel, myPhone: site.myPhone, myTel: site.myTel, founder: site.founder,
   arrow: ic('arrow'),
   founder_note: site.founderNote ? `<figure class="fnote">${site.founderPhoto ? `<img src="${site.founderPhoto}" width="104" height="104" alt="${esc(site.founder)}, founder of eXPRTSOL" loading="lazy" decoding="async">` : ''}<blockquote><p>${esc(site.founderNote)}</p></blockquote><figcaption>${esc(site.founder)}, founder</figcaption></figure>` : '',
@@ -89,7 +92,7 @@ let html = ['01-top', '02-flagship', '03-offer', '04-close'].map((p) => fs.readF
 // two passes: some placeholders (brand, logo) appear inside generated blocks
 for (let pass = 0; pass < 2; pass++) html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in map)) throw new Error('Missing placeholder: ' + k); return map[k]; });
 fs.writeFileSync(dist('index.html'), html);
-const css = ['base', 'sections', 'responsive', 'lineup', 'premium', 'blog', 'theme-light.generated', 'themes'].map((f) => fs.readFileSync(src(`css/${f}.css`), 'utf8')).join('\n');
+const css = ['base', 'sections', 'responsive', 'lineup', 'premium', 'blog', 'ocean', 'theme-light.generated', 'themes'].map((f) => fs.readFileSync(src(`css/${f}.css`), 'utf8')).join('\n');
 fs.writeFileSync(dist('styles.css'), css);
 fs.copyFileSync(src('app.js'), dist('app.js'));
 
@@ -105,7 +108,7 @@ const rel = (h, depth) => {
   const pre = depth ? '../'.repeat(depth) : './';
   return h.replace(/href="#contact"([^>]*?)data-pick="([^"]+)"/g, (m, a, id) => `href="${pre}?pick=${id}#contact"${a}data-pick="${id}"`)
     .replace(/href="#top"/g, `href="${pre}"`).replace(/href="#(?!i-)/g, `href="${pre}#`)
-    .replace(/(href|src)="(assets|services|packages|legal|products|industries|partners|about|blog)\//g, `$1="${pre}$2/`);
+    .replace(/(href|src)="(assets|services|packages|legal|products|industries|partners|about|blog|solutions|how-we-work|engagements|assessment)\//g, `$1="${pre}$2/`);
 };
 const sprite0 = sprite;
 const pageShell = ({ key, depth, title, description, body, schema, noindex = false, ogType = 'website', headExtra = '' }) => `<!DOCTYPE html>
@@ -167,6 +170,13 @@ for (const i of industries) writeLanding(`industries/${i.slug}`, industryBody(i)
 writeLanding('partners', partnersBody());
 writeLanding('products', hubBody());
 writeLanding('about', `<section class="sec tone-a lp-hero ab-hero"><div class="wrap"><p class="svc-kick">${ic('building')}<span>Company</span></p><h1 class="h-lg">About eXPRTSOL</h1><p class="lp-def">Who we are, how a project runs, the work we have done, how we handle responsible AI, and how pricing and engagement work.</p></div></section>` + fill(fs.readFileSync(src('parts/05-about.html'), 'utf8')));
+// ---------- redesign pages: solutions, how we work, engagements, assessment ----------
+writeLanding('solutions', O.solutionsHub());
+for (const x of O.solutions) writeLanding(`solutions/${x.id}`, O.solutionBody(x));
+writeLanding('solutions/real-estate-ai-receptionist', O.realEstateBody());
+writeLanding('how-we-work', O.howBody());
+writeLanding('engagements', O.engagementsBody());
+writeLanding('assessment', O.assessBody());
 // ---------- blog: index, posts, RSS ----------
 {
   const m = SEO.meta('blog'), feed = `<link rel="alternate" type="application/rss+xml" title="eXPRTSOL guides" href="../blog/rss.xml">`;

@@ -103,7 +103,7 @@
     var mode = el.dataset.mode || 'cumulative', N = +el.dataset.steps, ms = +el.dataset.interval || 2400;
     var items = $$('[data-s]', el), btns = $$('[data-go]', el), bar = $('[data-bar]', el);
     var label = $$('[data-label]', el).filter(function (x) { return !x.hasAttribute('data-go'); })[0];
-    var tog = $('[data-toggle]', el), track = $('.vsl-rail', el) || $('.wf-nodes', el);
+    var tog = $('[data-toggle]', el), track = $('.vsl-rail', el) || $('.wf-nodes', el) || $('.o-track', el);
     var i = 0, timer = null, vis = false, userPaused = false, started = false, last = -1;
     function set(n) {
       i = n; el.dataset.step = n;
@@ -169,6 +169,50 @@
     });
   }
   $$('[data-scene]').forEach(Scene);
+
+  /* ---------- redesign: workflow board tabs ---------- */
+  (function () {
+    var board = $('[data-board]'); if (!board) return;
+    var tabs = $$('[data-flow-tab]', board), panels = $$('[data-flow]', board);
+    function show(id, focus) {
+      tabs.forEach(function (t) { var on = t.dataset.flowTab === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+      panels.forEach(function (p) {
+        var on = p.dataset.flow === id; p.hidden = !on;
+        if (on) { var sc = $('[data-scene]', p); if (sc && sc.sceneApi) sc.sceneApi.restart(1); }
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t.dataset.flowTab); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault(); var k = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; show(tabs[k].dataset.flowTab, true);
+      });
+    });
+  })();
+
+  /* ---------- redesign: AI Opportunity Check (runs in the browser, nothing is sent) ---------- */
+  (function () {
+    var f = $('#assessForm'); if (!f) return;
+    var err = $('#asErr'), res = $('#asResult');
+    var bands = [
+      { min: 15, t: 'Strong first candidate', x: 'This workflow looks clear, repeatable and safe enough to start with. The next step is to write the scope and the acceptance criteria.', l: ['Pick one owner who can decide and review exceptions', 'Gather a small set of real examples to test on', 'Agree in writing what “good enough” means before anything is built'], k: 'Discuss this workflow' },
+      { min: 9, t: 'Promising, but map it first', x: 'There is something worth automating here, but parts are unclear. A short mapping exercise will tell you what to fix before building anything.', l: ['Write the steps down, including the exceptions', 'List which rules decide the easy cases', 'Find out which systems the work touches and who can grant access'], k: 'Ask about a workflow Blueprint' },
+      { min: 0, t: 'Not yet, and that is a useful answer', x: 'This workflow is probably too unclear, too rare or too risky to automate well right now. Fixing the basics first will save money later.', l: ['Describe the process in plain steps', 'Collect real examples', 'Decide who owns it and who reviews mistakes'], k: 'Talk it through with us' }
+    ];
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var total = 0, ok = true;
+      for (var i = 0; i < 10; i++) { var c = f.querySelector('input[name="q' + i + '"]:checked'); if (!c) { ok = false; break; } total += +c.value; }
+      err.hidden = ok;
+      if (!ok) { var first = f.querySelector('.o-q input:not(:checked)'); var grp = $$('.o-q', f).filter(function (q) { return !q.querySelector('input:checked'); })[0]; if (grp) { var inp = $('input', grp); if (inp) inp.focus(); } return; }
+      var b = bands.filter(function (x) { return total >= x.min; })[0];
+      $('#asTitle').textContent = b.t; $('#asScore').textContent = total + ' out of 20'; $('#asText').textContent = b.x;
+      $('#asList').innerHTML = b.l.map(function (x) { return '<li><svg class="ic sm" aria-hidden="true"><use href="#i-check"/></svg><span>' + x + '</span></li>'; }).join('');
+      $('#asCta').innerHTML = '<a class="btn btn-brass btn-lg" href="../#contact">' + b.k + '</a><a class="btn btn-ghost btn-lg" href="../how-we-work/">How we work</a>';
+      res.hidden = false; res.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    });
+    f.addEventListener('reset', function () { res.hidden = true; err.hidden = true; });
+  })();
 
   /* ---------- hero slider: plays itself, in order, then loops ----------
      Slide 1 advances when its walkthrough finishes (scene:cycle). Slides 2 and 3 advance after their data-dur.

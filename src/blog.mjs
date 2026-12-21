@@ -15,11 +15,12 @@ export const blogCategories = [
 export const blogAuthor = { name: site.founder, role: `Founder, ${site.name}`, photo: site.founderPhoto };
 
 const DATE = '2026-12-13';
+const NEW = '2026-12-21'; // real date these guides were written
 export const blogPosts = [
   { id: 'ai-voice-receptionist-cost', file: 'ai-voice-receptionist-cost-2025.md', category: 'pricing-guides', featured: true, date: DATE,
-    title: 'AI Voice Receptionist Cost: What You Actually Pay (and What Costs Extra)',
-    seoTitle: 'AI Voice Receptionist Cost: What You Really Pay',
-    description: 'What an AI voice receptionist costs, what drives the price, which costs are extra, and how to work out your break-even before you buy any service.',
+    title: 'AI Receptionist Cost: What You Actually Pay (and What Costs Extra)',
+    seoTitle: 'AI Receptionist Cost: What You Really Pay',
+    description: 'What an AI receptionist costs, what drives the price, which costs are extra, and how to work out your break-even before you buy any service.',
     tags: ['AI voice receptionist', 'pricing', 'managed vs DIY', 'break-even'] },
   { id: 'how-to-qualify-real-estate-leads-with-ai', file: 'how-to-qualify-real-estate-leads-with-ai.md', category: 'real-estate', featured: true, date: DATE,
     title: 'How to Qualify Real Estate Leads with AI: A Practical Framework',
@@ -56,4 +57,14 @@ export const blogPosts = [
     seoTitle: 'AI Appointment Booking for Small Business: Setup',
     description: 'Set up AI appointment booking step by step: booking rules, calendar sync, conversation flow, reminders, edge cases and a launch checklist.',
     tags: ['appointment booking', 'calendar sync', 'small business', 'reminders'] },
+  { id: 'speed-to-lead-real-estate-guide', file: 'speed-to-lead-real-estate-guide.md', category: 'real-estate', featured: false, date: NEW,
+    title: 'Speed to Lead in Real Estate: A Practical Guide',
+    seoTitle: 'Speed to Lead in Real Estate: A Practical Guide',
+    description: 'What speed to lead means, a 30-minute test of your own response times, four numbers to track and how to cover nights, weekends and showings.',
+    tags: ['speed to lead', 'real estate', 'response time', 'after hours'] },
+  { id: 'ai-vs-human-answering-service-real-estate', file: 'ai-vs-human-answering-service-real-estate.md', category: 'real-estate', featured: false, date: NEW,
+    title: 'AI Receptionist vs Human Answering Service for Real Estate',
+    seoTitle: 'AI Receptionist vs Answering Service: Real Estate',
+    description: 'An honest comparison of AI receptionists and human answering services for real estate, when each fits, when to combine them and eight questions to ask.',
+    tags: ['answering service', 'AI receptionist', 'real estate', 'comparison'] },
 ];
