@@ -122,7 +122,7 @@ Start managed if you have no engineers to spare, so you learn what works on your
 2. **Try the pilot.** 14 days, $950, 250 minutes on your own calls, with a $300 upgrade credit.
 3. **See the full cost guide.** [AI Voice Receptionist Cost: What You Actually Pay](/blog/ai-voice-receptionist-cost/).
 
-[Start the 14-Day Pilot →](https://calendly.com/mahmadazeem87/xpertsolutions-xprtsol-com) | [Book a Strategy Call →](https://calendly.com/mahmadazeem87/xpertsolutions-xprtsol-com) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20Voice%20AI%20Pricing)
+[Start the 14-Day Pilot →](https://calendly.com/mahmadazeem87/exprtsol) | [Book a Strategy Call →](https://calendly.com/mahmadazeem87/exprtsol) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20Voice%20AI%20Pricing)
 
 ---
 

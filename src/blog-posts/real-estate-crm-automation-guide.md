@@ -264,7 +264,7 @@ We build and run the pieces of this funnel that benefit most from automation. Sc
 | A website assistant that captures leads and hands over to a person | [AI Lead Assistant](/packages/ai-lead-assistant/) | $690 one-time |
 | Custom integration with your own systems | [AI Integration Sprint](/packages/ai-integration-sprint/) | From $4,990 |
 
-[Book a Strategy Call →](https://calendly.com/mahmadazeem87/xpertsolutions-xprtsol-com) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20Real%20Estate%20CRM%20Automation)
+[Book a Strategy Call →](https://calendly.com/mahmadazeem87/exprtsol) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20Real%20Estate%20CRM%20Automation)
 
 ---
 

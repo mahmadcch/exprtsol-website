@@ -41,3 +41,12 @@ Please read the preview, then answer or tick each item.
 5. Do not backdate guides. If you want steady publishing, release 1 guide a week with true dates.
 6. Review Search Console weekly. Change the title of any page that sits at positions 8 to 20.
 7. Check-ins at launch + 14, 30, 45 and 60 days.
+
+## Branch content/case-studies-2026-12 (not live): open items before this can go live
+1. LinkedIn: add the exact profile and company-page URLs to `site.sameAs` in src/data.mjs. Empty means no `sameAs` is emitted (nothing is guessed).
+2. MapVue, Liaisons, Ed of All Trades: hidden (`draft: true`) because the repo holds no description. Add a one-line `line` (and a tag) in src/data.mjs `projects`; for MapVue also fill `problem`, `solution`, `results` in src/case-studies.mjs, then remove `draft: true`. The MapVue case study page is not built until then.
+3. Polymer Labs Collaboration, YouTube ETL Pipeline, Blockchain Consensus Algorithms, Custom OCR CRNN Model: their one-line descriptions only restate the project name. Replace with real summaries and add facts only if the client or team reported them.
+4. Case study text uses only facts already published in the portfolio. Add real problem, solution, results and tech detail if you want longer pages (thin pages rank poorly).
+5. CRM list on four agent pages now names GoHighLevel, HubSpot, Salesforce, Follow Up Boss, KvCore, Chime, Pipedrive and Zoho. Confirm each integration is something you can deliver.
+6. /industries/real-estate/ does not exist: the industries page list in src/products.mjs has only ecommerce, home-services and professional-services. Real estate lives at /solutions/real-estate-ai-receptionist/. Decide whether to add a hub page or a redirect.
+7. The portfolio intro now says "Sixteen projects"; update it when drafts are published.

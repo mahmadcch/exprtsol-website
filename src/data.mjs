@@ -13,7 +13,9 @@ export const site = {
   myPhone: '+60 11-3771 3675',
   myTel: '+601137713675',
   wa: 'https://wa.me/923060999927',
-  book: 'https://calendly.com/mahmadazeem87/xpertsolutions-xprtsol-com',
+  book: 'https://calendly.com/mahmadazeem87/exprtsol',
+  // Public profiles for the Organization schema (sameAs). The owner adds the exact LinkedIn profile and company-page URLs here; empty means no sameAs is emitted.
+  sameAs: [],
   founder: 'M Ahmad Azeem',
   // Optional, filled by the owner. When both are set, About shows a note with a real photo; when empty, nothing is rendered.
   founderNote: 'I started eXPRTSOL because AI projects go wrong when nobody says plainly what will be built, what it costs and what the AI is allowed to do on its own. So we write the scope first, publish our prices, and keep a person approving anything consequential. I’m the one you’ll speak to on your first call, and if we’re not the right fit, I’ll tell you.',
@@ -213,6 +215,15 @@ export const projects = [
   { name: 'AI Therapy Chatbot', tag: 'Conversational AI', line: 'Memory-indexed conversations for a US therapist.', facts: [] },
   { name: 'SafeTaper', tag: 'Care and support', line: 'Ongoing technical care for a physician-supervised programme website.', facts: [] },
   { name: 'COVID-19 Research Search', tag: 'Search', line: 'Indexing and ranking over large medical paper collections.', facts: [] },
+  // Added 2026-12-24. Lines restate only what the project name says; the owner adds real detail, facts and tags before anything more is claimed.
+  { name: 'Polymer Labs Collaboration', tag: 'Collaboration', line: 'A collaboration with Polymer Labs.', facts: [] },
+  { name: 'YouTube ETL Pipeline', tag: 'Data engineering', line: 'An ETL pipeline for YouTube data.', facts: [] },
+  { name: 'Blockchain Consensus Algorithms', tag: 'Blockchain', line: 'Work on blockchain consensus algorithms.', facts: [] },
+  { name: 'Custom OCR CRNN Model', tag: 'Computer vision', line: 'A custom OCR model built on a CRNN architecture.', facts: [] },
+  // Hidden from the site until the owner supplies a one-line description (draft: true is skipped by every renderer).
+  { name: 'MapVue', tag: 'Project', line: '', facts: [], draft: true },
+  { name: 'Liaisons', tag: 'Project', line: '', facts: [], draft: true },
+  { name: 'Ed of All Trades', tag: 'Project', line: '', facts: [], draft: true },
 ];
 
 // ---------- Delivery process (deliverables and gates from the live site) ----------

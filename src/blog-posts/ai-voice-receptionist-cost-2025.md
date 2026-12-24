@@ -118,7 +118,7 @@ Example: if an average closed deal earns you $6,000 and the plan costs $895 per 
 2. **Book a strategy call.** We map your flow and give you a written scope and price.
 3. **Email us.** Rough notes are fine. We reply with a starting point.
 
-[Start the 14-Day Pilot →](https://calendly.com/mahmadazeem87/xpertsolutions-xprtsol-com) | [Email About Pricing →](mailto:info@exprtsol.com?subject=Inquiry:%20AI%20Voice%20Receptionist%20Pricing)
+[Start the 14-Day Pilot →](https://calendly.com/mahmadazeem87/exprtsol) | [Email About Pricing →](mailto:info@exprtsol.com?subject=Inquiry:%20AI%20Voice%20Receptionist%20Pricing)
 
 ---
 

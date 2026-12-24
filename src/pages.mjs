@@ -3,6 +3,7 @@ import * as D from './data.mjs';
 import { esc, ic, faqList, painList, mail, stageShell, narr } from './render.mjs';
 import { viz } from './viz.mjs';
 import { products, byslug, indBySlug, partners, industries, tiersOf, PRICE_NOTE, hub } from './products.mjs';
+import { csPublished } from './case-studies.mjs';
 
 const { site, money } = D;
 const quote = (what) => `<a class="btn btn-brass" href="#contact" data-pick="ai-agents">Request a quote</a><a class="btn btn-ghost" href="${site.book}" target="_blank" rel="noopener">Book a call</a>`;
@@ -92,4 +93,17 @@ export const lineupHtml = () => {
     + luRow('industries', 'Industries and partners', 'Where the agents already fit.', 'industries', inds)
     + `<div class="wrap lu-about"><h3>Want to see how we work first?</h3><p>Our delivery process, selected work, how we handle responsible AI, and how pricing works.</p><div class="fx-links"><a href="about/#process">How we work ${chev}</a><a href="about/#work">Selected work ${chev}</a><a href="about/#responsible">Responsible AI ${chev}</a><a href="about/#pricing">How pricing works ${chev}</a><a href="about/">About eXPRTSOL ${chev}</a></div></div>`
     + `</section>`;
+};
+
+// ---------- case study page: only what the project summary on the site says ----------
+export const caseStudyBody = (c) => {
+  const svc = D.services.find((x) => x.id === c.relatedService), prod = c.relatedProduct ? byslug[c.relatedProduct] : null;
+  const others = csPublished.filter((x) => x.id !== c.id).slice(0, 3);
+  return crumbs([['Our work', 'about/#work']], `${c.name} case study`)
+    + `<section class="sec tone-a lp-hero"><div class="wrap"><p class="svc-kick">${ic('layers')}<span>Case study: ${esc(c.tag)}</span></p><h1 class="h-lg">${esc(c.name)}</h1><p class="lp-def">${esc(c.line)}</p><div class="cta-row"><a class="btn btn-brass" href="#contact" data-pick="general" data-note="a project like ${esc(c.name)}">Ask about a similar project</a><a class="btn btn-ghost" href="${site.book}" target="_blank" rel="noopener">Book a call</a></div></div></section>`
+    + sec('b', 'cs-problem', 'The problem', `<p class="lp-def">${esc(c.problem)}</p>`)
+    + sec('a', 'cs-solution', 'What we built', `<p class="lp-def">${esc(c.solution)}</p>${c.tech.length ? `<p class="sec-sub">Built with or linked to: ${c.tech.map(esc).join(', ')}.</p>` : ''}`)
+    + (c.results.length ? sec('b', 'cs-results', 'Reported results', ul(c.results), 'Figures are as reported by the team or client, not independently audited.') : '')
+    + sec(c.results.length ? 'a' : 'b', 'cs-related', 'Related', `<ul class="rel-grid">${svc ? relCard(`services/${svc.id}/`, svc.icon, svc.name, 'from ' + money(svc.from)) : ''}${prod ? relCard(`products/${prod.slug}/`, prod.icon, prod.name, prod.brand) : ''}${others.map((o) => relCard(`case-studies/${o.id}/`, 'layers', `${o.name} case study`, o.tag)).join('')}</ul>`)
+    + `<section class="sec tone-${c.results.length ? 'b' : 'a'} lp-sec"><div class="wrap"><div class="svc-cta lp-cta"><h2>Have a similar project in mind?</h2><p>Tell us what you need. You get a written scope, what is included, what is not, and the price, before any work starts.</p><div class="cta-row"><a class="btn btn-brass" href="#contact" data-pick="general" data-note="a project like ${esc(c.name)}">Request a quote</a><a class="btn btn-ghost" href="${site.book}" target="_blank" rel="noopener">Book a call</a></div></div></div></section>`;
 };

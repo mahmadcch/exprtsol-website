@@ -155,7 +155,7 @@ Otherwise you pay engineering time to debug phone webhooks instead of winning cu
 2. **See the comparison** — [AI Voice Receptionist Cost](/blog/ai-voice-receptionist-cost/)
 3. **Read the framework** — [How to Qualify Real Estate Leads with AI](/blog/how-to-qualify-real-estate-leads-with-ai/)
 
-[Start the 14-Day Pilot →](https://calendly.com/mahmadazeem87/xpertsolutions-xprtsol-com) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20Conversational%20AI%20vs%20IVR)
+[Start the 14-Day Pilot →](https://calendly.com/mahmadazeem87/exprtsol) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20Conversational%20AI%20vs%20IVR)
 
 ---
 

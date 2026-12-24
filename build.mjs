@@ -5,7 +5,8 @@ import { execSync } from 'node:child_process';
 import * as D from './src/data.mjs';
 import { map as R, esc, ic, brand, svcSection, solSection } from './src/render.mjs';
 import * as SEO from './src/seo.mjs';
-import { productBody, industryBody, partnersBody, hubBody, railHtml, lineupHtml } from './src/pages.mjs';
+import { productBody, industryBody, partnersBody, hubBody, railHtml, lineupHtml, caseStudyBody } from './src/pages.mjs';
+import { csPublished } from './src/case-studies.mjs';
 import { products, industries } from './src/products.mjs';
 import { loadPosts, indexBody, postBody, rss, latestSlider } from './src/blogpages.mjs';
 import { blogCategories } from './src/blog.mjs';
@@ -108,7 +109,7 @@ const rel = (h, depth) => {
   const pre = depth ? '../'.repeat(depth) : './';
   return h.replace(/href="#contact"([^>]*?)data-pick="([^"]+)"/g, (m, a, id) => `href="${pre}?pick=${id}#contact"${a}data-pick="${id}"`)
     .replace(/href="#top"/g, `href="${pre}"`).replace(/href="#(?!i-)/g, `href="${pre}#`)
-    .replace(/(href|src)="(assets|services|packages|legal|products|industries|partners|about|blog|solutions|how-we-work|engagements|assessment)\//g, `$1="${pre}$2/`);
+    .replace(/(href|src)="(assets|services|packages|legal|products|industries|partners|about|blog|solutions|how-we-work|engagements|assessment|case-studies)\//g, `$1="${pre}$2/`);
 };
 const sprite0 = sprite;
 const pageShell = ({ key, depth, title, description, body, schema, noindex = false, ogType = 'website', headExtra = '' }) => `<!DOCTYPE html>
@@ -166,6 +167,7 @@ for (const id of legalOrder) {
 const writeLanding = (key, body) => { const m = SEO.meta(key); fs.mkdirSync(dist(key), { recursive: true }); fs.writeFileSync(dist(key + '/index.html'), pageShell({ key, depth: key.split('/').length, title: m.title, description: m.description, body, schema: SEO.ld(SEO.landingSchema(key, today)) })); pageCount++; };
 for (const p of products) writeLanding(`products/${p.slug}`, productBody(p));
 for (const i of industries) writeLanding(`industries/${i.slug}`, industryBody(i));
+for (const c of csPublished) writeLanding(`case-studies/${c.id}`, caseStudyBody(c));
 writeLanding('partners', partnersBody());
 writeLanding('products', hubBody());
 writeLanding('about', `<section class="sec tone-a lp-hero ab-hero"><div class="wrap"><p class="svc-kick">${ic('building')}<span>Company</span></p><h1 class="h-lg">About eXPRTSOL</h1><p class="lp-def">Who we are, how a project runs, the work we have done, how we handle responsible AI, and how pricing and engagement work.</p></div></section>` + fill(fs.readFileSync(src('parts/05-about.html'), 'utf8')));

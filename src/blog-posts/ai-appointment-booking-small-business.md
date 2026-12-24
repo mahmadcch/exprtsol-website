@@ -206,7 +206,7 @@ The **AI Appointment Booking** agent handles the booking conversation, calendar 
 
 If you run a real estate brokerage and want voice, web and CRM routing together, the [AI Real Estate Lead Concierge](/solutions/real-estate-ai-receptionist/) starts with a $950 14-day pilot.
 
-[Book a Strategy Call →](https://calendly.com/mahmadazeem87/xpertsolutions-xprtsol-com) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20AI%20Appointment%20Booking)
+[Book a Strategy Call →](https://calendly.com/mahmadazeem87/exprtsol) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20AI%20Appointment%20Booking)
 
 ---
 

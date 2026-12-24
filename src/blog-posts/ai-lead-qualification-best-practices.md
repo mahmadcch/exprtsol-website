@@ -215,7 +215,7 @@ else                   → COLD: Monthly nurture, re-score on engagement
 2. **Start small** — Phase 1 (Foundation) proves value in 2 weeks
 3. **Book a call** — We'll scope your exact flows and give a fixed price
 
-[Book a Free Strategy Call →](https://calendly.com/mahmadazeem87/xpertsolutions-xprtsol-com) | [See AI Lead Assistant →](/packages/ai-lead-assistant/) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20Lead%20Qualification%20Automation)
+[Book a Free Strategy Call →](https://calendly.com/mahmadazeem87/exprtsol) | [See AI Lead Assistant →](/packages/ai-lead-assistant/) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20Lead%20Qualification%20Automation)
 
 ---
 

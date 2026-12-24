@@ -188,9 +188,9 @@ START: What's the primary job?
 
 1. **Not sure?** Book a 20-min strategy call — we'll map your flow and recommend the right tier.
 2. **Ready to start small?** [AI Lead Assistant →](/packages/ai-lead-assistant/) — $690, 5–7 business days.
-3. **Need voice + CRM + calendar?** [Concierge Pilot →](https://calendly.com/mahmadazeem87/xpertsolutions-xprtsol-com) — $950, 14 days on your calls.
+3. **Need voice + CRM + calendar?** [Concierge Pilot →](https://calendly.com/mahmadazeem87/exprtsol) — $950, 14 days on your calls.
 
-[Book a Free Strategy Call →](https://calendly.com/mahmadazeem87/xpertsolutions-xprtsol-com) | [See AI Lead Assistant →](/packages/ai-lead-assistant/) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20Website%20AI%20Chatbot)
+[Book a Free Strategy Call →](https://calendly.com/mahmadazeem87/exprtsol) | [See AI Lead Assistant →](/packages/ai-lead-assistant/) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20Website%20AI%20Chatbot)
 
 ---
 

@@ -1,4 +1,5 @@
 // Renderers for every data-driven block. Returns a map of {{placeholder}} -> HTML.
+import { csByName } from './case-studies.mjs';
 import * as D from './data.mjs';
 import { svc, solX } from './svc.mjs';
 import { viz } from './viz.mjs';
@@ -193,7 +194,7 @@ const pvHtml = (kind) => ({
   pulse: '<div class="pv-pulse"><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M0 20h28l6-14 8 28 8-22 6 8h36"/></svg></div>',
   search: '<div class="pv-search"><span></span><i></i><i></i><i></i></div>',
 }[kind]);
-const work_cards = D.projects.map((p) => `<li class="work rv"><div class="work-vis" aria-hidden="true">${pvHtml(pv[p.tag] || 'docs')}</div><div class="work-body"><p class="wtag">${esc(p.tag)}</p><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p>${p.facts.length ? `<ul class="facts">${p.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}<a class="textlink" href="#contact" data-pick="general" data-note="your project ${esc(p.name)} and whether similar work fits mine">Ask about this project</a></div></li>`).join('');
+const work_cards = D.projects.filter((p) => !p.draft).map((p) => `<li class="work rv"><div class="work-vis" aria-hidden="true">${pvHtml(pv[p.tag] || 'docs')}</div><div class="work-body"><p class="wtag">${esc(p.tag)}</p><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p>${p.facts.length ? `<ul class="facts">${p.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${csByName[p.name] ? `<a class="textlink" href="case-studies/${csByName[p.name].id}/">Read the case study</a> ` : ''}<a class="textlink" href="#contact" data-pick="general" data-note="your project ${esc(p.name)} and whether similar work fits mine">Ask about this project</a></div></li>`).join('');
 
 // ---------- process with approval gates ----------
 const proc_rail = D.process.map((p, i) => `<li><button type="button" data-go="${i + 1}" data-label="${esc(p.k)}"><span class="n">${i + 1}</span><b>${esc(p.k)}</b></button><span class="gt" aria-hidden="true">${ic('lock', 'sm')}${ic('check', 'sm')}</span></li>`).join('');

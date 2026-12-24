@@ -9,6 +9,7 @@ import { legal, legalOrder, updated as legalUpdated } from './legal.mjs';
 import { products, industries, partners, byslug, indBySlug, hub, tiersOf } from './products.mjs';
 import { oceanPages, oceanMeta } from './ocean.mjs';
 import { blogPosts, blogCategories, blogAuthor } from './blog.mjs';
+import { csPublished, csById } from './case-studies.mjs';
 
 export const overrides = {
   home: {
@@ -16,6 +17,14 @@ export const overrides = {
     description: 'We put AI to work inside the systems you already use, one workflow at a time, with a person approving what matters. Prices published. Real estate AI receptionist.',
   },
   // Per-page overrides go here, for example: 'services/premium-websites': { title: '...', description: '...' },
+  // Case study pages: /case-studies/<id>/
+  'case-studies/mdvoice': { title: 'MDVoice Case Study: Voice-to-SOAP Notes | eXPRTSOL', description: 'How eXPRTSOL built MDVoice, a voice-to-SOAP notes tool for Canadian clinicians. Documentation time down by up to 70%, as reported.' },
+  'case-studies/careerify': { title: 'Careerify Case Study: Reverse-Recruiter MVP | eXPRTSOL', description: 'Careerify is a reverse-recruiter platform. eXPRTSOL took it from start to a working MVP in three weeks. Read the project summary.' },
+  'case-studies/remotoco': { title: 'Remotoco Case Study: European Job Platform | eXPRTSOL', description: 'Remotoco, a European job platform with 5,000+ users. Matching quality up about 30% and time to hire down about 20%, as reported.' },
+  'case-studies/mapvue': { title: 'MapVue Case Study | eXPRTSOL', description: 'MapVue, a project delivered by eXPRTSOL.' },
+  'case-studies/gluon': { title: 'Gluon Case Study: AI Email Assistant | eXPRTSOL', description: 'Gluon is an AI email assistant linked to HubSpot, live with real users. Marketers can edit every output. Read the project summary.' },
+  'case-studies/islam-and-ai': { title: 'Islam and AI Case Study: Source-Grounded Chatbot | eXPRTSOL', description: 'A source-grounded chatbot over 10,000+ documents with 95%+ answer accuracy, as reported, and about 500 daily users.' },
+  'case-studies/safetaper': { title: 'SafeTaper Case Study: Ongoing Technical Care | eXPRTSOL', description: 'How eXPRTSOL provides ongoing technical care for SafeTaper, a physician-supervised programme website. Read the project summary.' },
 };
 
 // Search-intent title lead for each page. The price stays in the title because it is published on the page.
@@ -77,6 +86,7 @@ export const landingPages = [
   ...oceanPages,
   { key: 'partners', kind: 'partners', id: 'partners', name: 'White label AI partner program' },
   ...industries.map((i) => ({ key: `industries/${i.slug}`, kind: 'industry', id: i.slug, name: i.name })),
+  ...csPublished.map((c) => ({ key: `case-studies/${c.id}`, kind: 'case-study', id: c.id, name: `${c.name} case study` })),
 ];
 
 export const blogSchema = (key, modified) => {
@@ -96,6 +106,13 @@ export const blogSchema = (key, modified) => {
 };
 
 export const landingSchema = (key, modified) => {
+  if (key.startsWith('case-studies/')) {
+    const c = csById[key.split('/')[1]], m = meta(key), u = url(key);
+    return { '@context': 'https://schema.org', '@graph': [org, website,
+      { '@type': 'WebPage', '@id': `${u}#page`, url: u, name: m.title, description: m.description, isPartOf: { '@id': `${site.url}/#website` }, inLanguage: 'en', ...(modified ? { dateModified: modified } : {}), about: { '@id': `${u}#project` } },
+      { '@type': 'CreativeWork', '@id': `${u}#project`, name: c.name, description: c.line, creator: { '@id': `${site.url}/#org` }, url: u },
+      crumbs([['Home', `${site.url}/`], ['Our work', `${site.url}/about/#work`], [`${c.name} case study`, u]])] };
+  }
   const op = oceanPages.find((x) => x.key === key);
   if (op) {
     const m = meta(key), u = url(key), kindType = op.kind === 'ocean-hub' ? 'CollectionPage' : 'WebPage';
@@ -150,6 +167,7 @@ export const meta = (key) => {
 const org = { '@type': 'Organization', '@id': `${site.url}/#org`, name: site.name, url: site.url, logo: { '@type': 'ImageObject', url: `${site.url}/assets/logo-512.png`, width: 512, height: 512 },
   ...(site.founder && site.founderPhoto ? { founder: { '@type': 'Person', name: site.founder, jobTitle: 'Founder', image: `${site.url}/${site.founderPhoto}`, worksFor: { '@id': `${site.url}/#org` } } } : {}),
   email: site.email, telephone: site.usTel,
+  ...(site.sameAs && site.sameAs.length ? { sameAs: site.sameAs } : {}),
   address: [{ '@type': 'PostalAddress', addressCountry: 'PK' }, { '@type': 'PostalAddress', addressLocality: 'Kuala Lumpur', addressCountry: 'MY' }],
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.email, telephone: site.usTel, availableLanguage: 'English' }, { '@type': 'ContactPoint', contactType: 'sales', telephone: site.myTel, areaServed: 'MY', availableLanguage: 'English' }] };
 const website = { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name, publisher: { '@id': `${site.url}/#org` }, inLanguage: 'en' };
@@ -260,6 +278,9 @@ ${oceanPages.map((o) => `- [${o.name}](${url(o.key)}): ${oceanMeta(o.key).descri
 ## AI agents (four levels each: Starter, Standard, Advanced, Premium; setup fee plus monthly retainer; all-agents page: ${url('products')})
 ${products.map((p) => `- [${p.name} (${p.brand})](${url('products/' + p.slug)}): ${p.desc} Starter $${p.price.setup.toLocaleString('en-US')} setup + $${p.price.monthly.toLocaleString('en-US')}/month.`).join('\n')}
 - [White label partner program](${url('partners')}): ${partners.desc}
+
+## Case studies
+${csPublished.map((c) => `- [${c.name}](${url('case-studies/' + c.id)}): ${c.line}`).join('\n')}
 
 ## Industries
 ${industries.map((i) => `- [${i.name}](${url('industries/' + i.slug)}): ${i.desc}`).join('\n')}

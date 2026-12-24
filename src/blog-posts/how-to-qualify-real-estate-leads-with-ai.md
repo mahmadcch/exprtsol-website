@@ -151,7 +151,7 @@ Take a baseline for two to four weeks, then compare against the 14-day pilot.
 **Option 2: AI Lead Assistant** — $690 one-time, website chat widget, email alerts, human handover.
 **Option 3: Custom scope** — We map your exact workflow and quote a fixed price.
 
-[Start the 14-Day Pilot →](https://calendly.com/mahmadazeem87/xpertsolutions-xprtsol-com) | [See AI Lead Assistant →](/packages/ai-lead-assistant/) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20Real%20Estate%20Lead%20Qualification)
+[Start the 14-Day Pilot →](https://calendly.com/mahmadazeem87/exprtsol) | [See AI Lead Assistant →](/packages/ai-lead-assistant/) | [Email Us →](mailto:info@exprtsol.com?subject=Inquiry:%20Real%20Estate%20Lead%20Qualification)
 
 ---
 
