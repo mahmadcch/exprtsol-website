@@ -109,7 +109,7 @@ const rel = (h, depth) => {
   const pre = depth ? '../'.repeat(depth) : './';
   return h.replace(/href="#contact"([^>]*?)data-pick="([^"]+)"/g, (m, a, id) => `href="${pre}?pick=${id}#contact"${a}data-pick="${id}"`)
     .replace(/href="#top"/g, `href="${pre}"`).replace(/href="#(?!i-)/g, `href="${pre}#`)
-    .replace(/(href|src)="(assets|services|packages|legal|products|industries|partners|about|blog|solutions|how-we-work|engagements|assessment|case-studies)\//g, `$1="${pre}$2/`);
+    .replace(/(href|src)="(assets|services|packages|legal|products|industries|partners|about|blog|solutions|how-we-work|engagements|pricing|assessment|case-studies)\//g, `$1="${pre}$2/`);
 };
 const sprite0 = sprite;
 const pageShell = ({ key, depth, title, description, body, schema, noindex = false, ogType = 'website', headExtra = '' }) => `<!DOCTYPE html>
@@ -179,6 +179,7 @@ for (const x of O.solutions) writeLanding(`solutions/${x.id}`, O.solutionBody(x)
 writeLanding('solutions/real-estate-ai-receptionist', O.realEstateBody());
 writeLanding('how-we-work', O.howBody());
 writeLanding('engagements', O.engagementsBody());
+writeLanding('pricing', O.pricingBody());
 writeLanding('assessment', O.assessBody());
 // ---------- blog: index, posts, RSS ----------
 {

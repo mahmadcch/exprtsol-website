@@ -3,7 +3,7 @@
 // No invented clients, numbers, awards, timeframes or guarantees. Examples are labelled illustrative.
 import * as D from './data.mjs';
 import { esc, ic, faqList } from './render.mjs';
-import { products } from './products.mjs';
+import { products, PRICE_NOTE } from './products.mjs';
 
 const { site, money } = D;
 const usd = (n) => '$' + n.toLocaleString('en-US');
@@ -301,6 +301,19 @@ export const engagementsBody = () => crumbs([], 'Ways to work with us')
   + sec('b', 'en-faq', 'Questions about working together', faqList([['Do you offer a refund or guarantee?', 'We do not make general guarantees on this page. Each scope has acceptance criteria and approval gates, and we agree the terms of delivery and payment in writing before work starts.'], ['What do we need to bring to the first call?', 'The workflow you have in mind, who does it today, and the systems it touches. Rough notes are fine.'], ['Do you work with sensitive data?', 'Please do not send sensitive documents or personal data with a first message. We agree scope, access and data handling in writing before we touch real data.'], ['Can we start small and grow?', 'Yes, that is the default. One workflow first, then the next, only when the first has earned it.']]))
   + closing('Tell us where you want to start.');
 
+/* ---------------- PRICING (hub of every published price; numbers come only from data.mjs / products.mjs) ---------------- */
+const planCard = (p) => `<article class="lp-card"><h3>${esc(p.name)}</h3><p class="o-price">${usd(p.price)} <span>${esc(p.unit)}</span></p><p>${esc(p.fit)}.</p><ul class="lp-list">${p.features.map((f) => `<li>${ic('check', 'sm')}<span>${esc(f)}</span></li>`).join('')}</ul></article>`;
+const priceLink = (href, icon, name, note) => `<li><a href="${href}">${ic(icon)}<span class="pn">${esc(name)}</span><span class="pp">${esc(note)}</span></a></li>`;
+const pilotFaq = D.faq.find((f) => /14-day pilot include/i.test(f.q));
+export const pricingBody = () => crumbs([], 'Pricing')
+  + `<section class="sec tone-a lp-hero o-lp-hero"><div class="wrap"><p class="svc-kick">${ic('spark')}<span>Pricing</span></p><h1 class="h-lg">Transparent AI Automation Pricing</h1><p class="lp-def">Every price we publish is on this page, with a link to the full details. Anything we cannot price without seeing your systems is quoted in writing, with the scope, before any work starts. Prices are in US dollars.</p><div class="cta-row"><a class="btn btn-brass btn-lg" href="${site.book}" target="_blank" rel="noopener">Book a free strategy call ${ic('arrow')}</a><a class="btn btn-ghost btn-lg" href="#contact">Discuss your workflow</a></div></div></section>`
+  + sec('b', 'pr-conc', 'AI Real Estate Lead Concierge', `<div class="lp-cards">${D.plans.map(planCard).join('')}</div><p class="o-aside"><a class="textlink" href="solutions/real-estate-ai-receptionist/">See how the Lead Concierge works for brokerages</a></p>`, 'Managed voice and website lead operations for brokerages. Start with the 14-day pilot, then choose a monthly plan.')
+  + sec('a', 'pr-agents', 'AI agents: setup plus a monthly retainer', `<ul class="rel-grid">${products.map((a) => priceLink(`products/${a.slug}/`, a.icon, a.name, `from ${usd(a.price.setup)} setup + ${usd(a.price.monthly)}/mo`)).join('')}</ul>`, 'Ten ready-made agents. The figures are the starting level of each; each agent page shows what that level includes.')
+  + sec('b', 'pr-pack', 'Fixed-scope AI packages', `<ul class="rel-grid">${D.solutions.map((x) => priceLink(`packages/${x.id}/`, x.icon, x.name, `${x.prefix || 'from '}${usd(x.price)}`.replace(/^From /, 'from '))).join('')}</ul>`, 'One workflow, a written scope and a fixed price.')
+  + sec('a', 'pr-svc', 'Custom services', `<ul class="rel-grid">${D.services.map((x) => priceLink(`services/${x.id}/`, x.icon, x.name, `from ${usd(x.from)}`)).join('')}</ul>`, 'Starting prices. A written scope confirms the final price before work begins.')
+  + sec('b', 'pr-how', 'How pricing works', `<div class="o-prose o-wide"><p>${esc(PRICE_NOTE)}</p><p>All figures are starting points. A written scope confirms the final price, what is included and what is not, before any work starts.</p></div>${pilotFaq ? faqList([[pilotFaq.q, pilotFaq.a]]) : ''}`)
+  + closing('Want a price for your own workflow?');
+
 /* ---------------- ASSESSMENT ---------------- */
 export const assessQ = [
   ['It repeats', 'How often does this workflow run?', ['Rarely, a few times a month', 'Weekly', 'Daily or many times a day']],
@@ -334,6 +347,7 @@ const T = {
   'solutions/cross-system-workflows': ['Workflow Automation and AI Integration', 'Connect your CRM, inbox, finance and project tools so work moves on its own, with a person approving what matters. Written scope and price first.'],
   'solutions/real-estate-ai-receptionist': ['AI Receptionist for Real Estate Teams', 'An AI receptionist for real estate answers every call and web inquiry, qualifies buyers and sellers, books viewings and writes to your CRM. See prices.'],
   'how-we-work': ['How We Work: Workflow-to-Value Method', 'Our five steps for every AI project: map the workflow, engineer it, prove it on your data, connect it to your systems, then improve it. Plain and in order.'],
+  'pricing': ['AI Automation Pricing | Published Rates', 'Published AI automation prices: $950 pilot, plans $895 to $5,995/mo, AI agents from $499, packages from $690. Book a free strategy call.'],
   'engagements': ['Ways to Work With Us: Pricing and Engagements', 'From a free self-check to a managed system. Published prices where we have them, written quotes everywhere else, and no work or data before the scope.'],
   'assessment': ['AI Opportunity Check: Free Readiness Self-Test', 'Ten questions about one workflow. Get a score and a plain next step. It runs in your browser, nothing is sent and no email is needed.'],
 };
@@ -343,6 +357,7 @@ export const oceanPages = [
   { key: 'solutions/real-estate-ai-receptionist', kind: 'ocean-solution', name: 'AI receptionist for real estate', faq: realEstate.faq, parent: ['Solutions', 'solutions'] },
   { key: 'how-we-work', kind: 'ocean-page', name: 'How we work', faq: [] },
   { key: 'engagements', kind: 'ocean-page', name: 'Ways to work with us', faq: [] },
+  { key: 'pricing', kind: 'ocean-page', name: 'Pricing', faq: [] },
   { key: 'assessment', kind: 'ocean-page', name: 'AI Opportunity Check', faq: [] },
 ];
 export const oceanMeta = (key) => (T[key] ? { title: `${T[key][0]} | ${site.name}`, description: T[key][1] } : null);
