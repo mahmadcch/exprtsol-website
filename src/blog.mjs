@@ -24,7 +24,7 @@ export const blogPosts = [
     tags: ['AI voice receptionist', 'pricing', 'managed vs DIY', 'break-even'] },
   { id: 'how-to-qualify-real-estate-leads-with-ai', file: 'how-to-qualify-real-estate-leads-with-ai.md', category: 'real-estate', featured: true, date: DATE,
     title: 'AI Lead Qualification for Real Estate: A Practical Framework',
-    seoTitle: 'AI Lead Qualification for Real Estate: A Framework',
+    seoTitle: 'AI Lead Qualification for Real Estate: Framework',
     description: 'The questions, routing rules and CRM record that turn after-hours inquiries into booked appointments, with qualification rules for buyers and sellers.',
     tags: ['lead qualification', 'real estate', 'AI concierge', 'CRM'] },
   { id: 'real-estate-crm-automation-guide', file: 'real-estate-crm-automation-guide.md', category: 'real-estate', featured: true, date: DATE,

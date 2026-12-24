@@ -14,7 +14,7 @@ import { csPublished, csById } from './case-studies.mjs';
 export const overrides = {
   home: {
     title: 'eXPRTSOL | AI Engineering and Workflow Automation',
-    description: 'We put AI to work inside the systems you already use, one workflow at a time, with a person approving what matters. Prices published. Real estate AI receptionist.',
+    description: 'We put AI to work inside the systems you use, one workflow at a time, with a person approving what matters. Prices published. Real estate AI receptionist.',
   },
   // Per-page overrides go here, for example: 'services/premium-websites': { title: '...', description: '...' },
   // Case study pages: /case-studies/<id>/
