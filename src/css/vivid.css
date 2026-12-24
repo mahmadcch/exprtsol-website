@@ -31,6 +31,17 @@ body#top .hero .h-xl{color:#fff}
 /* cards: a faint blue wash and a gradient edge that lights up on hover or focus */
 .fx-spot,.plan,.lp-card,.ar-card,.pt,.lu-card{background:linear-gradient(180deg,rgba(122,162,255,.075),rgba(255,255,255,.018))}
 .fx-spot:hover,.plan:hover,.fx-spot:focus-within{border-color:rgba(122,162,255,.5)}
+/* Lineup cards (home Services, AI packages, industries): one calm tone for every card.
+   Before, the light variant kept dark text on the black theme (near invisible) while the dark variant was pure white. */
+.lu-card{background:linear-gradient(180deg,rgba(122,162,255,.06),rgba(255,255,255,.014)),#0a0c12;color:#d3d9e8}
+.lu-card h4{color:#d3d9e8}
+.lu-card p,.lu-l p,.lu-d p{color:#9aa3bc}
+.lu-card .br,.lu-l .br,.lu-d .br{color:var(--brass);opacity:.82}
+.lu-card .ar-ic,.lu-l .ar-ic{background:rgba(210,177,118,.09);color:var(--brass)}
+.lu-card .lu-price,.lu-l .lu-price,.lu-d .lu-price{color:#bcc3d8}
+.lu-card .ar-go,.lu-l .ar-go,.lu-d .ar-go{color:var(--brass-hi);opacity:.9}
+.lu-card.fx-spot::after{background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(91,140,255,.12),transparent 70%)}
+.lu-card:hover,.lu-card:focus-visible{box-shadow:0 26px 54px -36px rgba(0,0,0,.8)}
 .fx-spot::after{background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(91,140,255,.26),transparent 70%)}
 .plan.feat{background:linear-gradient(180deg,rgba(210,177,118,.2),rgba(61,108,255,.1) 60%,rgba(0,0,0,0));box-shadow:0 30px 80px -34px rgba(210,177,118,.6),0 0 0 1px rgba(210,177,118,.5),0 0 60px -20px rgba(61,108,255,.5)}
 .plan:not(.feat):hover{box-shadow:0 26px 64px -34px rgba(61,108,255,.7)}
