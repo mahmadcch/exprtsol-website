@@ -146,7 +146,9 @@ for (const s of D.services) {
   const key = `services/${s.id}`, m = SEO.meta(key);
   const sec = asH1(svcSection(s, 0), SEO.h1Lead[key]).replace(/<a class="textlink" href="services\/[^"]+\/">[^<]*<\/a>/, '');
   const same = D.services.filter((x) => x.group === s.group && x.id !== s.id).concat(D.services.filter((x) => x.group !== s.group && x.id !== s.id)).slice(0, 6);
-  const body = crumbsHtml('Services', '#services', s.name) + sec + relatedHtml('More services', same.map((x) => ({ href: `services/${x.id}/`, icon: x.icon, name: x.name, price: 'from ' + D.money(x.from) })));
+  const csFor = csPublished.filter((c) => c.relatedService === s.id);
+  const csHtml = csFor.length ? `<section class="sec related tone-b" aria-labelledby="cs-h"><div class="wrap"><h2 class="h-md" id="cs-h">See how we did it</h2><ul class="rel-grid">${csFor.map((c) => `<li><a href="case-studies/${c.id}/">${ic('layers')}<span class="pn">${esc(c.name)} case study</span><span class="pp mono">${esc(c.tag)}</span></a></li>`).join('')}</ul></div></section>` : '';
+  const body = crumbsHtml('Services', '#services', s.name) + sec + csHtml + relatedHtml('More services', same.map((x) => ({ href: `services/${x.id}/`, icon: x.icon, name: x.name, price: 'from ' + D.money(x.from) })));
   fs.mkdirSync(dist(key), { recursive: true });
   fs.writeFileSync(dist(key + '/index.html'), pageShell({ key, depth: 2, title: m.title, description: m.description, body, schema: SEO.ld(SEO.pageSchema(key, today)) })); pageCount++;
 }

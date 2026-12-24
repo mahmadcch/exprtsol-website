@@ -17,6 +17,14 @@ export const overrides = {
     description: 'We put AI to work inside the systems you already use, one workflow at a time, with a person approving what matters. Prices published. Real estate AI receptionist.',
   },
   // Per-page overrides go here, for example: 'services/premium-websites': { title: '...', description: '...' },
+  // Change list 2026-12-24: keyword-led titles. Every number below is on the page itself (data.mjs / products.mjs price tables).
+  'solutions/real-estate-ai-receptionist': { title: 'AI Voice Receptionist for Real Estate | eXPRTSOL', description: 'An AI voice receptionist for real estate teams: answers calls and web inquiries, qualifies leads and books viewings. 14-day pilot $950, plans $895 to $5,995/mo.' },
+  'products/ai-voice-receptionist': { title: 'AI Voice Receptionist Services | eXPRTSOL', description: 'An AI voice receptionist that answers inbound calls, qualifies the caller and books the visit. From $499 setup + $149/mo. Callers can ask for a person.' },
+  'products/ai-lead-qualification': { title: 'AI Lead Qualification Services | eXPRTSOL', description: 'AI lead qualification: questions you define, scoring against your criteria and routing to the right person. Real estate and more. From $999 setup + $249/mo.' },
+  'products/ai-appointment-booking': { title: 'AI Appointment Booking Services | eXPRTSOL', description: 'AI appointment booking that offers real open slots, confirms, reschedules and reminds, synced with your calendar and CRM. From $699 setup + $199/mo.' },
+  'services/conversational-voice-ai': { title: 'Conversational Voice AI and Chatbots from $690 | eXPRTSOL', description: 'Conversational voice AI and chat assistants that answer from information you approve. Three levels from $690, 5 to 7 business days. Written scope first.' },
+  'services/business-process-automation': { title: 'Business Process Automation from $1,290 | eXPRTSOL', description: 'AI workflow automation that links your CRM, inbox, documents and reports so nobody retypes anything. Three levels from $1,290, 7 to 10 business days.' },
+  'industries/home-services': { title: 'AI Automation for Home Services | eXPRTSOL', description: 'Voice AI and workflow automation for HVAC, plumbing and roofing companies: answer calls after hours, qualify the job and book the visit. Request a quote.' },
   // Case study pages: /case-studies/<id>/
   'case-studies/mdvoice': { title: 'MDVoice Case Study: Voice-to-SOAP Notes | eXPRTSOL', description: 'How eXPRTSOL built MDVoice, a voice-to-SOAP notes tool for Canadian clinicians. Documentation time down by up to 70%, as reported.' },
   'case-studies/careerify': { title: 'Careerify Case Study: Reverse-Recruiter MVP | eXPRTSOL', description: 'Careerify is a reverse-recruiter platform. eXPRTSOL took it from start to a working MVP in three weeks. Read the project summary.' },
@@ -221,7 +229,7 @@ export const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)
 
 export const headTags = ({ key, canonicalPath, title, description, extra = '', noindex = false, ogType = 'website' }) => `<title>${title}</title>
 <meta name="description" content="${description.replace(/"/g, '&quot;')}">
-<meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}">
+${key === 'home' && site.gscToken ? `<meta name="google-site-verification" content="${site.gscToken}">\n` : ''}<meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}">
 ${noindex ? '' : `<link rel="canonical" href="${site.url}/${canonicalPath}">
 `}
 <meta property="og:site_name" content="${site.name}">
