@@ -5,3 +5,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# One canonical host: send www to the bare domain.
+[[redirects]]
+  from = "https://www.exprtsol.com/*"
+  to = "https://exprtsol.com/:splat"
+  status = 301
+  force = true

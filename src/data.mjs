@@ -16,6 +16,8 @@ export const site = {
   book: 'https://calendly.com/mahmadazeem87/exprtsol',
   // Public profiles for the Organization schema (sameAs). The owner adds the exact LinkedIn profile and company-page URLs here; empty means no sameAs is emitted.
   sameAs: [],
+  // Google Search Console verification token (the content value of the google-site-verification meta tag). Empty means no tag is emitted.
+  gscToken: '',
   founder: 'M Ahmad Azeem',
   // Optional, filled by the owner. When both are set, About shows a note with a real photo; when empty, nothing is rendered.
   founderNote: 'I started eXPRTSOL because AI projects go wrong when nobody says plainly what will be built, what it costs and what the AI is allowed to do on its own. So we write the scope first, publish our prices, and keep a person approving anything consequential. I’m the one you’ll speak to on your first call, and if we’re not the right fit, I’ll tell you.',

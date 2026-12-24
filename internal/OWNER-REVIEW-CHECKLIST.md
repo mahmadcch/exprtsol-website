@@ -50,3 +50,11 @@ Please read the preview, then answer or tick each item.
 5. CRM list on four agent pages now names GoHighLevel, HubSpot, Salesforce, Follow Up Boss, KvCore, Chime, Pipedrive and Zoho. Confirm each integration is something you can deliver.
 6. /industries/real-estate/ does not exist: the industries page list in src/products.mjs has only ecommerce, home-services and professional-services. Real estate lives at /solutions/real-estate-ai-receptionist/. Decide whether to add a hub page or a redirect.
 7. The portfolio intro now says "Sixteen projects"; update it when drafts are published.
+
+## Branch seo/change-list-2026-12-24 (not live): decisions needed from the owner
+1. Blog: the 10 slugs in EXPRTSOL_WEBSITE_CHANGES.md overlap existing posts (one slug is identical: ai-vs-human-answering-service-real-estate). Decide: refresh the existing posts, or write only the genuinely new topics.
+2. /pricing/ does not exist. Pricing lives at /engagements/ and /about/#pricing. Decide: build a /pricing/ page or keep the current ones.
+3. Price consistency: the real estate concierge is $950 pilot / $895 to $5,995 per month, but /products/ai-voice-receptionist/ says from $499 + $149/mo and /packages/ai-lead-assistant/ says $690. Confirm these are different offers and name them clearly.
+4. GA4: needs the measurement ID and a consent decision (UK and UAE visitors). Not added.
+5. Google Search Console token: paste it into site.gscToken in src/data.mjs (empty now, so no tag is emitted).
+6. Not applied on purpose: "100% of code stays with you" and "never miss a lead" claims (unsubstantiated), lastmod set to today for all pages (50 pages already carry today's date; the rest keep their real dates), immutable 1-year cache on /assets/* (logo and og-image have fixed names).
