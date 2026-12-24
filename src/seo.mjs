@@ -32,7 +32,7 @@ export const overrides = {
   'case-studies/mapvue': { title: 'MapVue Case Study | eXPRTSOL', description: 'MapVue, a project delivered by eXPRTSOL.' },
   'case-studies/gluon': { title: 'Gluon Case Study: AI Email Assistant | eXPRTSOL', description: 'Gluon is an AI email assistant linked to HubSpot, live with real users. Marketers can edit every output. Read the project summary.' },
   'case-studies/islam-and-ai': { title: 'Islam and AI Case Study: Source-Grounded Chatbot | eXPRTSOL', description: 'A source-grounded chatbot over 10,000+ documents with 95%+ answer accuracy, as reported, and about 500 daily users.' },
-  'case-studies/safetaper': { title: 'SafeTaper Case Study: Ongoing Technical Care | eXPRTSOL', description: 'How eXPRTSOL provides ongoing technical care for SafeTaper, a physician-supervised programme website. Read the project summary.' },
+  'case-studies/safetaper': { title: 'SafeTaper Case Study: Ongoing Technical Care | eXPRTSOL', description: 'How eXPRTSOL provides ongoing technical care for SafeTaper, a physician-supervised program website. Read the project summary.' },
 };
 
 // Search-intent title lead for each page. The price stays in the title because it is published on the page.

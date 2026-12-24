@@ -215,7 +215,7 @@ export const projects = [
   { name: 'Fleet Safety Dash Cams', tag: 'Computer vision', line: 'Vision and motion models for unsafe-driving alerts.', facts: [] },
   { name: 'Vehicle Detection', tag: 'Computer vision', line: 'OCR for speed, direction, type and plate for a local business.', facts: [] },
   { name: 'AI Therapy Chatbot', tag: 'Conversational AI', line: 'Memory-indexed conversations for a US therapist.', facts: [] },
-  { name: 'SafeTaper', tag: 'Care and support', line: 'Ongoing technical care for a physician-supervised programme website.', facts: [] },
+  { name: 'SafeTaper', tag: 'Care and support', line: 'Ongoing technical care for a physician-supervised program website.', facts: [] },
   { name: 'COVID-19 Research Search', tag: 'Search', line: 'Indexing and ranking over large medical paper collections.', facts: [] },
   // Added 2026-12-24. Lines restate only what the project name says; the owner adds real detail, facts and tags before anything more is claimed.
   { name: 'Polymer Labs Collaboration', tag: 'Collaboration', line: 'A collaboration with Polymer Labs.', facts: [] },

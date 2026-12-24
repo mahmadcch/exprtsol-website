@@ -34,8 +34,8 @@ export const legal = {
       { h: 'Where your information goes', p: ['We work from Pakistan and Malaysia and our providers run systems in the United States and other countries. Your details may therefore be processed outside your own country. Where the law requires safeguards for transfers, we rely on the providers’ contractual terms and ask for the protections those laws describe.'] },
       { h: 'How long we keep it', p: ['We keep inquiry details for as long as we need them to answer you and, if a project starts, to deliver and support it. Inquiries that do not lead to a project are reviewed at least once a year and deleted when no longer useful, or sooner if you ask. Accounting records are kept for the period the law requires.'] },
       { h: 'Your choices and rights', p: ['Depending on where you live, you may have the right to see the information we hold about you, correct it, delete it, limit or object to how we use it, take a copy of it, and withdraw consent. People in the EU and UK can also complain to their local data protection authority. California residents have similar rights to know, delete and correct, and we do not sell or share personal information for advertising.', 'To use any of these rights, email ' + E + '. We will answer within a month and may need to confirm it is really you.'] },
-      { h: 'Sensitive information', p: ['Please do not put sensitive documents or personal data such as health, financial account or government ID details into the inquiry form or into a first email. If a project needs them, we agree privacy controls in writing first and start with synthetic or sanitised samples.'] },
-      { h: 'Security', p: ['We use reasonable technical and organisational measures: access limited to people who need it, encrypted connections to this site and to our hosting provider, and a short list of providers. No system is perfectly secure, so we cannot promise absolute security. We do not claim security certifications we have not been awarded.'] },
+      { h: 'Sensitive information', p: ['Please do not put sensitive documents or personal data such as health, financial account or government ID details into the inquiry form or into a first email. If a project needs them, we agree privacy controls in writing first and start with synthetic or sanitized samples.'] },
+      { h: 'Security', p: ['We use reasonable technical and organizational measures: access limited to people who need it, encrypted connections to this site and to our hosting provider, and a short list of providers. No system is perfectly secure, so we cannot promise absolute security. We do not claim security certifications we have not been awarded.'] },
       { h: 'Children', p: ['This website is for businesses. It is not aimed at children under 18 and we do not knowingly collect their information.'] },
       { h: 'Changes to this policy', p: ['When we change this page we update the date at the top. If a change matters to you, such as a new tool that collects data, we will say so on the page that explains it.'] },
     ],
@@ -51,7 +51,7 @@ export const legal = {
       { h: 'Prices, demos and what is not an offer', p: ['Prices on this site are starting points in US dollars for defined scopes. They are not a binding offer. A price becomes binding only when it is written in a proposal that we have sent and you have approved.', 'Demos and animations on this site use sample data to show how a workflow behaves. They are scripted illustrations, not live conversations with a real AI system and not results from a real client.'] },
       { h: 'How a project starts', ul: [
         'We agree a written scope first. It states what is included and excluded, the price, the timeline, any third-party costs and the acceptance criteria.',
-        'Work is organised in approval gates. We do not move to the next stage until you have approved the last.',
+        'Work is organized in approval gates. We do not move to the next stage until you have approved the last.',
         'A written proposal comes before any sensitive data is shared.',
         'Changes outside the agreed scope are quoted and approved in writing before we do them.' ] },
       { h: 'Payment', ul: [
@@ -60,7 +60,7 @@ export const legal = {
         'Included usage resets monthly. Unused minutes do not roll over.',
         'Premium AI models, voices, international calling and other external usage that the scope names can cost extra.',
         'Cancellation and refund terms for each project are written into its scope.' ] },
-      { h: 'Ownership', p: ['Code, documentation and access we build for you are handed over to you in writing, as stated in your scope. Third-party tools, libraries and services keep their own licences and terms. We may mention that we worked with you only if you agree.'] },
+      { h: 'Ownership', p: ['Code, documentation and access we build for you are handed over to you in writing, as stated in your scope. Third-party tools, libraries and services keep their own licenses and terms. We may mention that we worked with you only if you agree.'] },
       { h: 'AI, accuracy and outcomes', ul: [
         'AI can be wrong. We design review queues, citations, clarifying questions and handoffs to a person so that mistakes are caught.',
         'We do not guarantee business outcomes. We agree measurable acceptance criteria instead.',

@@ -31,9 +31,9 @@ export const caseStudies = [
     solution: 'A chatbot grounded in the source documents, built over 10,000+ of them.',
     results: ['95%+ answer accuracy, as reported', 'About 500 daily users'], tech: [],
     relatedService: 'knowledge-rag', relatedProduct: 'ai-customer-support' },
-  { id: 'safetaper', name: 'SafeTaper', tag: 'Care and support', line: 'Ongoing technical care for a physician-supervised programme website.',
-    problem: 'A physician-supervised programme needs its website kept working and up to date.',
-    solution: 'eXPRTSOL provides ongoing technical care for the programme\u2019s website.',
+  { id: 'safetaper', name: 'SafeTaper', tag: 'Care and support', line: 'Ongoing technical care for a physician-supervised program website.',
+    problem: 'A physician-supervised program needs its website kept working and up to date.',
+    solution: 'eXPRTSOL provides ongoing technical care for the program\u2019s website.',
     results: [], tech: [],
     relatedService: 'web-applications', relatedProduct: null },
 ];
