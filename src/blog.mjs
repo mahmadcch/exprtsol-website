@@ -67,4 +67,9 @@ export const blogPosts = [
     seoTitle: 'AI Receptionist vs Answering Service: Real Estate',
     description: 'An honest comparison of AI receptionists and human answering services for real estate, when each fits, when to combine them and eight questions to ask.',
     tags: ['answering service', 'AI receptionist', 'real estate', 'comparison'] },
+  { id: 'ai-document-review-real-estate-transactions', file: 'ai-document-review-real-estate-transactions.md', category: 'real-estate', featured: false, date: '2026-12-25',
+    title: 'AI Document Review for Real Estate Transactions: Cleaner Files, Fewer Closing Surprises',
+    seoTitle: 'AI Document Review for Real Estate Transactions',
+    description: 'See how AI document review helps brokerages catch missing signatures and mismatched figures before closing. Book a free strategy call with eXPRTSOL.',
+    tags: ['AI document review', 'real estate', 'transaction coordination', 'human in the loop'] },
 ];
