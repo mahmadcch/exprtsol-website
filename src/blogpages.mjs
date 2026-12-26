@@ -11,11 +11,12 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 export const fmtDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
 const catName = (id) => blogCategories.find((c) => c.id === id).name;
 
-export const loadPosts = (root) => blogPosts.map((p) => {
+// Newest first everywhere (guides index, RSS, related posts). Same-date posts keep their order in blog.mjs, featured ones first.
+export const loadPosts = (root) => blogPosts.map((p, i) => {
   const md = fs.readFileSync(path.join(root, 'src', 'blog-posts', p.file), 'utf8');
   const words = md.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
-  return { ...p, md, words, minutes: Math.max(3, Math.round(words / 220)) };
-});
+  return { ...p, md, words, minutes: Math.max(3, Math.round(words / 220)), _i: i };
+}).sort((a, b) => b.date.localeCompare(a.date) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a._i - b._i);
 
 // Markdown to HTML, then: root links become relative to the page depth, tables scroll on phones,
 // and links that leave the site open safely in a new tab.
