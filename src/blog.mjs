@@ -1,6 +1,6 @@
 // Blog data. Posts are Markdown files in src/blog-posts/. Add a post here, then run `node build.mjs`.
 // seoTitle: the <title> text before " | eXPRTSOL" (keep the whole title at or under 60 characters).
-// description: 120 to 160 characters. date: YYYY-MM-DD (the real publish date). updated: set when a post is materially revised.
+// showDate: true shows the publish date on the post and its cards (older posts show no date). description: 120 to 160 characters. date: YYYY-MM-DD (the real publish date). updated: set when a post is materially revised.
 import { site } from './data.mjs';
 
 export const blogCategories = [
@@ -72,4 +72,9 @@ export const blogPosts = [
     seoTitle: 'AI Document Review for Real Estate Transactions',
     description: 'See how AI document review helps brokerages catch missing signatures and mismatched figures before closing. Book a free strategy call with eXPRTSOL.',
     tags: ['AI document review', 'real estate', 'transaction coordination', 'human in the loop'] },
+  { id: 'hvac-after-hours-emergency-calls', file: 'hvac-after-hours-emergency-calls.md', category: 'ai-voice', featured: false, date: '2026-12-26', showDate: true,
+    title: 'HVAC After-Hours Emergency Calls: Capture the Job and Route the Real Emergencies',
+    seoTitle: 'HVAC After-Hours Emergency Calls: Triage with AI',
+    description: 'How HVAC companies can capture after-hours emergency calls with written triage rules, AI call handling and a person on call. Book a free strategy call.',
+    tags: ['HVAC', 'after-hours calls', 'emergency call triage', 'AI voice receptionist', 'home services'] },
 ];
