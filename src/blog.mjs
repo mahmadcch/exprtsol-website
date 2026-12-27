@@ -77,4 +77,9 @@ export const blogPosts = [
     seoTitle: 'HVAC After-Hours Emergency Calls: Triage with AI',
     description: 'How HVAC companies can capture after-hours emergency calls with written triage rules, AI call handling and a person on call. Book a free strategy call.',
     tags: ['HVAC', 'after-hours calls', 'emergency call triage', 'AI voice receptionist', 'home services'] },
+  { id: 'real-estate-lead-source-tracking', file: 'real-estate-lead-source-tracking.md', category: 'real-estate', featured: false, date: '2026-12-27', showDate: true,
+    title: 'Real Estate Lead Source Tracking: Know Which Marketing Dollars Turn Into Appointments',
+    seoTitle: 'Real Estate Lead Source Tracking With AI',
+    description: 'Track which lead sources book appointments, not just inquiries. A practical guide for brokerages. Book a free strategy call with eXPRTSOL.',
+    tags: ['lead source tracking', 'real estate', 'AI business intelligence', 'lead reporting', 'human in the loop'] },
 ];
