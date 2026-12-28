@@ -82,4 +82,9 @@ export const blogPosts = [
     seoTitle: 'Real Estate Lead Source Tracking With AI',
     description: 'Track which lead sources book appointments, not just inquiries. A practical guide for brokerages. Book a free strategy call with eXPRTSOL.',
     tags: ['lead source tracking', 'real estate', 'AI business intelligence', 'lead reporting', 'human in the loop'] },
+  { id: 'whatsapp-ai-real-estate-lead-follow-up', file: 'whatsapp-ai-real-estate-lead-follow-up.md', category: 'real-estate', featured: false, date: '2026-12-28', showDate: true,
+    title: 'WhatsApp AI for Real Estate: Reply to Property Inquiries While the Buyer Is Still Interested',
+    seoTitle: 'WhatsApp AI for Real Estate Lead Follow-Up',
+    description: 'How brokerages can use WhatsApp AI to answer property inquiries fast, qualify leads and book viewings, with agents in control. Book a free strategy call.',
+    tags: ['WhatsApp AI', 'real estate', 'lead follow-up', 'lead qualification', 'human in the loop'] },
 ];
