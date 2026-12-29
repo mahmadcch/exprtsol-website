@@ -431,3 +431,16 @@ One entry per day. Newest at the bottom.
 - Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
 - Content ideas (Monday): given in the report as proposals only; no PR opened.
 - Changes today: none (log entry only).
+
+## 2026-12-29 (Tuesday)
+- Build: OK. Pages built: 70 HTML files (68 indexable + 404 + thank-you, both noindex). In sitemap: 68 (yesterday 67; new blog post "whatsapp-ai-real-estate-lead-follow-up"). Sitemap and build match.
+- Audit: problems 0, broken links 0, duplicate titles 0, orphans 0. Nothing to fix.
+- Live deploy: Netlify current deploy 6b31f476 is ready, published 2026-12-28 05:32 UTC, titled "GitHub Actions 6501255" = latest main commit (6501255). Live = main.
+- Live page check (WebFetch): NOT DONE this run. WebFetch of the home page was blocked again (PROVENANCE_REQUIRED, permission prompt not answered) and site:exprtsol.com web search returned no exprtsol.com link to fetch. Local dist/robots.txt allows crawling and names the sitemap. Search Console confirms: home page last crawled 2026-12-27 19:46 UTC, fetch OK, robots ALLOWED, googleCanonical = userCanonical = https://exprtsol.com/.
+- Search Console sitemap: submitted 67, indexed 0 (counter lagging), errors 0, warnings 0. Last downloaded by Google 2026-12-27 14:30 UTC. Sitemap is listed, so no resubmit.
+- Search Console inspection (10 URLs): 8 indexed (home, blog/ai-lead-qualification-best-practices, services/ux-ui-brand, solutions/customer-service-operations, products/ai-voice-receptionist, case-studies/gluon, partners, legal/cookies). Not indexed: blog/whatsapp-ai-real-estate-lead-follow-up ("URL is unknown to Google", published 2026-12-28, new) and packages/workflow-automation ("Discovered - currently not indexed", unchanged 4 days; linked from packages/ai-lead-assistant and services/saas-mvp). Both are in the sitemap and the build, so no site fix needed. Home Product snippets show only optional warnings (review, aggregateRating, merchant return policy, shipping): not fixed (needs real business data).
+- Search Console performance (28 days, 2026-11-30 to 2026-12-27): clicks 5, impressions 399, CTR 1.3%, average position 56.2. Pages (by clicks, then impressions): home 1 / 33 / pos 5.4 (plus http://exprtsol.com/ 1 / 2 / 1.5); products/ai-document-processing 1 / 74 / 73.7; services/document-intelligence 1 / 14 / 67.4; services/web-applications 1 / 6 / 5.0; blog/how-to-qualify-real-estate-leads-with-ai 0 / 46 / 45.6; blog/ai-appointment-booking-small-business-guide 0 / 26 / 62.4; blog/voice-ai-pricing-models-explained 0 / 19 / 8.3; blog/real-estate-crm-automation-guide 0 / 16 / 82.3. Queries (top 25, all 0 clicks, by impressions): "ai appointment scheduling for business" (18 impr, pos 72.1), "ai document processing services" (15, pos 61.3), "ai onboarding tools" (10, pos 84.3), "ai document conversion services" (7, pos 79), "ai lead qualification for real estate" (6, pos 44.5), "ai agent development malaysia" (5, pos 92.8), then 1-4 impressions each.
+- Netlify form "contact": exists. Last submission timestamp unchanged (2026-12-28 00:09 UTC); details not read.
+- Web search (approximate): site:exprtsol.com and all 8 tracked queries (plus "eXPRTSOL"): site not seen in the top 10.
+- Not a Monday, so no content ideas.
+- Changes today: none (log entry only).
