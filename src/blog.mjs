@@ -87,4 +87,9 @@ export const blogPosts = [
     seoTitle: 'WhatsApp AI for Real Estate Lead Follow-Up',
     description: 'How brokerages can use WhatsApp AI to answer property inquiries fast, qualify leads and book viewings, with agents in control. Book a free strategy call.',
     tags: ['WhatsApp AI', 'real estate', 'lead follow-up', 'lead qualification', 'human in the loop'] },
+  { id: 'ai-client-intake-accounting-firms', file: 'ai-client-intake-accounting-firms.md', category: 'automation', featured: false, date: '2026-12-29', showDate: true,
+    title: 'AI Client Intake for Accounting Firms: Collect Tax Documents Without the Chase',
+    seoTitle: 'AI Client Intake for Accounting Firms: Tax Season',
+    description: 'How accounting firms can use AI client intake to collect tax documents, flag what is missing and keep preparers in control. Book a free strategy call.',
+    tags: ['AI client intake', 'accounting firms', 'tax season', 'document collection', 'human in the loop'] },
 ];
