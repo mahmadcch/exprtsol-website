@@ -117,7 +117,7 @@ const plan_cards = D.plans.map((p) => {
   const pct = Math.round(Math.sqrt(p.minutes / 10000) * 100);
   const primary = p.id === 'pilot'
     ? `<a class="btn btn-brass" href="${site.book}" target="_blank" rel="noopener">${p.cta}</a>`
-    : `<a class="btn ${p.featured ? 'btn-brass' : 'btn-ghost'}" href="#contact" data-pick="ai-real-estate-concierge" data-note="the ${esc(p.name)} plan of the AI Real Estate Lead Concierge">${p.cta}</a>`;
+    : `<a class="btn btn-ghost" href="#contact" data-pick="ai-real-estate-concierge" data-note="the ${esc(p.name)} plan of the AI Real Estate Lead Concierge">${p.cta}</a>`;
   return `<article class="plan rv${p.featured ? ' feat' : ''}" style="--pct:${pct}%">
     ${p.featured ? '<span class="plan-badge">Featured plan</span>' : ''}
     <h3>${esc(p.name)}</h3>
@@ -125,7 +125,7 @@ const plan_cards = D.plans.map((p) => {
     <div class="pm"><div class="pm-bar" aria-hidden="true"><i></i></div><p class="mins"><b class="mono">${p.minutes.toLocaleString('en-US')}</b> voice minutes${p.id === 'pilot' ? '' : ' per month'}</p></div>
     <ul>${p.features.filter((f) => !/voice minutes/i.test(f)).map((f) => `<li>${ic('check', 'sm')}${esc(f)}</li>`).join('')}</ul>
     <p class="fit"><b>Best for</b> ${esc(p.fit)}</p>
-    <div class="plan-cta">${primary}<a class="textlink" href="${mail('AI Real Estate Lead Concierge, ' + p.name, 'the ' + p.name + ' plan of your AI Real Estate Lead Concierge')}">Email about this package</a></div>
+    <div class="plan-cta">${primary}</div>
   </article>`;
 }).join('');
 const cmp_head = D.plans.map((p) => `<th scope="col"${p.featured ? ' class="hi"' : ''}>${p.compare}</th>`).join('');

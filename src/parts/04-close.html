@@ -10,20 +10,19 @@
 <!-- ================= FAQ ================= -->
 {{latest_guides}}
 
-<section class="sec s-a" id="faq">
+<section class="sec s-b" id="faq">
   <div class="wrap">
     <div class="sec-head rv">
       <p class="eyebrow">FAQ</p>
       <h2 class="h-lg">Questions, answered</h2>
-      <p class="sec-sub">The answers play on their own, one after another. Pick any question to jump to it. Can’t find yours? <a class="textlink" href="{{mail_general}}">Email us</a>.</p>
+      <p class="sec-sub">Pick a question to read the answer. Can’t find yours? <a class="textlink" href="{{mail_general}}">Email us</a>.</p>
     </div>
-    <div class="faqx" data-scene data-mode="tabs" data-steps="{{nFaq}}" data-interval="9000" aria-label="Frequently asked questions, answered one after another">
+    <div class="faqx" data-scene data-mode="tabs" data-steps="{{nFaq}}" data-manual aria-label="Frequently asked questions">
       <div class="fq-list">{{faq_list}}</div>
       <div class="fq-chat">
-        <div class="fq-head"><img src="assets/logo.png" width="30" height="30" alt=""><b>{{brand}}</b><span class="pill live"><i class="pulse"></i>Answering</span><button class="scn-toggle" type="button" data-toggle aria-label="Pause or play the answers"><span aria-hidden="true"></span></button></div>
+        <div class="fq-head"><img src="assets/logo.png" width="30" height="30" alt=""><b>{{brand}}</b></div>
         <div class="fq-body">{{faq_items}}</div>
         <p class="fq-foot fine">Questions and answers come from this page. This is not a live chat.</p>
-        <i class="bar" data-bar aria-hidden="true"></i>
       </div>
     </div>
   </div>
@@ -35,11 +34,9 @@
     <div class="final-grid">
       <div class="rv">
         <h2 class="h-lg">Tell us which workflow is slowing your business down.</h2>
-        <p class="sec-sub">Pick what you have in mind, then send a note, call, message us on WhatsApp or book time directly. Whichever is quickest for you.</p>
-        <div class="bchips" role="group" aria-label="What are you thinking about?">{{chips}}</div>
+        <p class="sec-sub">Book a free call, or send a short note. You get a written scope and a price before any work starts.</p>
         <div class="quick">
-          <a class="btn btn-brass btn-lg" href="{{book}}" target="_blank" rel="noopener">Book a Free Strategy Call</a>
-          <a class="btn btn-ghost btn-lg" href="{{wa_general}}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp</a>
+          <a class="btn btn-brass btn-lg" href="{{book}}" target="_blank" rel="noopener">Book a free strategy call</a>
         </div>
         <ul class="clist light">
           <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><div><small>Email</small><a href="mailto:{{email}}">{{email}}</a></div></li>
@@ -50,7 +47,7 @@
         </ul>
         <p class="khi"><span class="dot" aria-hidden="true"></span><span>Karachi right now: <b class="mono" id="khiTime">checking the clock</b></span></p>
         <p class="khi"><span class="dot" aria-hidden="true"></span><span>Kuala Lumpur right now: <b class="mono" id="klTime">checking the clock</b></span></p>
-        <div class="next" data-scene data-steps="4" data-interval="2600" aria-label="What happens after you send a brief">
+        <div class="next" data-scene data-steps="4" data-manual aria-label="What happens after you send a brief">
           <h3>What happens next</h3>
           <ol>
             <li data-s="1"><span>1</span>You send a brief</li>
@@ -58,7 +55,6 @@
             <li data-s="3"><span>3</span>We scope it together</li>
             <li data-s="4"><span>4</span>You get a written proposal before any work or sensitive data</li>
           </ol>
-          <i class="bar" data-bar aria-hidden="true"></i>
         </div>
       </div>
 
@@ -73,24 +69,24 @@
         <div class="f2">
           <div class="field"><label for="fName">Name <abbr title="required">*</abbr></label><input id="fName" name="name" autocomplete="name" required></div>
           <div class="field"><label for="fEmail">Business email <abbr title="required">*</abbr></label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="fInt">Interested in</label>
+          <select id="fInt" name="interest">{{interest_options}}</select></div>
+        <div class="field"><label for="fMsg">Message</label><textarea id="fMsg" name="message" rows="4"></textarea></div>
+        <details class="more-f"><summary>Add more details (optional)</summary><div class="f2">
           <div class="field"><label for="fCo">Company</label><input id="fCo" name="company" autocomplete="organization"></div>
           <div class="field"><label for="fWeb">Website</label><input id="fWeb" name="website" type="url" inputmode="url" placeholder="https://"></div>
           <div class="field"><label for="fPh">Phone (optional)</label><input id="fPh" name="phone" type="tel" autocomplete="tel"></div>
           <div class="field"><label for="fReg">Region</label>
             <select id="fReg" name="region"><option value="">Select</option><option>United States</option><option>United Kingdom</option><option>Europe</option><option>Gulf region</option><option>Other</option></select></div>
-        </div>
-        <div class="field"><label for="fInt">Interested in</label>
-          <select id="fInt" name="interest">{{interest_options}}</select></div>
-        <div class="field"><label for="fMsg">Message</label><textarea id="fMsg" name="message" rows="4"></textarea></div>
-        <div class="f2">
           <div class="field"><label for="fBud">Estimated budget (optional)</label>
             <select id="fBud" name="budget"><option value="">Prefer not to say</option><option>Not decided yet</option><option>Under $2,000</option><option>$2,000 to $5,000</option><option>$5,000 to $15,000</option><option>$15,000 to $50,000</option><option>$50,000 and above</option></select></div>
           <div class="field"><label for="fCm">Preferred contact method</label>
             <select id="fCm" name="contact_method"><option>Email</option><option>Phone</option><option>WhatsApp</option></select></div>
-        </div>
-        <label class="chk"><input type="checkbox" id="fConsent" name="consent" required> I agree that eXPRTSOL may contact me about this inquiry, as described in the <a href="legal/privacy/">privacy policy</a>. Please do not include sensitive documents or personal data in the message.</label>
+        </div></details>
+        <label class="chk"><input type="checkbox" id="fConsent" name="consent" required><span>I agree that eXPRTSOL may contact me about this inquiry, as described in the <a href="legal/privacy/">privacy policy</a>. Please do not include sensitive documents or personal data in the message.</span></label>
         <p class="ferr" id="fErr" role="alert" hidden></p>
-        <button class="btn btn-brass btn-lg" id="fBtn" type="submit">Send inquiry</button>
+        <button class="btn btn-ghost btn-lg" id="fBtn" type="submit">Send inquiry</button>
         <div class="fallback" id="fFallback" hidden>
           <p></p>
           <div class="fb-row"><a class="btn btn-ghost" id="fMail" href="#">Open in your email app</a><button class="btn btn-ghost" id="fCopy" type="button">Copy message</button><a class="btn btn-ghost" id="fWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div>

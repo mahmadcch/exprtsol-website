@@ -77,7 +77,7 @@ ${posts.map((p) => `<item><title>${esc(p.title)}</title><link>${site.url}/blog/$
 export const latestSlider = (posts) => {
   const list = posts.slice().sort((a, b) => (b.date + (b.featured ? '1' : '0')).localeCompare(a.date + (a.featured ? '1' : '0'))).slice(0, 6);
   const arrow = (d) => `<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
-  return `<section class="sec s-b latest" id="guides" aria-labelledby="latest-h"><div class="wrap">
+  return `<section class="sec s-a latest" id="guides" aria-labelledby="latest-h"><div class="wrap">
   <div class="latest-top"><div><p class="eyebrow">Guides</p><h2 class="h-lg" id="latest-h">Latest guides</h2><p class="sec-sub">What AI voice and automation cost, how to set them up, and what to measure.</p></div>
   <div class="latest-ctl" aria-label="Scroll the guides"><button type="button" class="lat-btn" id="latPrev" aria-label="Previous guides" disabled>${arrow('M15 6l-6 6 6 6')}</button><button type="button" class="lat-btn" id="latNext" aria-label="Next guides">${arrow('M9 6l6 6-6 6')}</button></div></div>
   <div class="latest-track" id="latTrack" tabindex="0" role="region" aria-label="Latest guides, scrolls sideways">${list.map((p) => `<article class="bcard lat-card"><p class="bcat">${esc(catName(p.category))}</p><h3><a href="blog/${p.id}/">${esc(p.title)}</a></h3><p class="bdesc">${esc(p.description)}</p><p class="bmeta">${p.showDate ? `<time datetime="${p.date}">${fmtDate(p.date)}</time> · ` : ''}${p.minutes} min read</p></article>`).join('')}</div>

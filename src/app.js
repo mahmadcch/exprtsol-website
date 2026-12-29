@@ -130,7 +130,8 @@
       var it = items.filter(function (x) { return +x.dataset.s === n && x.dataset.dur; })[0];
       return it ? +it.dataset.dur : ms;
     }
-    function running() { return vis && !userPaused && motionOn(); }
+    var manual = el.hasAttribute('data-manual'); // shows its finished state and moves only when a visitor clicks
+    function running() { return !manual && vis && !userPaused && motionOn(); }
     function tick() {
       clearTimeout(timer); if (!running()) return;
       var wrap = i >= N, delay = wrap ? (mode === 'tabs' ? durFor(i) : ms * 1.8) : (mode === 'tabs' ? durFor(i) : ms);
@@ -156,7 +157,7 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         vis = es[0].isIntersecting;
-        if (vis && !started && motionOn()) { started = true; last = -1; set(+el.dataset.start || 1); }
+        if (vis && !started && !manual && motionOn()) { started = true; last = -1; set(+el.dataset.start || 1); }
         if (vis) tick(); else clearTimeout(timer);
       }, { threshold: 0.25 }).observe(el);
     }

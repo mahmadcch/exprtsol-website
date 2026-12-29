@@ -38,17 +38,6 @@
       </div>
       <i class="bar" data-bar aria-hidden="true"></i>
     </div>
-
-    <div class="gap-cards">
-      <article class="gap rv"><div class="gv gv1" aria-hidden="true"><svg class="ic lg"><use href="#i-moon"/></svg><span>Missed</span><span>Missed</span><span>Missed</span></div><h3>After hours</h3><p>Buyers browse listings at night and on weekends, when the office is closed.</p></article>
-      <article class="gap rv"><div class="gv gv2" aria-hidden="true"><svg class="ic lg"><use href="#i-pin"/></svg><svg class="ic lg"><use href="#i-pin"/></svg><svg class="ic lg"><use href="#i-pin"/></svg><b></b></div><h3>On showings</h3><p>Agents are with clients, not at their desks, when the phone rings.</p></article>
-      <article class="gap rv"><div class="gv gv3" aria-hidden="true"><svg class="ic lg"><use href="#i-clock"/></svg><div class="hb"><i></i></div></div><h3>Slow callbacks</h3><p>Each hour of waiting gives a prospect more time to contact someone else.</p></article>
-    </div>
-
-    <div class="answer-strip rv">
-      <p class="as-lead">{{brand}} answers on the first ring, then does the rest.</p>
-      <ol class="as-steps"><li><span>1</span>Answers</li><li><span>2</span>Captures intent</li><li><span>3</span>Books the next step</li><li><span>4</span>Hands over a clean record</li></ol>
-    </div>
   </div>
 </section>
 
@@ -144,23 +133,6 @@
       <div class="demo-foot"><span>Sample data. Scripted walkthrough.</span><button class="scn-toggle" type="button" data-toggle aria-label="Pause or play this animation"><span aria-hidden="true"></span></button></div>
     </div>
 
-    <div class="cap-grid">
-      <article class="cap rv">
-        <div class="cap-vis" aria-hidden="true"><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <h3><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Voice agent</h3>
-        <p>Answers inbound calls around the clock in your brand’s voice, qualifies buyers and sellers, books appointments, and escalates to a person. Recording is available where enabled, consented to and lawful.</p>
-      </article>
-      <article class="cap rv">
-        <div class="cap-vis cv-web" aria-hidden="true"><p class="cb me"></p><p class="cb ai"></p><p class="td"><i></i><i></i><i></i></p></div>
-        <h3><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg> Website agent</h3>
-        <p>Helps visitors with listing questions from approved data, qualifies inquiries, captures leads and books appointments, with knowledge-base updates as your listings change.</p>
-      </article>
-      <article class="cap rv">
-        <div class="cap-vis cv-crm" aria-hidden="true"><div class="cr"><i></i><b></b></div><div class="cr"><i></i><b></b></div><div class="cr"><i></i><b></b></div><span class="synced"><svg class="ic sm"><use href="#i-check"/></svg> Synced</span></div>
-        <h3><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg> CRM and routing</h3>
-        <p>Routes each inquiry to the right agent or team and records a structured summary in your connected CRM.</p>
-      </article>
-    </div>
     <p class="guard rv"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>The Concierge answers from information you approve. It does not verify property availability, give legal advice or guarantee deals.</span></p>
   </div>
 </section>
@@ -232,6 +204,10 @@
   </div>
 </section>
 
+<!-- ================= TRUST AND PROOF (before any price) ================= -->
+{{o_trust}}
+{{o_proof}}
+
 <!-- ================= FLAGSHIP PRICING ================= -->
 <section class="sec s-c" id="flagship-pricing">
   <div class="wrap">
@@ -241,38 +217,8 @@
       <p class="sec-sub">Hear the Concierge handle your own inbound calls for 14 days, then decide. Prices are in US dollars. The pilot includes 250 voice minutes, and every monthly plan includes a monthly allowance of connected voice minutes.</p>
     </div>
 
-    <div class="pilot" data-scene data-steps="3" data-interval="2800" aria-label="How the 14-day pilot works">
-      <ol class="pilot-steps">
-        <li><button type="button" data-go="1" data-label="Pay once"><span class="n">1</span><span class="nt"><b>Pay once</b><small>The 14-day pilot is a one-time $950.</small></span></button></li>
-        <li><button type="button" data-go="2" data-label="Hear it on real calls"><span class="n">2</span><span class="nt"><b>Hear it on real calls</b><small>250 voice minutes on your own inbound calls.</small></span></button></li>
-        <li><button type="button" data-go="3" data-label="Upgrade, or walk away"><span class="n">3</span><span class="nt"><b>Upgrade, or walk away</b><small>A $300 upgrade credit comes with the pilot.</small></span></button></li>
-      </ol>
-      <div class="pilot-rail" aria-hidden="true"><i></i></div>
-      <i class="bar" data-bar aria-hidden="true"></i>
-    </div>
-
     <div class="plans">{{plan_cards}}</div>
-    <div class="cmp-wrap rv">
-      <table class="cmp">
-        <caption class="sr">Concierge plan comparison</caption>
-        <thead><tr><th scope="col">Compare</th>{{cmp_head}}</tr></thead>
-        <tbody>{{cmp_rows}}</tbody>
-      </table>
-    </div>
-    <div class="terms rv">
-      <h3>Commercial terms</h3>
-      <ul>{{terms}}</ul>
-    </div>
-    <div class="two-lvl rv">
-      <div><b>AI Lead Assistant</b><span class="mono">From $690 one-time</span><p>Entry-level website inquiry automation with a limited initial scope.</p></div>
-      <div class="hi"><b>AI Real Estate Lead Concierge</b><span class="mono">From $950 pilot</span><p>Managed, industry-specific voice and website lead operations with CRM, calendars and routing.</p></div>
-    </div>
-    <div class="cta-row center rv">
-      <a class="btn btn-brass btn-lg" href="{{book}}" target="_blank" rel="noopener">Start the 14-Day Pilot</a>
-      <a class="btn btn-ghost btn-lg" href="#contact" data-pick="ai-real-estate-concierge">Discuss My Brokerage</a>
-      <a class="btn btn-ghost btn-lg" href="{{mail_flagship}}">Email About This Package</a>
-    </div>
-    <p class="contact-line rv">Prefer a conversation? <a href="{{wa_flagship}}" target="_blank" rel="noopener">WhatsApp {{pkPhone}}</a> · <a href="tel:{{usTel}}">Call {{usPhone}}</a> · <a href="tel:{{myTel}}">Call {{myPhone}} (Malaysia)</a> · <a href="mailto:{{email}}">{{email}}</a></p>
+    <p class="plans-more rv"><a class="textlink" href="pricing/#pr-cmp">Compare the plans line by line</a> · <a class="textlink" href="pricing/#pr-terms">Read the commercial terms</a></p>
   </div>
 </section>
 

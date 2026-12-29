@@ -29,8 +29,6 @@ body#top .strip{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255
 body#top .counts b,body#top .counts strong{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* Calmer, larger rhythm on the home page */
-body#top .sec{padding-block:clamp(72px,10vw,140px)}
-body#top .sec-head .h-lg,body#top .ar-head h2.h-lg,body#top .h-lg{font-size:clamp(2.2rem,5vw,3.9rem);letter-spacing:-.034em;font-weight:650;line-height:1.05}
 body#top .sec-sub{font-size:clamp(1.05rem,1.5vw,1.25rem)}
 body#top .btn-brass{position:relative;overflow:hidden}
 body#top .btn-brass::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease)}

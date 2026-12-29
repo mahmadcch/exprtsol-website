@@ -121,14 +121,20 @@
     var rio2 = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('paused', !e.isIntersecting); }); }, { threshold: 0 });
     ribs.forEach(function (r) { rio2.observe(r); });
   }
-  function parallax() {
-    if (reduce) return;
-    ribs.forEach(function (r) {
+  /* weight: ribbons do not jump with the wheel, they close 7% of the gap each frame, so they lag and settle */
+  var ribY = ribs.map(function () { return null; }), ribRaf = 0;
+  function ribStep() {
+    ribRaf = 0; var moving = false;
+    if (root.classList.contains('paused')) return;
+    ribs.forEach(function (r, i) {
       var b = r.getBoundingClientRect(); if (b.bottom < 0 || b.top > window.innerHeight) return;
-      r.firstElementChild.style.transform = 'translate3d(0,' + Math.round(-b.top * 0.08) + 'px,0)';
+      var to = -b.top * 0.12, y = ribY[i] === null ? to : ribY[i] + (to - ribY[i]) * 0.07;
+      if (Math.abs(to - y) > 0.3) moving = true; else y = to;
+      ribY[i] = y; r.firstElementChild.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
     });
+    if (moving) ribRaf = requestAnimationFrame(ribStep);
   }
-
+  function parallax() { if (!reduce && !ribRaf) ribRaf = requestAnimationFrame(ribStep); }
 
   /* ---------- spotlight cards ---------- */
   var spotSel = '.o-path,.lp-card,.pt,.ar-card,.o-why li,.o-flow,.lu-card';
