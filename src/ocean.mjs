@@ -167,7 +167,7 @@ export const homeProof = () => `<section class="sec tone-a o-sec" id="proof" ari
   <div class="o-split">
     <div><h2 class="h-lg" id="pr-o-h">What you can check today</h2></div>
     <div class="o-prose"><p>We are an early company and we would rather say so than dress it up. You will not find invented logos or made-up percentages here.</p>
-    <p>What you can check: every price is published. The demos on this site are animated examples with sample data and are labelled that way. The guides explain our method in the open. And case studies will appear here only when a client agrees to be named and the numbers are measured.</p>
+    <p>What you can check: every price is published. The demos on this site are animated examples with sample data and are labelled that way. The guides explain our method in the open. Our <a class="textlink" href="about/#work">case studies</a> describe real projects. Where we show results, they are as reported by the team or client, not independently audited.</p>
     <p>If you want to see how we think before you speak to anyone, start with <a class="textlink" href="blog/">the guides</a>, or run the <a class="textlink" href="assessment/">ten-question AI Opportunity Check</a>. It stays in your browser.</p></div>
   </div>
 </div></section>`;
