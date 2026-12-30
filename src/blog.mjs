@@ -92,4 +92,9 @@ export const blogPosts = [
     seoTitle: 'AI Client Intake for Accounting Firms: Tax Season',
     description: 'How accounting firms can use AI client intake to collect tax documents, flag what is missing and keep preparers in control. Book a free strategy call.',
     tags: ['AI client intake', 'accounting firms', 'tax season', 'document collection', 'human in the loop'] },
+  { id: 'ai-customer-support-shopify-order-status', file: 'ai-customer-support-shopify-order-status.md', category: 'ai-engineering', featured: false, date: '2026-12-30', showDate: true,
+    title: 'AI Customer Support for Shopify Stores: Answer "Where Is My Order?" Without Adding Headcount',
+    seoTitle: 'AI Customer Support for Shopify Stores',
+    description: 'How Shopify stores can use AI customer support to answer order status and returns questions fast, with your team in control. Book a free strategy call.',
+    tags: ['AI customer support', 'Shopify', 'order status', 'e-commerce', 'human in the loop'] },
 ];
