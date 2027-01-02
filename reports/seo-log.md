@@ -483,3 +483,16 @@ One entry per day. Newest at the bottom.
 - Web search (approximate): site:exprtsol.com and all 8 tracked queries: site not seen in the top 10.
 - Not a Monday, so no content ideas.
 - Changes today: none to the site (log entry only).
+
+## 2027-01-02 (Saturday)
+- Build: OK. Pages built: 72 HTML files (70 indexable + 404 + thank-you, both noindex). In sitemap: 70 (same as yesterday). Sitemap and build match.
+- Audit: problems 0, broken links 0, duplicate titles 0, orphans 0. Nothing to fix.
+- LIVE DEPLOY PROBLEM (still open, 4th day): Netlify current deploy is still 6b33fb3c (published 2026-12-29 18:26 UTC, "GitHub Actions 6b7d018"). The last feature commit 70e59f8 (Shopify blog post) never deployed: GitHub Actions run 52686441933 failed with Netlify 403 "Account credit usage exceeded - new deploys are blocked". No newer deploy run exists. Needs the owner: add Netlify credits or change plan, then re-run the failed workflow. Not fixable from the repo.
+- Live page check (WebFetch): NOT DONE this run (PROVENANCE_REQUIRED, permission prompt not answered). Search Console confirms: home page last crawled 2026-12-27 19:46 UTC, fetch OK, robots ALLOWED, googleCanonical = userCanonical = https://exprtsol.com/.
+- Search Console sitemap: submitted 69, indexed 0 (counter lagging), errors 0, warnings 0. Last downloaded by Google 2026-12-30 23:30 UTC. Sitemap is listed, so no resubmit.
+- Search Console inspection (10 URLs): 8 indexed (home, services/ai-agents, services/knowledge-rag, products/ai-voice-receptionist, case-studies/gluon, legal/cookies, packages/ai-lead-assistant, solutions/document-operations). Not indexed: blog/ai-customer-support-shopify-order-status ("URL is unknown to Google"; expected, not live because of the blocked deploy) and packages/workflow-automation ("Discovered - currently not indexed", in sitemap, linked from packages/ai-lead-assistant and services/saas-mvp; no mechanical fix). Home Product/Merchant snippets show only optional warnings: not fixed (needs real business data).
+- Search Console performance (28 days, 2026-12-03 to 2026-12-30; Google has no newer data yet, so identical to yesterday): clicks 5, impressions 489, CTR 1.0%, average position 58.2. Top pages: products/ai-document-processing 1 / 86 / pos 74.9; home 1 / 32 / 2.9; services/document-intelligence 1 / 23 / 120.5; services/web-applications 1 / 4 / 4.8; blog/how-to-qualify-real-estate-leads-with-ai 0 / 73 / 48.8. Top queries (all 0 clicks): "ai document processing services" (20 impr, pos 55), "ai appointment scheduling for business" (18, pos 72.1), "ai onboarding tools" (13, pos 84.4), "ai lead qualification for real estate" (10, pos 32.2), "ai document conversion services" (7, pos 79).
+- Netlify form "contact": exists. Last submission timestamp unchanged (2026-12-28 00:09 UTC); details not read.
+- Web search (approximate): site:exprtsol.com and all 9 tracked queries (incl. "eXPRTSOL" and "eXPRTSOL AI agents"): site not seen in the top 10.
+- Not a Monday, so no content ideas.
+- Changes today: none to the site (log entry only).
